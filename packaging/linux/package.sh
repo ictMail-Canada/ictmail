@@ -44,6 +44,8 @@ BASENAME="ictmail-$VERSION-linux-$ARCH"
 echo "==> ictMail $VERSION for Linux $ARCH ($FORMATS)"
 
 if [[ $SKIP_BUILD == 0 ]]; then
+  # For what C there is (ring's): the C library's checked copies where a size is known.
+  export CFLAGS="${CFLAGS:-} -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3"
   if [[ -n "${CROSS_TARGET:-}" ]]; then
     (cd "$ROOT" && cargo build --release --locked -p mailcraft -p mailcraft-cli --target "$CROSS_TARGET")
   else
@@ -103,7 +105,12 @@ if has appimage; then
   APPDIR="$WORK/ictMail.AppDir"
   cp -R "$STAGE" "$APPDIR"
   mv "$APPDIR/usr/share/doc" "$WORK/doc-unused"
-  ln -s usr/bin/ictmail "$APPDIR/AppRun"
+  # The rest of the docs stay out of the AppImage. The dictionary copyright has to travel with
+  # the binary (SCOWL, and the Ispell affix notice).
+  mkdir -p "$APPDIR/usr/share/doc/ictmail"
+  cp "$ROOT/NOTICE" "$APPDIR/usr/share/doc/ictmail/NOTICE"
+  cp "$ROOT/assets/dictionaries/en_US/README_en_US.txt" "$APPDIR/usr/share/doc/ictmail/LICENSE-en_US-dictionary.txt"
+    ln -s usr/bin/ictmail "$APPDIR/AppRun"
   cp "$HERE/$APP_ID.desktop" "$APPDIR/$APP_ID.desktop"
   cp "$ROOT/assets/app-icon/hicolor/256x256/apps/$APP_ID.png" "$APPDIR/$APP_ID.png"
   ln -s "$APP_ID.png" "$APPDIR/.DirIcon"

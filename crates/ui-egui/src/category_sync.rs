@@ -152,12 +152,16 @@ impl MailApp {
         if !self.session.driver.auto_sync() || self.offline() || self.services.graph_categories.is_none() || self.category_sync.rx.is_some() {
             return false;
         }
-        // One thing at a time: the calendar's, the to-dos' and the rules' jobs, a Send/Receive and
-        // a sign-in go first.
-        if self.job_busy().blocks(Start::Categories) {
+        // One thing at a time: the calendar's, the to-dos' and the rules' jobs and a Send/Receive
+        // go first; a sign-in open in the browser holds only its own account's list (#1557).
+        let busy = self.job_busy();
+        if busy.blocks_every(Start::Categories) {
             return false;
         }
         for account in kept {
+            if busy.blocks(Start::Categories, account) {
+                continue;
+            }
             // Another address: what was learnt of the old one's sign-in and list is not this one's.
             let address = self.session.mailbox.account(account).map(|a| a.email.trim().to_lowercase()).unwrap_or_default();
             if self.category_sync.addresses.get(&account).is_some_and(|was| *was != address) {
@@ -238,9 +242,11 @@ impl MailApp {
         let Ok(upload) = categories_remote::category_upload(&self.session, account) else { return false };
         let given = fingerprint(&refresh);
         let job_address = owner.email.trim().to_lowercase();
-        let job = CategoriesJob { account: owner, oauth: self.effective_oauth(oauth), refresh, upload, cancel: Default::default() };
+        let job =
+            CategoriesJob { account: owner, oauth: self.effective_oauth(oauth), refresh: refresh.to_string(), upload, cancel: Default::default() };
         let Some(graph) = self.services.graph_categories.as_ref().filter(|_| !self.offline()) else { return false };
         self.category_sync.rx = Some((account, now, given, graph(job)));
+        self.note_job_sign_in(crate::jobs::JobKind::Categories, account);
         self.category_sync.opening = self.session.openings();
         self.category_sync.address = job_address;
         self.category_sync.checked.insert(account, now);
@@ -252,7 +258,7 @@ impl MailApp {
     pub fn poll_categories(&mut self) {
         let Some((account, started, given, rx)) = &self.category_sync.rx else { return };
         let (account, started, given) = (*account, *started, *given);
-        let result = match rx.try_recv() {
+        let mut result = match rx.try_recv() {
             Ok(result) => result,
             Err(std::sync::mpsc::TryRecvError::Empty) => return,
             Err(std::sync::mpsc::TryRecvError::Disconnected) => {
@@ -279,6 +285,11 @@ impl MailApp {
             // (The account of the mailbox open now is still to be looked at.)
             self.category_sync.checked.remove(&account);
             return;
+        }
+        // Only for the sign-in the job was started with (GHSA-m8gv-9w82-whgj): else the tokens go
+        // before anything looks at them, so that no renewal is counted that wasn't kept.
+        if !self.job_sign_in_held(crate::jobs::JobKind::Categories, account) {
+            result.tokens = None;
         }
         let mut errors = result.errors;
         if let Some(tokens) = &result.tokens

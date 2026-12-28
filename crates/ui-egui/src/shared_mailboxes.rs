@@ -49,6 +49,7 @@ fn refused_words(why: SharedRefusal, address: &str) -> String {
         SharedRefusal::NoAccess => tl!("You don't have access to {address}. If access was just given, try again in an hour."),
         SharedRefusal::NoMailbox => tl!("There's no mailbox at {address}."),
         SharedRefusal::NotThroughGraph => tl!("The mailbox at {address} can't be reached through Microsoft Graph."),
+        SharedRefusal::IsGroup => tl!("{address} is a Microsoft 365 group, not a shared mailbox. MailCraft can't open a group's mailbox yet."),
     };
     crate::i18n::fmt(words, &[("address", address)])
 }
@@ -103,7 +104,7 @@ impl MailApp {
         let ask = GraphRequest {
             account: mailbox,
             oauth: self.effective_oauth(oauth),
-            refresh,
+            refresh: refresh.to_string(),
             // (Renewed for the run, with what reading a shared mailbox takes.)
             access: String::new(),
             outbox: Vec::new(),
@@ -120,6 +121,7 @@ impl MailApp {
             // A renewed sign-in that isn't the owner's stops the run before the Outbox or
             // anything of the mail goes.
             signer: Some(owner.clone()),
+            contacts: None,
         };
         self.resume_fetch();
         if self.offline() {
@@ -143,6 +145,7 @@ impl MailApp {
         }
         self.sync_run = Some((account, None, false, quiet));
         self.graph_rx = Some((account, quiet, false, opening, rx));
+        self.note_job_sign_in(crate::jobs::JobKind::Graph, account);
         self.session.sync_status = tl!("Sending and receiving…").to_string();
         Ok(json!({"started": true, "account": account, "graph": true, "shared": true}))
     }
@@ -440,7 +443,7 @@ impl MailApp {
             Ok(()) => {
                 self.shared_checking.remove(&shared);
                 if ours {
-                    self.dialog = None;
+                    self.set_dialog(None);
                 }
             }
             Err(said) => {

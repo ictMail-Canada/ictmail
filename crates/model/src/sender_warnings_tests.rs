@@ -42,7 +42,10 @@ fn from(name: &str, email: &str) -> Message {
 }
 
 fn with_results(mut m: Message, value: &str) -> Message {
-    m.headers = vec![("Authentication-Results".into(), value.into())];
+    // Above the hop at which the server took the message in, where it writes its own.
+    let intake = "from mail.sender.example (mail.sender.example [198.51.100.7]) by mx.lumen.example with ESMTPS id 1";
+    m.headers = vec![("Authentication-Results".into(), value.into()), ("Received".into(), intake.into())];
+    m.hops_kept = true;
     m
 }
 
@@ -165,6 +168,49 @@ fn a_known_name_or_the_owners_on_another_address() {
     // One word is nobody's name in particular; a stranger's name is nobody the owner knows.
     assert!(!kinds(&from("Maya", "maya@freemail.example")).contains(&"nameHidesAddress"));
     assert!(!kinds(&from("Robin Hale", "robin@freemail.example")).contains(&"nameHidesAddress"));
+}
+
+#[test]
+fn the_owners_aliases_are_their_own() {
+    // Avery sends from an alias too (#797), which recipients see as "Studio Desk".
+    let mut me = imap("avery@lumen.example", "Avery Quinn");
+    me.sender_addresses = vec![
+        crate::SenderAddress { email: "Avery.Quinn@studio.example".into(), display_name: "Studio Desk".into(), ..Default::default() },
+        crate::SenderAddress { email: "team@lumen.example".into(), kind: crate::SenderKind::SendAs, ..Default::default() },
+    ];
+    let facts = FactsBuilder::default().accounts([&me]).build();
+    let warned = |m: &Message| check(m, Some(&me), Some(FolderKind::Inbox), &facts, None::<Vec<(&str, &str)>>);
+    assert!(facts.is_own("avery.quinn@studio.example"));
+    // A list Avery may send as is others' too (#1313): Avery's name on it is still a stranger's.
+    assert!(!facts.is_own("team@lumen.example"));
+    assert!(matches!(&warned(&from("Avery Quinn", "team@lumen.example"))[..], [Warning::NameHidesAddress { reason: NameReason::OwnName, .. }, ..]));
+    // In Avery's name from the alias, as from another of Avery's accounts: nothing.
+    assert!(warned(&from("Avery Quinn", "avery.quinn@studio.example")).is_empty());
+    // Avery's name on a stranger's address still is.
+    assert!(matches!(&warned(&from("Avery Quinn", "ceo@freemail.example"))[..], [Warning::NameHidesAddress { reason: NameReason::OwnName, .. }, ..]));
+    // The alias's own display name is a role's, not Avery's.
+    assert!(!warned(&from("Studio Desk", "desk@freemail.example")).iter().any(|w| matches!(w, Warning::NameHidesAddress { .. })));
+}
+
+#[test]
+fn an_aliass_domain_is_the_owners_unless_it_is_a_mail_providers() {
+    // Avery sends from an alias at Studio and from an address at a public provider (#797).
+    let mut me = imap("avery@lumen.example", "Avery Quinn");
+    me.sender_addresses =
+        ["avery.quinn@studio.example", "avery.q@gmail.com"].map(|email| crate::SenderAddress { email: email.into(), ..Default::default() }).to_vec();
+    let facts = FactsBuilder::default().accounts([&me]).build();
+    let warned = |m: &Message| check(m, Some(&me), Some(FolderKind::Inbox), &facts, None::<Vec<(&str, &str)>>);
+    // Avery's colleagues at Studio are inside, as those at Lumen are.
+    assert!(facts.is_inside("studio.example"));
+    assert!(warned(&from("Robin Hale", "robin.hale@studio.example")).is_empty());
+    // A domain one letter from the alias's is a lookalike of it.
+    assert!(matches!(
+        &warned(&from("Studio Billing", "billing@studi0.example"))[..],
+        [Warning::LookalikeSender { like, .. }, ..] if like == "studio.example"
+    ));
+    // A public provider is nobody's organisation: another of its people is still External.
+    assert!(!facts.is_inside("gmail.com"));
+    assert_eq!(warned(&from("Robin Hale", "robin.hale@gmail.com")), [Warning::External { domain: "gmail.com".into() }]);
 }
 
 #[test]

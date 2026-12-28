@@ -36,9 +36,18 @@ ictMail is developed by ictTech as the desktop client for [ictMail](https://ictm
 
 - **Signatures checked:** an S/MIME or OpenPGP Digital signature is checked where the message is read, with one of four results in a bar above it (verified; valid but the signer not verified; changed after signing; can't be checked) and a seal on the row. S/MIME trusts the system's certification authorities for mail, never the set trusted for web sites, with RFC 5280's path rules; MD5, SHA-1 and RSA keys under 2048 bits are refused. Revocation is not checked yet.
 - **Your own keys stay where the system keeps them:** File › Options › Security lists your certificates and keys from the Windows certificate store, the macOS keychain, PKCS#11 tokens (Linux and FreeBSD) and GnuPG through gpg-agent (OpenPGP smartcards included), so MailCraft never sees the PIN or the private key.
-- **Not yet:** signing and encrypting the mail you send, and opening encrypted mail, are being built ([#30](https://github.com/UCS-Care-Group/mailcraft/issues/30)). A PKCS#11 key that asks for its PIN at every use (a PIV card's signing key) is refused for now.
+- **Not yet:** signing and encrypting the mail you send, and opening encrypted mail, are being built ([#30](https://github.com/UCSLabs/mailcraft/issues/30)). A PKCS#11 key that asks for its PIN at every use (a PIV card's signing key) is refused for now.
 - **Everywhere:** every connection that carries mail or a sign-in is TLS or STARTTLS, never a silent downgrade; passwords and sign-in tokens live in memory or the system's credential store, never in MailCraft's files or logs; nothing in a message runs.
+- The security floor: every applicable requirement of the App Defense Alliance's CASA (cloud) and DASA (desktop) specifications, as a minimum; MailCraft passed a CASA assessment at assurance level 1 (AL1) in December 2026, and requirements of both are still open or not yet verified ([docs/casa-requirements.md](docs/casa-requirements.md)).
 - What MailCraft defends against and how: [docs/threat-model.md](docs/threat-model.md); what it sends anywhere: [PRIVACY.md](PRIVACY.md); reporting a vulnerability: [SECURITY.md](SECURITY.md).
+
+## Accounts from GNOME (Linux)
+
+File → Info → Import accounts from GNOME… offers enabled mail accounts configured in GNOME
+Online Accounts. Link a supported IMAP/SMTP account that uses passwords managed by GNOME,
+or prefill an independent MailCraft setup.
+Add Account is unchanged; no GNOME libraries are required. See [the GNOME import guide](docs/gnome-accounts.md)
+for supported providers and limits.
 
 ## Google accounts on the desktop
 
@@ -122,12 +131,12 @@ See [docs/mcp.md](docs/mcp.md) and [docs/control-protocol.md](docs/control-proto
 |---|---|---|
 | L0 | `time`, `control-key`, `ber`, `charset`, `link`, `names`, `i18n`, `jmap-types` | Calendar maths and date text; control-port key files; ASN.1 BER and DER; character sets; web addresses; format characters and names; interface languages; JMAP's serde types |
 | L1 | `model`, `html` | The mailbox and its edit primitives, recurrence, search; hostile HTML to safe display blocks |
-| L2 | `mime`, `mime-model`, `ical`, `vcard`, `pst`, `openpgp`, `smime` | Internet messages and mbox, and the mailbox's messages as Internet messages; iCalendar; vCard; Outlook data files (.pst), read; OpenPGP and S/MIME signatures, checked |
+| L2 | `mime`, `mime-model`, `ical`, `vcard`, `pst`, `oab`, `openpgp`, `smime` | Internet messages and mbox, and the mailbox's messages as Internet messages; iCalendar; vCard; Outlook data files (.pst), read; Exchange Offline Address Books, read; OpenPGP and S/MIME signatures, checked |
 | L3 | `proto`, `net`, `jmap`, `dav`, `assuan`, `ews` | IMAP and SMTP without sockets; TLS sockets and synchronisation; JMAP requests and answers; bounded DAV documents; gpg-agent's protocol; Exchange Web Services without sockets |
 | L4 | `engine` | Session, undo, the command registry, the feature catalog, file dispatch |
 | L5 | `host`, `mcp` | What a platform gives the program below the window; MCP server |
 | L6 | `ui-egui`, `mobile` | The Outlook-style front end (swappable); the binding for the phone apps |
-| Apps | `mailcraft`, `mailcraft-cli`, `mailcraft-web`, `mailcraft-android` | Desktop, command line, browser, Android (under way, not in a release yet) |
+| Apps | `mailcraft`, `mailcraft-cli`, `mailcraft-web`, `mailcraft-android` | Desktop, command line, browser, Android (first release in 0.17.0) |
 
 A crate may only depend on lower layers, and nothing below L6 knows about the UI toolkit (`cargo xtask layers` enforces both). More in [docs/architecture.md](docs/architecture.md).
 

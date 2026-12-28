@@ -111,4 +111,4 @@ ictMail for Windows, macOS, Linux, FreeBSD and the web. Every file is listed wit
 
 ictMail keeps your mailbox in its settings folder and saves as you go; one window per mailbox. With a Microsoft 365 or Outlook.com account you sign in on Microsoft's page, and the sign-in is kept by the system's credential store (Windows, macOS, and the Secret Service of GNOME Keyring or KWallet on Linux). What works, and how far each part is from Outlook, is in the [README](https://github.com/GITHUB_REPOSITORY#what-works-today) and in `docs/gaps.md`.
 
-The builds are not signed with a publisher certificate yet: Windows SmartScreen and macOS Gatekeeper will ask before running them.
+The Windows builds are signed by UCS Care Group Limited; SmartScreen may still ask at first. The macOS builds are not signed with an Apple certificate yet, so Gatekeeper will ask before running them.

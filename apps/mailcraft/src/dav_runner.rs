@@ -37,7 +37,7 @@ use mailcraft_model::dav::{self, Collection, DavSync};
 use mailcraft_model::remote::{self as model_remote, EventChangeKind, EventOutcome, EventResult, EventsDownload, EventsUploaded};
 use mailcraft_model::{Account, Event, Id};
 use mailcraft_net::CertificateProblem;
-use mailcraft_net::dav::{Dav, DavError, Synced};
+use mailcraft_net::dav_ict::{Dav, DavError, Synced};
 use mailcraft_net::https;
 use mailcraft_time::{Timestamp, Zone};
 

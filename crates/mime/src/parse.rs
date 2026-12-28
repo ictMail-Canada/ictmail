@@ -4,10 +4,10 @@
 
 use std::sync::Arc;
 
-use crate::{AUTH_AS, DIRECTIONALITY, MAX_AUTH_AS};
+use crate::{AUTH_AS, DIRECTIONALITY, MAX_AUTH_AS, is_results_aside};
 use crate::{Attachment, FlagStatus, Importance, Message};
 
-use crate::header::{self, Headers, parse_params};
+use crate::header::{self, Headers, Params, parse_params};
 use crate::words::{decode_words, has_words};
 use crate::{address, charset, media, transfer};
 
@@ -39,6 +39,10 @@ pub const MAX_RECIPIENTS: usize = 2000;
 
 /// Most categories (`Keywords`) kept from one message.
 pub const MAX_CATEGORIES: usize = 500;
+
+/// Most bytes [`Message::read_header`] keeps: past them, the message says those lines were cut
+/// ([`Message::read_header_cut`]).
+pub const MAX_READ_HEADER: usize = 64 * 1024;
 
 /// Most message ids read from `References`.
 const MAX_IDS: usize = 1000;
@@ -105,21 +109,64 @@ pub(crate) fn parse_opening(bytes: &[u8], opaque_limit: usize) -> Message {
 }
 
 fn read_headers(headers: &Headers, m: &mut Message) {
+    // Fields left out as the header was split, past its caps: what they said can't be told (#566).
+    m.headers_cut |= headers.1;
     let mut kept_bytes = 0usize;
     let mut kept_auth_as = 0usize;
     let mut kept_direction = 0usize;
     let mut complete = false;
+    // Whether the field before was an `Authentication-Results` kept in `headers`.
+    let mut after_results = false;
+    // Whether the field before was one the server writes among its results, standing in a run of
+    // them and kept in `headers` (#2706).
+    let mut after_aside = false;
+    // Whether the topmost run of results is over: only it is read as the server's
+    // (`auth_results::own_block`), so a line lost after a result or one of those lines further
+    // down takes nothing from it (#3107 review).
+    let mut first_run_over = false;
     for field in &headers.0 {
         let name = field.name.to_ascii_lowercase();
+        let results = name == "authentication-results";
+        let kept_before = m.headers.len();
         let value = field.value.as_str();
+        // What is read into the message, or kept only decoded, is kept as it came too
+        // ([`Message::read_header`]): with the fields kept, the header as it came.
+        let into_message = !name.starts_with("x-mailcraft-")
+            && (matches!(
+                name.as_str(),
+                "to" | "cc"
+                    | "bcc"
+                    | "reply-to"
+                    | "references"
+                    | "from"
+                    | "subject"
+                    | "message-id"
+                    | "in-reply-to"
+                    | "date"
+                    | "importance"
+                    | "x-priority"
+                    | "mime-version"
+                    | "keywords"
+                    | "status"
+                    | "x-status"
+            ) || name.starts_with("content-")
+                // (`has_words` takes the field's name: Comments, Organization and Thread-Topic, kept only decoded.)
+                || has_words(&name));
+        if into_message {
+            read_as_it_came(m, &field.name, value);
+        }
         match name.as_str() {
             "to" => {
                 let room = MAX_RECIPIENTS.saturating_sub(m.to.len() + m.cc.len() + m.bcc.len());
-                m.to.extend(address::parse_list(value).into_iter().take(room));
+                let list = address::parse_list(value);
+                m.headers_cut |= list.len() > room;
+                m.to.extend(list.into_iter().take(room));
             }
             "cc" => {
                 let room = MAX_RECIPIENTS.saturating_sub(m.to.len() + m.cc.len() + m.bcc.len());
-                m.cc.extend(address::parse_list(value).into_iter().take(room));
+                let list = address::parse_list(value);
+                m.headers_cut |= list.len() > room;
+                m.cc.extend(list.into_iter().take(room));
             }
             "bcc" => {
                 let room = MAX_RECIPIENTS.saturating_sub(m.to.len() + m.cc.len() + m.bcc.len());
@@ -135,9 +182,13 @@ fn read_headers(headers: &Headers, m: &mut Message) {
             }
             "keywords" => {
                 let room = MAX_CATEGORIES.saturating_sub(m.categories.len());
-                m.categories.extend(value.split(',').map(|k| decode_words(k.trim())).filter(|k| !k.is_empty()).take(room));
+                let mut words = value.split(',').map(|k| decode_words(k.trim())).filter(|k| !k.is_empty());
+                m.categories.extend(words.by_ref().take(room));
+                m.headers_cut |= words.next().is_some();
             }
-            "status" => m.read |= value.contains('R'),
+            "status" => {
+                m.read |= value.contains('R');
+            }
             "x-status" => {
                 if value.contains('F') {
                     m.flag = FlagStatus::Flagged;
@@ -150,7 +201,7 @@ fn read_headers(headers: &Headers, m: &mut Message) {
             // Nor of where in a .pst file a message was (#815).
             "x-ictmail-pst-item" | "x-mailcraft-pst-item" => {}
             // Read once, below.
-            "date" | "from" | "subject" | "message-id" | "in-reply-to" | "importance" | "x-priority" | "mime-version" => {}
+            "from" | "subject" | "message-id" | "in-reply-to" | "date" | "importance" | "x-priority" | "mime-version" => {}
             structural if structural.starts_with("content-") => {}
             // Kept apart from the cap below, so that a sender's padding can't push Exchange's own out.
             auth_as if auth_as.eq_ignore_ascii_case(AUTH_AS) => {
@@ -159,6 +210,8 @@ fn read_headers(headers: &Headers, m: &mut Message) {
                     // Cut short by `header::split` already.
                     m.headers.push((field.name.clone(), value.to_string()));
                     m.fresh_stamps = true;
+                } else {
+                    m.headers_cut = true;
                 }
             }
             // So is Exchange's word on which way the message went.
@@ -166,6 +219,8 @@ fn read_headers(headers: &Headers, m: &mut Message) {
                 if kept_direction < MAX_AUTH_AS {
                     kept_direction += 1;
                     m.headers.push((field.name.clone(), value.to_string()));
+                } else {
+                    m.headers_cut = true;
                 }
             }
             _ => {
@@ -174,9 +229,20 @@ fn read_headers(headers: &Headers, m: &mut Message) {
                     kept_bytes += size;
                     let value = if has_words(&name) { decode_words(value) } else { value.to_string() };
                     m.headers.push((field.name.clone(), value));
+                } else {
+                    // Left out: what it says can't be told from the message (#566).
+                    m.headers_cut = true;
                 }
             }
         }
+        let kept = m.headers.len() > kept_before;
+        m.results_end_dropped |= after_results && !kept && !first_run_over;
+        m.results_aside_end_dropped |= after_aside && !kept && !first_run_over;
+        let in_run = after_results || after_aside;
+        // A line the server writes among its results keeps the run going (#2706).
+        after_aside = in_run && !results && is_results_aside(&name) && kept;
+        after_results = results && kept;
+        first_run_over |= in_run && !after_results && !after_aside;
     }
     if complete {
         m.flag = FlagStatus::Complete;
@@ -192,6 +258,21 @@ fn read_headers(headers: &Headers, m: &mut Message) {
     m.message_id = first_id("message-id");
     m.in_reply_to = first_id("in-reply-to");
     m.importance = headers.get("importance").and_then(Importance::parse).or_else(|| headers.get("x-priority").and_then(priority)).unwrap_or_default();
+}
+
+/// A line of the header read into the message itself (or kept only decoded), kept as it came in
+/// [`Message::read_header`]; past [`MAX_READ_HEADER`] the message says those lines were cut, which
+/// only a rule with words in the header reads (#566): what the other rules read of the fields read
+/// into the message has caps of its own, which say when they are run past
+/// ([`Message::headers_cut`]).
+fn read_as_it_came(m: &mut Message, name: &str, value: &str) {
+    let line = format!("{name}: {}", value.replace(['\r', '\n'], " "));
+    if m.read_header.len().saturating_add(line.len()).saturating_add(1) <= MAX_READ_HEADER {
+        m.read_header.push_str(&line);
+        m.read_header.push('\n');
+    } else {
+        m.read_header_cut = true;
+    }
 }
 
 /// `X-Priority`: 1 and 2 are high, 4 and 5 low (`1 (Highest)` is common).
@@ -258,9 +339,8 @@ impl Walk {
         }
         self.parts += 1;
         let content_type = headers.get("content-type").map(parse_params).unwrap_or_default();
-        let declared = Some(content_type.value.as_str()).filter(|t| is_media_type(t));
-        // RFC 2045: a part that doesn't say what it is, is plain text.
-        let media_type = declared.unwrap_or("text/plain");
+        let declared = declared_type(&content_type);
+        let media_type = declared.unwrap_or(UNDECLARED);
 
         if let Some(subtype) = media_type.strip_prefix("multipart/") {
             if depth >= MAX_DEPTH {
@@ -284,15 +364,14 @@ impl Walk {
         }
 
         let disposition = headers.get("content-disposition").map(parse_params).unwrap_or_default();
-        let file_name = disposition.text("filename").or_else(|| content_type.text("name")).filter(|n| !n.is_empty());
+        let file_name = file_name(&content_type, &disposition);
         let attached = disposition.value == "attachment" || file_name.is_some();
         let encoding = headers.get("content-transfer-encoding").map(|e| e.trim().to_ascii_lowercase()).unwrap_or_default();
 
         if !attached && (media_type == "text/plain" || media_type == "text/html") {
             // The line end that closes a message is not part of its text.
             let raw = if depth == 0 { body.strip_suffix(b"\r\n").or_else(|| body.strip_suffix(b"\n")).unwrap_or(body) } else { body };
-            let text = charset::decode(&decode(raw, &encoding), content_type.get("charset").unwrap_or(""));
-            let text = charset::unix_lines(text.trim_start_matches('\u{feff}'));
+            let text = shown_text(&decode(raw, &encoding), &content_type);
             if media_type == "text/html" {
                 self.add_html(text, parent)
             } else {
@@ -316,7 +395,10 @@ impl Walk {
         let data = Arc::new(decode(body, &encoding));
         // A TNEF stream (`winmail.dat`): the files Outlook wrapped in it come first, then the
         // stream itself, which keeps what of it isn't read here.
-        let tnef_type = matches!(mime.as_str(), "application/ms-tnef" | "application/vnd.ms-tnef") || name.eq_ignore_ascii_case("winmail.dat");
+        // (Never a signature's part, whatever it is called: files taken out of it would be shown as
+        // the message's, and nobody signed them, GHSA-fq73-px8r-vrp4.)
+        let tnef_type = matches!(mime.as_str(), "application/ms-tnef" | "application/vnd.ms-tnef")
+            || (name.eq_ignore_ascii_case("winmail.dat") && !crate::signed::is_signature_type(&mime));
         // Only a stream that reads takes the one place: a broken one before it (a version that
         // can't be read) doesn't keep a good one shut.
         if tnef_type && self.tnef < MAX_TNEF && data.len() <= MAX_TNEF_BYTES && mailcraft_tnef::is_tnef(&data) && self.open_tnef(&data) {
@@ -404,8 +486,27 @@ impl Walk {
     }
 }
 
+/// What a part that doesn't say what it is, is (RFC 2045 §5.2).
+const UNDECLARED: &str = "text/plain";
+
+/// The media type a part says it is of, when it says one.
+fn declared_type(content_type: &Params) -> Option<&str> {
+    Some(content_type.value.as_str()).filter(|t| is_media_type(t))
+}
+
+/// The name of the file a part is sent as, when it is given one.
+fn file_name(content_type: &Params, disposition: &Params) -> Option<String> {
+    disposition.text("filename").or_else(|| content_type.text("name")).filter(|n| !n.is_empty())
+}
+
+/// The bytes of a text part, its transfer encoding undone, as the text that is shown.
+fn shown_text(bytes: &[u8], content_type: &Params) -> String {
+    let text = charset::decode(bytes, content_type.get("charset").unwrap_or(""));
+    charset::unix_lines(text.trim_start_matches('\u{feff}'))
+}
+
 /// `type/subtype`, both there.
-fn is_media_type(t: &str) -> bool {
+pub(crate) fn is_media_type(t: &str) -> bool {
     t.split_once('/').is_some_and(|(kind, sub)| !kind.is_empty() && !sub.is_empty() && !sub.contains('/'))
 }
 
@@ -422,6 +523,12 @@ fn decode(body: &[u8], encoding: &str) -> Vec<u8> {
 /// that belongs to the delimiter. The text before the first delimiter and after the closing
 /// `--boundary--` is ignored. A body that is cut short still gives its last part.
 pub(crate) fn split_multipart<'a>(body: &'a [u8], boundary: &str, max: usize) -> Vec<&'a [u8]> {
+    split_multipart_closed(body, boundary, max).0
+}
+
+/// [`split_multipart`], and whether the parts ended at the closing delimiter (`--boundary--`):
+/// `false` for a body cut short, which reading takes all the same, and sending doesn't (#30).
+pub(crate) fn split_multipart_closed<'a>(body: &'a [u8], boundary: &str, max: usize) -> (Vec<&'a [u8]>, bool) {
     let delimiter = [b"--", boundary.as_bytes()].concat();
     let mut parts = Vec::new();
     let mut start: Option<usize> = None;
@@ -441,7 +548,7 @@ pub(crate) fn split_multipart<'a>(body: &'a [u8], boundary: &str, max: usize) ->
                     parts.push(piece.strip_suffix(b"\r\n").or_else(|| piece.strip_suffix(b"\n")).unwrap_or(piece));
                 }
                 if closing || parts.len() >= max {
-                    return parts;
+                    return (parts, closing);
                 }
                 start = Some(next);
             }
@@ -453,7 +560,7 @@ pub(crate) fn split_multipart<'a>(body: &'a [u8], boundary: &str, max: usize) ->
     {
         parts.push(body.get(from..).unwrap_or_default());
     }
-    parts
+    (parts, false)
 }
 
 #[cfg(test)]

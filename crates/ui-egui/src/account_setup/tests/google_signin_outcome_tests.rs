@@ -19,8 +19,8 @@ fn google_app() -> MailApp {
 fn signed_google(email: &str, suffix: &str) -> SignedIn {
     SignedIn {
         email: email.into(),
-        access: format!("fake-access-{suffix}"),
-        refresh: format!("fake-refresh-{suffix}"),
+        access: format!("fake-access-{suffix}").into(),
+        refresh: format!("fake-refresh-{suffix}").into(),
         ..signed_in("Example Tester")
     }
 }
@@ -261,7 +261,7 @@ fn google_wizard_hides_microsoft_approval_and_returns_to_app_password_without_da
     click(&mut h, "Sign in with Google");
     assert_eq!(page(&h), Some(Page::SignIn));
     assert!(says(&h, "Google's sign-in page is open"));
-    assert!(says(&h, "restrict sign-in to approved test users"));
+    assert!(says(&h, "ask its Workspace administrator"));
     assert!(!says(&h, "If that page says you need admin approval"));
     assert!(h.state().signing_in());
     click(&mut h, "Cancel");

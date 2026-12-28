@@ -81,7 +81,8 @@ pub fn refusal(s: &mut Session, m: &Message) -> Option<Why> {
 pub fn why_not(s: &Session, m: &Message) -> Option<Why> {
     let mb = &s.mailbox;
     let own_folder = mb.folder(m.folder).is_some_and(|f| matches!(f.kind, FolderKind::Drafts | FolderKind::Sent | FolderKind::Outbox));
-    let mine = mb.accounts.iter().any(|a| !a.email.is_empty() && a.email.eq_ignore_ascii_case(&m.from.email));
+    // The account's own address, a shared mailbox's, or one of an account's aliases (#3056).
+    let mine = mb.is_owners(&m.from.email);
     if m.draft || own_folder || mine {
         return Some(Why::Own);
     }
@@ -108,13 +109,16 @@ pub fn why_not(s: &Session, m: &Message) -> Option<Why> {
 /// `Reply-To` of another domain would learn that the address is read). The window shows it beside
 /// the emoji. `None` for a sender that isn't a valid address or is the owner's own.
 pub fn recipient(s: &Session, m: &Message) -> Option<Address> {
-    let mine = s.mailbox.accounts.iter().any(|x| !x.email.is_empty() && x.email.eq_ignore_ascii_case(&m.from.email));
-    (m.from.is_valid() && !mine).then(|| m.from.clone())
+    (m.from.is_valid() && !s.mailbox.is_owners(&m.from.email)).then(|| m.from.clone())
 }
 
 /// Enabled with a message selected that can be reacted to.
 fn needs_reactable(s: &Session) -> Option<&'static str> {
     let id = s.sel.focus()?;
+    // A collapsed group's row is no message to react to (#929).
+    if s.reading().is_none() {
+        return Some("select a message first");
+    }
     s.mailbox.message(id).and_then(|m| why_not(s, m)).map(text)
 }
 
@@ -176,7 +180,7 @@ pub fn canonical(emoji: &str) -> Option<&'static str> {
 
 fn react(s: &mut Session, v: &Value) -> CmdResult {
     p::only(v, &["id", "ids", "emoji"])?;
-    let id = p::message_strict(v)?.or(s.sel.focus()).ok_or_else(|| fail("select a message first"))?;
+    let id = p::message_strict(v)?.or(s.reading()).ok_or_else(|| fail("select a message first"))?;
     let emoji = canonical(p::req_str(v, "emoji")?).ok_or_else(|| bad("`emoji` is one of 👍 ❤️ 🎉 😂 😮 😢"))?;
     let original = s.mailbox.message(id).cloned().ok_or_else(|| failed!("no message with id {id}", id))?;
     match refusal(s, &original) {
@@ -196,7 +200,7 @@ fn react(s: &mut Session, v: &Value) -> CmdResult {
     let again = s.mailbox.messages.values().any(|m| {
         m.account == original.account
             && m.in_reply_to == original.message_id
-            && canonical(&m.body.text) == Some(emoji)
+            && canonical(&m.shown_text()) == Some(emoji)
             && s.mailbox.folder(m.folder).is_some_and(|f| matches!(f.kind, FolderKind::Outbox | FolderKind::Sent))
     });
     if again {
@@ -254,7 +258,8 @@ fn react(s: &mut Session, v: &Value) -> CmdResult {
             let Some(inbox) = s.mailbox.folder_of_kind(local, FolderKind::Inbox) else { continue };
             let copy = Message { id: 0, folder: inbox, read: false, reaction: false, ..m.clone() };
             let cid = s.mailbox.add_message(copy)?;
-            s.mailbox.apply_rules(cid);
+            let clock = s.rule_clock();
+            s.mailbox.apply_rules(cid, &clock);
         }
     }
     s.undo_send = by_wait.then_some(sent);

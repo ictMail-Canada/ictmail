@@ -71,8 +71,21 @@ fn restore_access(p: &Path) {
     let _ = p;
 }
 
+/// [`Core::open`] with automatic Send/Receive off: the first round is due at once, and one that
+/// began during a test would hold what `fill` marked as sending.
 fn open(dir: &Dir) -> Arc<Core> {
-    Core::open(FakePlatform::new(), dir.path().to_string()).unwrap()
+    Core::start_stored(
+        FakePlatform::new(),
+        |keep| {
+            let mut s = Session::new(keep.unwrap().open());
+            s.prefs.sync_minutes = 0;
+            s
+        },
+        SendReceive::new(),
+        Some(dir.path().to_string()),
+        &[],
+    )
+    .unwrap()
 }
 
 fn drain(core: &Core) -> Vec<Event> {
@@ -261,6 +274,23 @@ fn a_failed_save_keeps_the_last_good_file_and_says_so() {
 }
 
 #[test]
+fn an_encrypted_mailbox_is_left_where_it_is_and_nothing_is_kept_over_it() {
+    use mailcraft_engine::store::{self, convert, seal};
+    let dir = Dir::new();
+    std::fs::create_dir_all(&dir.0).unwrap();
+    store::save(&dir.file(), &mailcraft_model::Mailbox::with_local_account("", "")).unwrap();
+    let (id, key) = (seal::MailboxId::random().unwrap(), seal::MailboxKey::random().unwrap());
+    convert::encrypt(&dir.file(), id, &key, &Default::default(), &Default::default()).unwrap();
+    store::lock_again(&dir.file()).unwrap();
+    let before = std::fs::read(dir.file()).unwrap();
+    let core = open(&dir);
+    assert!(drain(&core).iter().any(|e| matches!(e, Event::StorageNotice { notice: StorageNotice::NotKept, .. })));
+    fill(&core);
+    assert!(block_on(core.save_now()).is_err());
+    assert_eq!(std::fs::read(dir.file()).unwrap(), before);
+}
+
+#[test]
 fn an_unreadable_file_is_set_aside_and_a_fresh_mailbox_opens() {
     let dir = Dir::new();
     std::fs::create_dir_all(&dir.0).unwrap();
@@ -326,6 +356,20 @@ fn removing_the_data_removes_the_files_and_the_sign_ins() {
     fill(&core);
     block_on(core.save_now()).unwrap();
     assert_eq!(on_disk(&dir.file()).len(), 3);
+}
+
+/// After Remove account and data the session still keeps its mailbox in the phone's file (#929
+/// review): letting go of bodies and the word index are keyed on that path, so an account added
+/// afterwards and synchronised in full would otherwise hold every body in memory until restart.
+#[test]
+fn removing_the_data_keeps_the_mailbox_file() {
+    let dir = Dir::new();
+    let core = open(&dir);
+    fill(&core);
+    block_on(core.save_now()).unwrap();
+    block_on(core.delete_local_data()).unwrap();
+    let path = block_on(core.call(|s| Ok(s.path.clone()))).unwrap();
+    assert_eq!(path, Some(dir.file()));
 }
 
 /// A core with a mailbox, its sign-in kept, and the platform that holds it.

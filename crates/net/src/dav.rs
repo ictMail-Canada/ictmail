@@ -1,415 +1,1265 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! CalDAV and CardDAV over HTTPS (RFC 4918, RFC 4791, RFC 6352, RFC 6578): finding an account's
-//! calendars and address books, and keeping them in step with `sync-collection`.
+//! The host's half of reading an account's calendars from a CalDAV server, and its contacts from a
+//! CardDAV one ([`DavAsk::contacts`]: the same read of address books) (#209):
+//! `PROPFIND`, `REPORT` and `GET` over the crate's TLS (`https`), the requests and answers
+//! of `mailcraft-dav`, and the decisions of `sync.davRequest` (what to ask) carried out; what came
+//! back is a [`DavDownload`], which the engine takes in (`sync.applyDav`).
 //!
-//! Every call blocks; the engine runs them on a worker thread, as it does [`crate::https`]. The
-//! password goes into the `Authorization` header of requests to the configured server alone,
-//! is never sent to another origin (a redirect elsewhere ends the exchange), and is never
-//! logged or put into an error. Discovery is generic — it asks the server for its principal,
-//! its home sets and the collections inside them — so it works with SOGo, Radicale, Baïkal
-//! and the rest rather than only one layout. The XML itself is read by [`mailcraft_dav`],
-//! which is pure and bounded.
+//! The rules, each held where a request is made ([`Run::call`]):
 //!
-//! Sync-collection (RFC 6578) is used where the server offers it; where it doesn't, the
-//! collection is listed whole with a depth-1 PROPFIND and the caller reconciles.
+//! - **The password is per origin and goes only in answer to that origin's own `Basic` challenge.**
+//!   Every request starts without a credential. A 401 that offers `Basic` (or is iCloud's own
+//!   without it, [`status::basic_may_answer`]) is answered, once, with
+//!   the password the owner's settings hold for *that origin* (the caller's closure is asked for it
+//!   by origin, and only when a challenge came); a 401 to the credential is "wrong password" and
+//!   stops the run (no other host is tried: lockouts). After a challenge the same origin gets the
+//!   credential up front for the rest of the run. An origin that is not one of the account's homes
+//!   is never asked, so never given anything.
+//! - **TLS, and the pinned certificate.** An `https://` address (a plain `http://` one only to this
+//!   machine, for tests), with the one certificate the owner trusted when there is one
+//!   ([`crate::https`]); a certificate the system doesn't trust is refused before any request.
+//! - **Redirects** are followed one at a time, at most [`MAX_REDIRECTS`], to an address on the
+//!   same origin only (the address is resolved against it, [`mailcraft_dav::href::Origin::resolve`]):
+//!   a redirect to another origin ends the run with [`DavProblem::Redirected`] and the credential
+//!   goes nowhere.
+//! - **Every address the server names** is resolved against the collection it came in, must be on
+//!   the origin and inside the collection, or it is left unread and counted.
+//! - **Microsoft's and Google's hosts** are never contacted ([`mailcraft_model::DavServer::check_home`],
+//!   checked for every request).
+//! - **Everything is capped:** requests and raw bytes for a run, the time it takes, pages for a
+//!   collection, resources for a collection, documents per request. A run that reaches a limit
+//!   returns what it has, says what was cut short and goes on at the next.
+//!
+//! How a collection is read, two ways and no third:
+//!
+//! - **From its token** (RFC 6578 `sync-collection`), page by page. A page is taken in whole or not
+//!   at all, and the token moves past a page only when everything it names is in the download, so
+//!   that nothing it said (a deletion least of all) is passed over. A page that could never be
+//!   taken whole, a token the server forgot and a report it refuses send the read to the other way.
+//! - **By listing it** (`PROPFIND`, Depth 1, each member's ETag), then fetching what is new or
+//!   changed by `calendar-multiget` (one by one what that couldn't bring). Only a listing that is
+//!   whole says what the collection holds ([`DavRead::members`]): that, and the server's own "gone",
+//!   are the only things that ever remove an event here. No time range is asked for, so nothing
+//!   depends on how the server or this program places a recurrence or a floating time.
+//!
+//! Each run is told what is here already ([`DavAskCollection::known`]), so one that stopped short
+//! (on its limits, its changes or a document that couldn't be had) goes on where it stopped: every
+//! run takes in at least one document or ends for a reason it says.
+//!
+//! Nothing of an address, a name, a user name or a password is logged.
 
-use mailcraft_charset::base64::STANDARD;
-use mailcraft_dav::protocol as proto;
-use mailcraft_dav::xml::{self, CALDAV, CARDDAV, DAV, Node};
-use mailcraft_model::dav::Collection;
+use std::collections::{HashMap, HashSet};
+use std::sync::Mutex;
+use std::time::{Duration, Instant};
+
+use mailcraft_dav::answer::{Collections, Entry, Multistatus};
+use mailcraft_dav::href::{Origin, TrustedOrigin};
+use mailcraft_dav::http::{HttpExchange, HttpRequest, HttpResponse, Secret, TransportError};
+use mailcraft_dav::request::{Endpoint, Kind, MAX_MULTIGET, MAX_PAGE, RequestError};
+use mailcraft_dav::status::{self, Verdict};
+use mailcraft_model::dav_down::{MAX_READ, MAX_RESOURCES, MAX_RUN_CHANGES, MAX_RUN_RAW};
+use mailcraft_model::{
+    DavAsk, DavAskCollection, DavCalendar, DavChange, DavCreated, DavDeleted, DavDownload, DavGone, DavListing, DavProblem, DavPut, DavPutOver,
+    DavRead, DavReadState, DavServer, DavUpdated, Rgb,
+};
 
 use crate::NetError;
-use crate::http::Url;
-use crate::https::{self, Request, Response};
+use crate::cert::CertificateProblem;
+use crate::https;
 
-/// The most answer a DAV exchange reads: the bound the XML reader enforces anyway.
-const MAX_ANSWER: usize = xml::MAX_BYTES;
-/// Redirects followed inside one exchange; all of them stay on the server the request went to.
-const MAX_REDIRECTS: usize = 3;
-/// Home sets and collections one discovery follows, so a hostile answer can't make it ask
-/// for thousands of URLs.
-const MAX_HOMES: usize = 32;
-const MAX_COLLECTIONS: usize = 256;
-/// Server addresses, as `http::Url` reads them.
-const MAX_URL: usize = 2_000;
+/// Most redirects followed for one request.
+pub const MAX_REDIRECTS: usize = 5;
 
-/// Why a DAV exchange didn't give what was asked. It holds no text a server wrote.
-#[derive(Debug)]
-pub enum DavError {
-    /// The connection, TLS or transport layer failed.
-    Net(NetError),
-    /// The server answered with a status that isn't a usable DAV answer (401 and 403 are the
-    /// credential's, 404 and 410 a thing that isn't there, 412 a changed document, 429 and 5xx
-    /// a busy server).
-    Status(u16),
-    /// A multistatus answer that couldn't be read within its bounds.
-    Document,
+#[path = "dav_cards.rs"]
+mod cards;
+
+/// What one run may spend.
+#[derive(Clone, Debug)]
+pub struct Limits {
+    /// Requests, redirects and the answer to a challenge included.
+    pub requests: usize,
+    /// Changed and gone resources taken in, of all the collections together.
+    pub changes: usize,
+    /// Bytes of documents taken in, of all the collections together: the document that goes past
+    /// it is the last.
+    pub raw_bytes: usize,
+    /// Pages of one collection's changes.
+    pub pages: usize,
+    /// Documents asked for one by one, for a collection (what a multiget left out).
+    pub gets: usize,
+    /// The whole run, from the first request.
+    pub patience: Duration,
 }
 
-impl std::fmt::Display for DavError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            DavError::Net(e) => std::fmt::Display::fmt(e, f),
-            DavError::Status(status) => write!(f, "the DAV server answered HTTP {status}"),
-            DavError::Document => f.write_str("the DAV server's answer couldn't be read"),
-        }
+impl Default for Limits {
+    fn default() -> Self {
+        Limits { requests: 1_500, changes: MAX_RUN_CHANGES, raw_bytes: MAX_RUN_RAW, pages: 50, gets: 100, patience: Duration::from_secs(300) }
     }
 }
 
-impl std::error::Error for DavError {}
+/// A password for an origin (`mailcraft_model::origin_of` form), asked for only when that origin
+/// has challenged.
+pub type Passwords<'a> = &'a dyn Fn(&str) -> Option<String>;
 
-impl From<NetError> for DavError {
-    fn from(e: NetError) -> DavError {
-        DavError::Net(e)
+/// The real wire: `https::send` with the owner's pinned certificate. A certificate that isn't
+/// accepted is kept for the window to show ([`Wire::certificate`]).
+pub struct Wire {
+    trusted: String,
+    certificate: Mutex<Option<CertificateProblem>>,
+}
+
+impl Wire {
+    /// A wire that accepts the certificates the system does and the one `trusted` names (a SHA-256
+    /// fingerprint), or only the system's when it is empty.
+    pub fn new(trusted: &str) -> Wire {
+        Wire { trusted: trusted.trim().to_string(), certificate: Mutex::new(None) }
+    }
+
+    /// The problem with the last certificate that was refused, once.
+    pub fn certificate(&self) -> Option<CertificateProblem> {
+        self.certificate.lock().ok().and_then(|mut held| held.take())
     }
 }
 
-/// One resource a sync reported: where it lives, its tag, and its document when the server
-/// sent it inline. An empty `etag` with no `data` is how a sync-collection answer says the
-/// resource is gone.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct Change {
-    /// The resource's absolute URL.
-    pub href: String,
-    /// Its ETag as the server wrote it (quotes kept); empty when the answer carried none.
-    pub etag: String,
-    /// The document (`calendar-data`/`card-data`), when the server inlined it.
-    pub data: Option<String>,
-}
-
-/// The answer of one collection's sync: what changed and the token to keep for the next one.
-#[derive(Clone, Debug, Default)]
-pub struct Synced {
-    pub changes: Vec<Change>,
-    /// The collection's next sync token. `None` means the server offered no sync-collection:
-    /// `changes` is then a whole listing and the caller reconciles by absence.
-    pub token: Option<String>,
-}
-
-/// A CalDAV/CardDAV account's credentials and address: the DAV root or principal URL
-/// (`https://mail.example.com/SOGo/dav/user@example.com/` for SOGo), the sign-in the server
-/// takes (the mailbox's own for most hosts), and the SHA-256 fingerprint of a certificate
-/// the owner chose to trust, as [`crate::https`] takes it.
-#[derive(Clone, Copy)]
-pub struct Dav<'a> {
-    pub base: &'a str,
-    pub user: &'a str,
-    pub password: &'a str,
-    pub trusted: &'a str,
-}
-
-impl Dav<'_> {
-    /// The calendars and address books the account has, discovered through its principal and
-    /// home sets. Empty when the server offers none — or when it isn't a DAV server at all
-    /// (the caller tells a 404/405 from an empty list by trying and reading the error).
-    pub fn discover(&self) -> Result<Vec<Collection>, DavError> {
-        let mut found: Vec<Collection> = Vec::new();
-        let mut homes: Vec<String> = Vec::new();
-        // Who is the principal? Ask the base; absent the property, the base is it.
-        let reply = self.propfind(self.base, 0, &proto::current_user_principal())?;
-        let root = multistatus(&reply)?;
-        let principal = proto::answers(&root)
-            .iter()
-            .find_map(|a| proto::prop(a, DAV, "current-user-principal"))
-            .and_then(|n| n.child(DAV, "href"))
-            .map(|n| n.text.trim())
-            .filter(|s| !s.is_empty())
-            .map(str::to_string)
-            .unwrap_or_else(|| self.base.to_string());
-        let Some(principal) = resolve(self.base, &principal) else {
-            return Ok(found);
+impl HttpExchange for Wire {
+    fn exchange(&self, request: &HttpRequest) -> Result<HttpResponse, TransportError> {
+        let fields: Vec<(&str, &str)> = request.fields().collect();
+        let sent = https::Request {
+            method: request.method().as_str(),
+            url: request.url(),
+            fields: &fields,
+            body: request.body(),
+            max_response: request.max_response_bytes(),
+            trusted: &self.trusted,
         };
-        // Depth 1 on the principal: its home sets, and on some servers the collections too.
-        let reply = self.propfind(&principal, 1, &proto::principal_collections())?;
-        let root = multistatus(&reply)?;
-        for a in proto::answers(&root) {
-            collect(&a, &principal, &mut found, &mut homes);
+        match https::send(&sent) {
+            Ok(answer) => Ok(response_of(answer)),
+            Err(NetError::Certificate(problem)) => {
+                if let Ok(mut held) = self.certificate.lock() {
+                    *held = Some(*problem);
+                }
+                Err(TransportError::Certificate)
+            }
+            Err(NetError::Connect { .. }) => Err(TransportError::Unreachable),
+            Err(other) if crate::http::is_too_long(&other) => Err(TransportError::BodyTooLarge),
+            // (Nothing of the error: it may name the server.)
+            Err(_) => Err(TransportError::Failed),
         }
-        // The collections live inside the home sets.
-        let mut none: Vec<String> = Vec::new();
-        for home in homes {
-            let reply = self.propfind(&home, 1, &proto::collections_in_home())?;
-            let root = multistatus(&reply)?;
-            for a in proto::answers(&root) {
-                collect(&a, &home, &mut found, &mut none);
+    }
+}
+
+fn response_of(answer: https::Response) -> HttpResponse {
+    let mut response = HttpResponse::new(answer.status, answer.body);
+    if let Some(location) = &answer.location {
+        response = response.with_field("location", location);
+    }
+    for challenge in &answer.challenges {
+        response = response.with_field("www-authenticate", challenge);
+    }
+    if let Some(wait) = &answer.retry_after {
+        response = response.with_field("retry-after", wait);
+    }
+    if !answer.dav.is_empty() {
+        response = response.with_field("dav", &answer.dav.join(", "));
+    }
+    if let Some(etag) = &answer.etag {
+        response = response.with_field("etag", etag);
+    }
+    response
+}
+
+/// Read what `ask` says from the real server: the job a host runs on a thread of its own. Besides
+/// the download, the certificate that was refused, when that is what stopped it.
+pub fn look(ask: &DavAsk, passwords: Passwords<'_>) -> (DavDownload, Option<CertificateProblem>) {
+    let wire = Wire::new(&ask.trusted);
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(0));
+    let download = run(ask, passwords, &wire, now, &Limits::default());
+    log::info!("calendar server: {} collections read, {:?}", download.collections.len(), download.problem);
+    (download, wire.certificate())
+}
+
+/// Why a step stopped.
+enum Fail {
+    /// The run ends: what it has is returned.
+    Stop(DavProblem),
+    /// This collection (or home) can't be read just now; the run goes on.
+    Skip,
+    /// The answer was larger than a request may bring: asking the same again brings the same.
+    TooLarge,
+}
+
+/// One origin the account's homes are on.
+struct Site {
+    key: String,
+    origin: Origin,
+    trusted: TrustedOrigin,
+    anon: Endpoint,
+    authed: Option<Endpoint>,
+    challenged: bool,
+    /// Why the origin can't be asked any more this run: every later request to it is passed over,
+    /// without being made (a wrong password is never sent twice).
+    stopped: Option<DavProblem>,
+}
+
+/// What a listing says of one calendar besides what the engine keeps.
+struct Found {
+    calendar: DavCalendar,
+    ctag: Option<String>,
+    token: Option<String>,
+    /// Whether the server offers `sync-collection` for it, when it said what it offers (a
+    /// listing without `supported-report-set` leaves it to be tried).
+    sync: Option<bool>,
+}
+
+/// How a pass over a collection's changes from its token ended.
+enum Delta {
+    /// Every page was taken in: `changes` is all that changed, and the token is the last page's.
+    Done,
+    /// Stopped after the last page that was taken in whole (or before the first): what was read
+    /// stands, the token is that page's, and the next run goes on from it.
+    Short,
+    /// The token can't be gone on from (the server forgot it, or refused the report, or a page
+    /// came that could never be taken in whole): the collection is listed afresh. `sync`: whether
+    /// a token is still worth keeping for the next time.
+    Afresh { sync: bool },
+}
+
+/// What came of fetching a set of documents.
+enum Fetched {
+    /// Each was taken in, or can never be had (gone since, too large to read, off the collection).
+    All,
+    /// Some could not be had now; they are asked for again at the next run.
+    Partly,
+}
+
+/// One document asked for by itself.
+enum Got {
+    Doc(Option<String>, String),
+    /// It is not there any more, is too large to read, or is not on the collection: asking again
+    /// brings the same.
+    Never,
+    /// Not now (an error, or an answer that was no document).
+    NotNow,
+}
+
+/// Which of two problems of one run is said. A refused password is whatever else happened: unsaid, it
+/// would be sent again at every run, and the account could be locked. The run's own limits never
+/// hide what a server said. Else it is `first`.
+fn worse(first: DavProblem, other: DavProblem) -> DavProblem {
+    if first == DavProblem::Limits || other == DavProblem::WrongPassword { other } else { first }
+}
+
+struct Run<'a> {
+    x: &'a dyn HttpExchange,
+    user: String,
+    passwords: Passwords<'a>,
+    limits: Limits,
+    started: Instant,
+    now: i64,
+    sites: Vec<Site>,
+    requests: usize,
+    /// Changes taken in so far, of all the collections.
+    changes: usize,
+    /// Bytes of documents taken in so far.
+    raw: usize,
+    signed_in: Vec<String>,
+    refused: Vec<String>,
+    skipped: u32,
+    wait: u64,
+    /// The last request ([`Run::call`]) was answered at another address than the one it was
+    /// made to.
+    redirected: bool,
+    /// Something couldn't be read for an error of the server's (a home, a collection, a
+    /// document): said as [`DavProblem::ServerErrors`] when nothing worse ended the run.
+    errors: bool,
+    /// Why a change couldn't be sent: the run reads what it can still, then ends with it.
+    write_stop: Option<DavProblem>,
+    /// What the collections hold ([`DavAsk::contacts`]).
+    kind: Kind,
+    /// The last request ([`Run::call`]) was a change that went out, and its answer doesn't say
+    /// whether it was done.
+    unsure: bool,
+    /// A collection stopped at a limit of its own: there is more of it to read.
+    more: bool,
+}
+
+/// Read what `ask` says through `x`. The passwords are asked for by origin, and only when that
+/// origin challenges ([`Passwords`]). `now` is Unix seconds (for a `Retry-After` date).
+pub fn run(ask: &DavAsk, passwords: Passwords<'_>, x: &dyn HttpExchange, now: i64, limits: &Limits) -> DavDownload {
+    let mut out = DavDownload {
+        account: ask.account,
+        email: ask.email.clone(),
+        server: ask.server.clone(),
+        generation: ask.generation,
+        contacts: ask.contacts,
+        ..Default::default()
+    };
+    let mut run = Run {
+        x,
+        user: ask.username.clone(),
+        passwords,
+        limits: limits.clone(),
+        started: Instant::now(),
+        now,
+        sites: Vec::new(),
+        requests: 0,
+        changes: 0,
+        raw: 0,
+        more: false,
+        signed_in: Vec::new(),
+        refused: Vec::new(),
+        skipped: 0,
+        wait: 0,
+        redirected: false,
+        errors: false,
+        write_stop: None,
+        kind: if ask.contacts { Kind::AddressBook } else { Kind::Calendar },
+        unsure: false,
+    };
+    // A site for each origin a home of the settings is on, and for none else.
+    let mut homes: Vec<&String> = Vec::new();
+    // Whether a home was left out: what is listed is then not all there is.
+    let mut left_out = ask.homes.len() > DavServer::MAX_HOMES;
+    for home in ask.homes.iter().take(DavServer::MAX_HOMES) {
+        if DavServer::check_home(home).is_err() {
+            run.skipped = run.skipped.saturating_add(1);
+            left_out = true;
+            continue;
+        }
+        if run.add_site(home) {
+            homes.push(home);
+        } else {
+            left_out = true;
+        }
+    }
+    if homes.is_empty() {
+        out.problem = DavProblem::NotCalendarServer;
+        cards::not_sent(&ask.writes, &mut out.written);
+        return out;
+    }
+    let ended = if ask.writes.is_empty() { run.work(ask, &homes, left_out, &mut out) } else { run.send(&ask.writes, &mut out.written) };
+    // Wherever the reading stopped, what stopped a change before isn't lost over it.
+    let stopped = match (ended, run.write_stop) {
+        (Err(Fail::Stop(problem)), Some(first)) => Some(worse(problem, first)),
+        (Err(Fail::Stop(problem)), None) => Some(problem),
+        (_, first) => first,
+    };
+    if let Some(problem) = stopped {
+        out.problem = problem;
+    } else if run.errors {
+        // (So that the window says it, rather than the run going round the same failure quietly.)
+        out.problem = DavProblem::ServerErrors;
+    } else if run.more {
+        out.problem = DavProblem::Limits;
+    }
+    out.wait = run.wait;
+    out.signed_in = run.signed_in;
+    out.refused = run.refused;
+    out.skipped = run.skipped;
+    out
+}
+
+impl Run<'_> {
+    fn add_site(&mut self, url: &str) -> bool {
+        let Some(key) = mailcraft_model::origin_of(url) else { return false };
+        if self.sites.iter().any(|site| site.key == key) {
+            return true;
+        }
+        let (Ok(origin), Ok(trusted)) = (Origin::parse(url), TrustedOrigin::from_account_settings(url)) else { return false };
+        let anon = Endpoint::new(trusted.clone(), None);
+        self.sites.push(Site { key, origin, trusted, anon, authed: None, challenged: false, stopped: None });
+        true
+    }
+
+    fn site_of(&self, url: &str) -> Option<usize> {
+        let key = mailcraft_model::origin_of(url)?;
+        self.sites.iter().position(|site| site.key == key)
+    }
+
+    /// The run is over once it has brought as many changes as it may.
+    fn room(&self) -> Result<(), Fail> {
+        if self.changes >= self.limits.changes { Err(Fail::Stop(DavProblem::Limits)) } else { Ok(()) }
+    }
+
+    /// Keeps one change, when there is room for it.
+    fn push(&mut self, out: &mut DavRead, change: DavChange) -> Result<(), Fail> {
+        self.room()?;
+        self.changes += 1;
+        out.changes.push(change);
+        Ok(())
+    }
+
+    fn push_gone(&mut self, out: &mut DavRead, hrefs: Vec<String>) -> Result<(), Fail> {
+        hrefs.into_iter().try_for_each(|href| self.push(out, DavChange { href, gone: true, ..Default::default() }))
+    }
+
+    fn skip(&mut self, count: usize) {
+        self.skipped = self.skipped.saturating_add(u32::try_from(count).unwrap_or(u32::MAX));
+    }
+
+    /// The events made here, put into their collections before anything is read (#209 D6): each
+    /// with `If-None-Match: *`, so that nothing the server has is overwritten, and never through a
+    /// redirect. The read that follows brings what the server made of them.
+    fn put_creates(&mut self, ask: &DavAsk, out: &mut DavDownload) {
+        for create in ask.creates.iter().take(mailcraft_model::remote::MAX_EVENT_OPS) {
+            let mut answer = DavCreated { event: create.event, ..Default::default() };
+            let (collection, name, body) = (create.collection.as_str(), create.name.as_str(), create.body.as_str());
+            let Some(site) = self.site_of(collection) else {
+                // (Off every origin of the homes: nothing goes there.)
+                self.skip(1);
+                out.created.push(answer);
+                continue;
+            };
+            let url = match self.sites.get(site).map(|s| s.anon.put_create(Kind::Calendar, collection, name, body)) {
+                Some(Ok((url, _))) => url,
+                // A name or a document no server would take as it is: it stays on this computer.
+                _ => {
+                    answer.outcome = DavPut::Refused;
+                    out.created.push(answer);
+                    continue;
+                }
+            };
+            let build = |e: &Endpoint, target: &str| {
+                if target != url {
+                    return Err(RequestError::Invalid);
+                }
+                e.put_create(Kind::Calendar, collection, name, body).map(|(_, request)| request)
+            };
+            match self.call(site, &url, &build) {
+                Ok(response) => {
+                    answer.outcome = match status::classify(&response, self.now) {
+                        Verdict::Done => DavPut::Created,
+                        Verdict::PreconditionFailed => DavPut::Exists,
+                        // (Gone: the calendar itself isn't there any more.)
+                        Verdict::Gone | Verdict::Forbidden | Verdict::InsufficientStorage | Verdict::PreconditionRequired => DavPut::Refused,
+                        Verdict::Other(code) if (400..500).contains(&code) => DavPut::Refused,
+                        // (The server failed: said, as it is tried again.)
+                        _ => {
+                            self.errors = true;
+                            DavPut::NotNow
+                        }
+                    };
+                    if answer.outcome == DavPut::Created {
+                        answer.etag = usable(response.header("etag"));
+                    }
+                    if matches!(answer.outcome, DavPut::Created | DavPut::Exists) {
+                        answer.href = url.clone();
+                    }
+                    out.created.push(answer);
+                }
+                Err(Fail::Stop(problem)) => {
+                    out.created.push(answer);
+                    self.write_stopped(problem);
+                }
+                Err(_) => {
+                    self.errors = true;
+                    out.created.push(answer);
+                }
             }
         }
-        Ok(found)
     }
 
-    /// Keep one collection in step: everything that changed since `token` (everything, when
-    /// `token` is empty), and the token to keep. A token the server no longer honours gets
-    /// one fresh start. Where the server has no sync-collection, the whole collection is
-    /// listed and `token` comes back `None`.
-    pub fn sync(&self, collection: &str, token: &str, contacts: bool) -> Result<Synced, DavError> {
-        let data = if contacts { (CARDDAV, "card-data") } else { (CALDAV, "calendar-data") };
-        let reply = self.propfind(collection, 0, &proto::collection_state())?;
-        let root = multistatus(&reply)?;
-        let state = proto::answers(&root).into_iter().next();
-        let Some(state) = state else { return Err(DavError::Document) };
-        if !proto::supports_sync(&state) {
-            return self.listing(collection, data);
-        }
-        // A stale token is answered 410: ask again with none, once.
-        let mut reply = self.report(collection, &proto::sync_collection(token, data))?;
-        if reply.status == 410 && !token.is_empty() {
-            reply = self.report(collection, &proto::sync_collection("", data))?;
-        }
-        let root = multistatus(&reply)?;
-        let mut changes = Vec::new();
-        for c in proto::changes(&root, data.0, data.1) {
-            if let Some(href) = resolve(collection, c.href) {
-                changes.push(Change { href, etag: c.etag.unwrap_or_default().to_string(), data: c.data.map(str::to_string) });
-            }
-        }
-        // The next token is a property of the collection, read after the changes.
-        let reply = self.propfind(collection, 0, &proto::collection_state())?;
-        let root = multistatus(&reply)?;
-        Ok(Synced { changes, token: proto::sync_token(&root) })
-    }
-
-    /// One resource's document (`.ics`/`.vcf`) and its ETag, for servers that don't inline it
-    /// in a sync answer and for edits that are guarded by the tag (`put`, `delete`). `url` is
-    /// the absolute address a [`Change`] or discovery gave; the tag is empty when the answer
-    /// carried none.
-    pub fn fetch(&self, url: &str) -> Result<(String, String), DavError> {
-        let reply = self.exchange("GET", url, None, None, &[], &[])?;
-        if reply.status != 200 {
-            return Err(DavError::Status(reply.status));
-        }
-        let body = String::from_utf8(reply.body).map_err(|_| DavError::Document)?;
-        Ok((body, reply.etag.unwrap_or_default()))
-    }
-
-    /// Create (`etag` `None`: `If-None-Match: *`) or update (`etag`: `If-Match`) one resource's
-    /// document. A 412 means the document changed since its tag was read: fetch it again. The
-    /// answer's own ETag comes back when the server gives one (empty when it doesn't): it is
-    /// the version just written, for the next guarded change.
-    pub fn put(&self, url: &str, content_type: &str, body: &[u8], etag: Option<&str>) -> Result<String, DavError> {
-        let extra: Vec<(String, String)> = match etag {
-            Some(tag) => vec![("If-Match".to_string(), tag.to_string())],
-            None => vec![("If-None-Match".to_string(), "*".to_string())],
-        };
-        let reply = self.exchange("PUT", url, None, Some(content_type), &extra, body)?;
-        if matches!(reply.status, 200 | 201 | 204) { Ok(reply.etag.unwrap_or_default()) } else { Err(DavError::Status(reply.status)) }
-    }
-
-    /// Remove one resource, guarded by its tag when one is known (`If-Match`).
-    pub fn delete(&self, url: &str, etag: Option<&str>) -> Result<(), DavError> {
-        let extra: Vec<(String, String)> = etag.map(|tag| vec![("If-Match".to_string(), tag.to_string())]).unwrap_or_default();
-        let reply = self.exchange("DELETE", url, None, None, &extra, &[])?;
-        if matches!(reply.status, 200 | 202 | 204) { Ok(()) } else { Err(DavError::Status(reply.status)) }
-    }
-
-    /// One exchange with headers already built: Basic credentials, the headers asked for,
-    /// and redirects followed only while they stay on the same server.
-    fn exchange(
-        &self,
-        method: &str,
-        url: &str,
-        depth: Option<u8>,
-        content_type: Option<&str>,
-        extra: &[(String, String)],
-        body: &[u8],
-    ) -> Result<Response, DavError> {
-        let mut current = checked(url).ok_or(DavError::Document)?;
-        let mut reply = self.once(method, &current, depth, content_type, extra, body)?;
-        for _ in 0..MAX_REDIRECTS {
-            let location = match reply.status {
-                301 | 302 | 303 | 307 | 308 => reply.location.clone(),
-                _ => None,
+    /// The resources of events deleted here, deleted on the server after the creates and before
+    /// the read (#209 D6): each only while it has the ETag it was read with (`If-Match`), never
+    /// through a redirect.
+    fn deletes(&mut self, ask: &DavAsk, out: &mut DavDownload) {
+        for delete in ask.deletes.iter().take(mailcraft_model::remote::MAX_EVENT_OPS) {
+            let mut answer = DavDeleted { href: delete.href.clone(), ..Default::default() };
+            let (collection, href, etag) = (delete.collection.as_str(), delete.href.as_str(), delete.etag.as_str());
+            let Some(site) = self.site_of(href) else {
+                self.skip(1);
+                out.deleted.push(answer);
+                continue;
             };
-            let Some(location) = location else { return Ok(reply) };
-            let Some(next) = resolve(&current, &location).filter(|n| same_origin(&current, n)) else {
-                return Ok(reply);
-            };
-            current = next;
-            reply = self.once(method, &current, depth, content_type, extra, body)?;
-        }
-        Ok(reply)
-    }
-
-    /// One request, no redirects: the `Authorization` header is the only place the password
-    /// goes, and only ever to `url`'s own server.
-    fn once(
-        &self,
-        method: &str,
-        url: &str,
-        depth: Option<u8>,
-        content_type: Option<&str>,
-        extra: &[(String, String)],
-        body: &[u8],
-    ) -> Result<Response, DavError> {
-        let auth = format!("Basic {}", STANDARD.encode(format!("{}:{}", self.user, self.password)));
-        let mut fields: Vec<(String, String)> = Vec::with_capacity(4 + extra.len());
-        fields.push(("Authorization".to_string(), auth));
-        if let Some(depth) = depth {
-            fields.push(("Depth".to_string(), depth.to_string()));
-        }
-        if let Some(content_type) = content_type {
-            fields.push(("Content-Type".to_string(), content_type.to_string()));
-        }
-        fields.extend(extra.iter().cloned());
-        let refs: Vec<(&str, &str)> = fields.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
-        Ok(https::send(&Request { method, url, fields: &refs, body, max_response: MAX_ANSWER, trusted: self.trusted })?)
-    }
-
-    fn propfind(&self, url: &str, depth: u8, body: &str) -> Result<Response, DavError> {
-        self.exchange("PROPFIND", url, Some(depth), Some("application/xml; charset=utf-8"), &[], body.as_bytes())
-    }
-
-    fn report(&self, url: &str, body: &str) -> Result<Response, DavError> {
-        self.exchange("REPORT", url, None, Some("application/xml; charset=utf-8"), &[], body.as_bytes())
-    }
-
-    /// The depth-1 fallback for a collection with no sync-collection: every member with its
-    /// tag and document.
-    fn listing(&self, collection: &str, data: proto::Prop) -> Result<Synced, DavError> {
-        let reply = self.propfind(collection, 1, &proto::listing(data))?;
-        let root = multistatus(&reply)?;
-        let mut changes = Vec::new();
-        for a in proto::answers(&root) {
-            let Some(href) = resolve(collection, a.href) else { continue };
-            let document = proto::prop(&a, data.0, data.1).map(proto::text);
-            let tag = proto::prop(&a, DAV, "getetag").map(proto::text);
-            // The collection answers for itself too; a member is what carries a document or,
-            // failing that, a tag at another address.
-            if document.is_none() && (tag.is_none() || href == collection) {
+            // (An ETag no precondition may name: it can't go now or later.)
+            if self.sites.get(site).is_some_and(|s| s.anon.delete(collection, href, etag).is_err()) {
+                answer.outcome = DavGone::Refused;
+                out.deleted.push(answer);
                 continue;
             }
-            changes.push(Change { href, etag: tag.unwrap_or_default().to_string(), data: document.map(str::to_string) });
-        }
-        Ok(Synced { changes, token: None })
-    }
-}
-
-/// One answer of a propfind on `against`: a collection to keep, or a home set to look in.
-fn collect(a: &proto::Answer<'_>, against: &str, found: &mut Vec<Collection>, homes: &mut Vec<String>) {
-    let kind = proto::kind(a);
-    // A directory lists users for lookups; syncing it would merge every account it names
-    // into the owner's contacts.
-    if kind.directory {
-        return;
-    }
-    if kind.calendar || kind.addressbook {
-        let Some(href) = resolve(against, a.href) else { return };
-        if found.len() >= MAX_COLLECTIONS || found.iter().any(|c| c.href == href) {
-            return;
-        }
-        found.push(Collection { account: 0, href: href.clone(), name: name_of(a, &href), contacts: kind.addressbook, read_only: !can_write(a) });
-        return;
-    }
-    for (ns, prop_name) in [(CALDAV, "calendar-home-set"), (CARDDAV, "addressbook-home-set")] {
-        for h in proto::home_sets(a, ns, prop_name) {
-            if let Some(url) = resolve(against, h)
-                && homes.len() < MAX_HOMES
-                && !homes.contains(&url)
-            {
-                homes.push(url);
+            let build = |e: &Endpoint, target: &str| {
+                if target != href {
+                    return Err(RequestError::Invalid);
+                }
+                e.delete(collection, href, etag)
+            };
+            match self.call(site, href, &build) {
+                Ok(response) => {
+                    answer.outcome = match status::classify(&response, self.now) {
+                        Verdict::Done | Verdict::Gone => DavGone::Deleted,
+                        Verdict::PreconditionFailed => DavGone::Changed,
+                        Verdict::Forbidden | Verdict::PreconditionRequired => DavGone::Refused,
+                        Verdict::Other(code) if (400..500).contains(&code) => DavGone::Refused,
+                        // (The server failed: said, as it is tried again.)
+                        _ => {
+                            self.errors = true;
+                            DavGone::NotNow
+                        }
+                    };
+                    out.deleted.push(answer);
+                }
+                Err(Fail::Stop(problem)) => {
+                    out.deleted.push(answer);
+                    self.write_stopped(problem);
+                }
+                Err(_) => {
+                    self.errors = true;
+                    out.deleted.push(answer);
+                }
             }
         }
     }
-}
 
-/// The multistatus of a 207 answer; any other status is the server's refusal.
-fn multistatus(reply: &Response) -> Result<Node, DavError> {
-    if reply.status != 207 {
-        return Err(DavError::Status(reply.status));
-    }
-    xml::parse(&reply.body).map_err(|_| DavError::Document)
-}
-
-/// A URL that parses as the `http` layer reads one: https (or loopback http for tests),
-/// bounded, no credentials inside.
-fn checked(url: &str) -> Option<String> {
-    Url::parse(url).ok().map(|_| url.to_string())
-}
-
-/// Whether `a` and `b` name the same server, spoken to the same way: credentials may follow a
-/// redirect only there.
-fn same_origin(a: &str, b: &str) -> bool {
-    let port = |u: &Url| match (u.port, u.secure) {
-        (0, true) => 443,
-        (0, false) => 80,
-        (port, _) => port,
-    };
-    match (Url::parse(a), Url::parse(b)) {
-        (Ok(x), Ok(y)) => x.secure == y.secure && x.host.eq_ignore_ascii_case(&y.host) && port(&x) == port(&y),
-        _ => false,
-    }
-}
-
-/// Join a `DAV:href` against the URL it was answered to: an absolute address stays, `/path`
-/// keeps the origin, anything else merges under the base's directory with `.` and `..` folded.
-/// `None` for what can't be a DAV address (another scheme's reference, a query, a fragment).
-fn resolve(base: &str, href: &str) -> Option<String> {
-    let href = href.trim();
-    if href.is_empty() || href.len() > MAX_URL || href.contains(['?', '#']) {
-        return None;
-    }
-    if href.starts_with("https://") || href.starts_with("http://") {
-        return checked(href);
-    }
-    if href.starts_with("//") {
-        return None;
-    }
-    let scheme_end = base.find("://")? + 3;
-    let path_at = base[scheme_end..].find('/').map(|i| scheme_end + i).unwrap_or(base.len());
-    let origin = &base[..path_at];
-    let merged = if href.starts_with('/') {
-        format!("{origin}{href}")
-    } else {
-        match base.rfind('/').filter(|&i| i >= path_at) {
-            Some(i) => format!("{}/{href}", &base[..i]),
-            None => format!("{origin}/{href}"),
-        }
-    };
-    normalize(&merged)
-}
-
-/// Fold `.` and `..` out of a URL's path, keeping its authority and any trailing slash.
-fn normalize(url: &str) -> Option<String> {
-    let scheme_end = url.find("://")? + 3;
-    let path_at = url[scheme_end..].find('/').map(|i| scheme_end + i).unwrap_or(url.len());
-    let (head, path) = url.split_at(path_at);
-    let trailing = path.ends_with('/');
-    let mut parts: Vec<&str> = Vec::new();
-    for seg in path.split('/') {
-        match seg {
-            "" | "." => {}
-            ".." => {
-                parts.pop();
+    /// The documents of events changed here, put over their resources after the deletes and before
+    /// the read (#209 D6): each only while it has the ETag it was read with (`If-Match`), never
+    /// through a redirect.
+    fn updates(&mut self, ask: &DavAsk, out: &mut DavDownload) {
+        for update in ask.updates.iter().take(mailcraft_model::remote::MAX_EVENT_OPS) {
+            let mut answer = DavUpdated { href: update.href.clone(), ..Default::default() };
+            let (collection, href, etag, body) = (update.collection.as_str(), update.href.as_str(), update.etag.as_str(), update.body.as_str());
+            let Some(site) = self.site_of(href) else {
+                self.skip(1);
+                out.updated.push(answer);
+                continue;
+            };
+            // (Such an ETag, or a document too large to send: it can't go now or later.)
+            if self.sites.get(site).is_some_and(|s| s.anon.put_change(Kind::Calendar, collection, href, etag, body).is_err()) {
+                answer.outcome = DavPutOver::Refused;
+                out.updated.push(answer);
+                continue;
             }
-            s => parts.push(s),
+            let build = |e: &Endpoint, target: &str| {
+                if target != href {
+                    return Err(RequestError::Invalid);
+                }
+                e.put_change(Kind::Calendar, collection, href, etag, body)
+            };
+            match self.call(site, href, &build) {
+                Ok(response) => {
+                    answer.outcome = match status::classify(&response, self.now) {
+                        Verdict::Done => DavPutOver::Done,
+                        Verdict::PreconditionFailed | Verdict::Gone => DavPutOver::Conflict,
+                        Verdict::Forbidden | Verdict::InsufficientStorage | Verdict::PreconditionRequired => DavPutOver::Refused,
+                        Verdict::Other(code) if (400..500).contains(&code) => DavPutOver::Refused,
+                        // (The server failed: said, as it is tried again.)
+                        _ => {
+                            self.errors = true;
+                            DavPutOver::NotNow
+                        }
+                    };
+                    out.updated.push(answer);
+                }
+                Err(Fail::Stop(problem)) => {
+                    out.updated.push(answer);
+                    self.write_stopped(problem);
+                }
+                // (Redirected, or an answer too large: said, as it is tried again.)
+                Err(_) => {
+                    self.errors = true;
+                    out.updated.push(answer);
+                }
+            }
         }
     }
-    let mut out = format!("{head}/{}", parts.join("/"));
-    if trailing && !out.ends_with('/') {
-        out.push('/');
+
+    fn work(&mut self, ask: &DavAsk, homes: &[&String], left_out: bool, out: &mut DavDownload) -> Result<(), Fail> {
+        // (A change that can't be sent stops nothing else: what the other origins have is read.)
+        self.put_creates(ask, out);
+        self.deletes(ask, out);
+        self.updates(ask, out);
+        // The calendars of the homes, when they are to be listed.
+        let mut found: Vec<Found> = Vec::new();
+        let mut stopped = None;
+        // Homes at which there is no calendar, as far as their addresses go.
+        let mut without = 0usize;
+        if ask.list_homes {
+            let mut listing = DavListing { complete: !left_out, ..Default::default() };
+            for home in homes {
+                match self.list_home(home) {
+                    Ok(listed) => {
+                        listing.complete &= listed.whole;
+                        without += usize::from(listed.no_home || (listed.whole && listed.found.is_empty()));
+                        self.errors |= listed.no_home;
+                        for item in listed.found {
+                            if found.iter().all(|have| have.calendar.href != item.calendar.href) {
+                                if found.len() >= DavServer::MAX_COLLECTIONS {
+                                    listing.capped = true;
+                                } else {
+                                    found.push(item);
+                                }
+                            }
+                        }
+                    }
+                    Err(Fail::Stop(problem)) => {
+                        listing.complete = false;
+                        stopped = Some(problem);
+                        break;
+                    }
+                    Err(_) => {
+                        listing.complete = false;
+                        self.errors = true;
+                    }
+                }
+            }
+            listing.complete &= !listing.capped;
+            listing.calendars = found.iter().map(|f| f.calendar.clone()).collect();
+            out.listing = Some(listing);
+        }
+        if let Some(problem) = stopped {
+            return Err(Fail::Stop(problem));
+        }
+        // None of the homes holds a calendar, and none is kept here from them: the address is likely
+        // wrong (a server's root, #2689), and that is said rather than the server's errors. (An
+        // account whose last calendar was deleted on the server comes here too.)
+        if ask.list_homes && ask.collections.is_empty() && without == homes.len() {
+            return Err(Fail::Stop(DavProblem::NotCalendarServer));
+        }
+        // The collections to read: those listed, else those that are known.
+        let known: HashMap<&str, &DavAskCollection> = ask.collections.iter().map(|c| (c.href.as_str(), c)).collect();
+        // (Those it found in the order they are asked in, which gives each its turn at being the
+        // first: one may use up the run. One that isn't known yet comes before them.)
+        let turn: HashMap<&str, usize> = ask.collections.iter().enumerate().map(|(n, c)| (c.href.as_str(), n)).collect();
+        found.sort_by_key(|f| turn.get(f.calendar.href.as_str()).copied());
+        let targets: Vec<(DavAskCollection, Option<&Found>)> = if ask.list_homes {
+            found
+                .iter()
+                // (A calendar the engine has no room for is not read: it would be read whole at
+                // every run, and none of it kept.)
+                .filter(|f| !ask.no_room || known.contains_key(f.calendar.href.as_str()))
+                .map(|f| {
+                    let ask = known
+                        .get(f.calendar.href.as_str())
+                        .map(|c| (*c).clone())
+                        .unwrap_or_else(|| DavAskCollection { href: f.calendar.href.clone(), ..Default::default() });
+                    (ask, Some(f))
+                })
+                .collect()
+        } else {
+            ask.collections.iter().take(DavServer::MAX_COLLECTIONS).map(|c| (c.clone(), None)).collect()
+        };
+        for (collection, listed) in &targets {
+            self.room()?;
+            let mut read = DavRead { href: collection.href.clone(), ..Default::default() };
+            let ended = self.read_collection(collection, *listed, &mut read);
+            if ended.is_err() {
+                read.complete = false;
+            }
+            if let Err(Fail::Skip | Fail::TooLarge) = ended {
+                self.errors = true;
+            }
+            if read.state != DavReadState::Skipped || !read.changes.is_empty() {
+                out.collections.push(read);
+            }
+            if let Err(Fail::Stop(problem)) = ended {
+                return Err(Fail::Stop(problem));
+            }
+        }
+        Ok(())
     }
-    checked(&out)
-}
 
-/// The collection's name: its `displayname`, else the last path segment less a document
-/// suffix (`personal.ics` reads `personal`).
-fn name_of(a: &proto::Answer<'_>, href: &str) -> String {
-    if let Some(name) = proto::prop(a, DAV, "displayname").map(proto::text).filter(|s| !s.is_empty()) {
-        return name.to_string();
+    /// A change couldn't be sent, for `problem`.
+    fn write_stopped(&mut self, problem: DavProblem) {
+        self.write_stop = Some(self.write_stop.map_or(problem, |first| worse(first, problem)));
     }
-    let segment = href.rsplit('/').find(|s| !s.is_empty()).unwrap_or(href);
-    segment.trim_end_matches(".ics").trim_end_matches(".vcf").to_string()
+
+    /// One request, with its challenge and its redirects. `build` makes the request for an address
+    /// on the endpoint it is given. [`Run::redirected`] says afterwards whether the answer came
+    /// from another address than `url`. An origin that stopped a change ([`Run::write_stop`]) is
+    /// asked nothing more this run: what it holds is passed over, and the other origins are read.
+    fn call(&mut self, site: usize, url: &str, build: &dyn Fn(&Endpoint, &str) -> Result<HttpRequest, RequestError>) -> Result<HttpResponse, Fail> {
+        if self.sites.get(site).is_some_and(|held| held.stopped.is_some()) {
+            return Err(Fail::Skip);
+        }
+        let answer = self.call_site(site, url, build);
+        if let (Err(Fail::Stop(problem)), Some(held)) = (&answer, self.sites.get_mut(site)) {
+            held.stopped = Some(*problem);
+        }
+        answer
+    }
+
+    fn call_site(
+        &mut self,
+        site: usize,
+        url: &str,
+        build: &dyn Fn(&Endpoint, &str) -> Result<HttpRequest, RequestError>,
+    ) -> Result<HttpResponse, Fail> {
+        let mut target = url.to_string();
+        let mut redirects = 0;
+        let mut retried = false;
+        (self.redirected, self.unsure) = (false, false);
+        loop {
+            if self.requests >= self.limits.requests || self.started.elapsed() >= self.limits.patience {
+                return Err(Fail::Stop(DavProblem::Limits));
+            }
+            self.requests += 1;
+            let (built, sent_credential) = {
+                let Some(held) = self.sites.get(site) else { return Err(Fail::Skip) };
+                let endpoint = if held.challenged { held.authed.as_ref().unwrap_or(&held.anon) } else { &held.anon };
+                (build(endpoint, &target), held.challenged && held.authed.is_some())
+            };
+            let request = match built {
+                Ok(request) => request,
+                Err(_) => {
+                    // An address off the origin, or one that is none: left alone.
+                    self.skip(1);
+                    return Err(Fail::Skip);
+                }
+            };
+            // Never to Microsoft's or Google's hosts, whatever an answer said.
+            if DavServer::check_home(request.url()).is_err() {
+                self.skip(1);
+                return Err(Fail::Skip);
+            }
+            let response = match self.x.exchange(&request) {
+                Ok(response) => response,
+                Err(TransportError::Certificate) => return Err(Fail::Stop(DavProblem::Certificate)),
+                Err(TransportError::Unreachable) => return Err(Fail::Stop(DavProblem::Unreachable)),
+                Err(TransportError::BodyTooLarge) => {
+                    self.unsure = !request.is_repeatable();
+                    return Err(Fail::TooLarge);
+                }
+                // (One more try of what may be asked twice.)
+                Err(TransportError::Failed) if request.is_repeatable() && !retried => {
+                    retried = true;
+                    continue;
+                }
+                Err(_) => {
+                    self.unsure = !request.is_repeatable();
+                    return Err(Fail::Stop(DavProblem::Unreachable));
+                }
+            };
+            match status::classify(&response, self.now) {
+                Verdict::Unauthorized => {
+                    if sent_credential {
+                        self.refused.extend(self.sites.get(site).map(|held| held.key.clone()).filter(|key| !self.refused.contains(key)));
+                        return Err(Fail::Stop(DavProblem::WrongPassword));
+                    }
+                    if !self.sites.get(site).is_some_and(|held| status::basic_may_answer(&response, &held.origin)) {
+                        return Err(Fail::Stop(DavProblem::UnsupportedSignIn));
+                    }
+                    self.answer_challenge(site)?;
+                }
+                Verdict::Redirect(status) => {
+                    redirects += 1;
+                    // (303: look there for what came of it. It is not sent there again.)
+                    if status == 303 && !request.is_repeatable() {
+                        self.unsure = true;
+                        return Err(Fail::Stop(DavProblem::Redirected));
+                    }
+                    let Some(held) = self.sites.get(site) else { return Err(Fail::Skip) };
+                    let next = response.header("location").and_then(|location| held.origin.resolve(&target, location).ok());
+                    match next {
+                        Some(next) if redirects <= MAX_REDIRECTS => target = next,
+                        // Another origin, an address that is none, or too many: nothing goes there.
+                        _ => return Err(Fail::Stop(DavProblem::Redirected)),
+                    }
+                }
+                Verdict::Wait(seconds) => {
+                    self.wait = seconds;
+                    self.unsure = response.status() == 503 && !request.is_repeatable();
+                    return Err(Fail::Stop(DavProblem::Busy));
+                }
+                _ => {
+                    if sent_credential {
+                        let key = self.sites.get(site).map(|s| s.key.clone()).unwrap_or_default();
+                        if !self.signed_in.contains(&key) {
+                            self.signed_in.push(key);
+                        }
+                    }
+                    self.redirected = redirects > 0;
+                    return Ok(response);
+                }
+            }
+        }
+    }
+
+    /// The origin challenged with `Basic`: the credential for it, asked for now and for this origin
+    /// alone.
+    fn answer_challenge(&mut self, site: usize) -> Result<(), Fail> {
+        let Some(held) = self.sites.get(site) else { return Err(Fail::Skip) };
+        let Some(password) = (self.passwords)(&held.key) else { return Err(Fail::Stop(DavProblem::NeedsPassword)) };
+        let Ok(secret) = Secret::basic(&self.user, &password) else {
+            return Err(Fail::Stop(DavProblem::WrongPassword));
+        };
+        let authed = Endpoint::new(held.trusted.clone(), Some(secret));
+        if let Some(held) = self.sites.get_mut(site) {
+            held.authed = Some(authed);
+            held.challenged = true;
+        }
+        Ok(())
+    }
+
+    /// The multistatus of a 207 answer, or why not.
+    fn multistatus(&self, site: usize, response: &HttpResponse, base: &str) -> Result<Multistatus, Fail> {
+        let origin = &self.sites.get(site).ok_or(Fail::Skip)?.origin;
+        match status::classify(response, self.now) {
+            Verdict::Multistatus => Multistatus::parse(response.body(), origin, base).map_err(|_| Fail::Skip),
+            _ => Err(Fail::Skip),
+        }
+    }
+
+    /// Whether `href` is a resource inside `collection` on its origin: what a member must be.
+    fn inside(&self, site: usize, collection: &str, href: &str) -> bool {
+        self.sites.get(site).is_some_and(|s| s.origin.is_within(collection, href))
+    }
+
+    // ---- listing --------------------------------------------------------------------------
+
+    /// A home's calendars. `whole` only when every child of the home was understood: one whose
+    /// properties failed, whose address was left out or that was past a cap may be a calendar, and
+    /// a calendar that is not listed is taken for one that is gone.
+    fn list_home(&mut self, home: &str) -> Result<Listed, Fail> {
+        let Some(site) = self.site_of(home) else { return Err(Fail::Skip) };
+        let response = self.call(site, home, &|ep, url| ep.propfind_collections(url))?;
+        // (Answered at another address: what it lists is no proof of what this home holds.)
+        let redirected = self.redirected;
+        // (What a server says of an address that is no collection: iCloud's root answers 400, others
+        // 404 or 405.)
+        if matches!(response.status(), 400 | 404 | 405 | 410) {
+            return Ok(Listed { found: Vec::new(), whole: false, no_home: true });
+        }
+        let mut ms = self.multistatus(site, &response, home)?;
+        // (The server may spell the home itself otherwise than it was typed, `%40` for `@`: what is
+        // in it is spelled that way too, #2956. An address relative to the one that was asked comes
+        // out in the typed spelling, and is kept in the server's like the others.)
+        let mut home = home.to_owned();
+        if !has_base(&ms)
+            && let Some(held) = self.sites.get(site)
+            && let Some(own) = ms.entries.iter_mut().find(|e| held.origin.is_same(&home, &e.href))
+        {
+            own.is_base = true;
+            let folder = |url: &str| format!("{}/", url.split('?').next().unwrap_or(url).trim_end_matches('/'));
+            let (typed, spelled) = (folder(&home), folder(&own.href));
+            home = own.href.clone();
+            for e in ms.entries.iter_mut().filter(|e| !e.is_base) {
+                if let Some(rest) = e.href.strip_prefix(&typed) {
+                    e.href = format!("{spelled}{rest}");
+                }
+            }
+        }
+        self.skip(ms.skipped);
+        let understood = ms.entries.iter().filter(|e| !e.is_base).all(|e| (200..300).contains(&e.status) && e.typed);
+        let mut whole = !redirected && understood && has_base(&ms) && ms.skipped == 0 && !ms.capped && !ms.truncated;
+        // Only what is inside the home is one of its calendars.
+        let before = ms.entries.len();
+        ms.entries.retain(|e| e.is_base || self.inside(site, &home, &e.href));
+        if ms.entries.len() != before {
+            self.skip(before - ms.entries.len());
+            whole = false;
+        }
+        let listed = Collections::from_listing(ms);
+        whole &= !listed.capped && listed.skipped == 0;
+        let found = if self.kind == Kind::AddressBook { &listed.address_books } else { &listed.calendars };
+        Ok(Listed { found: found.iter().map(found_of).collect(), whole, no_home: false })
+    }
+
+    // ---- one collection -------------------------------------------------------------------
+
+    fn read_collection(&mut self, coll: &DavAskCollection, listed: Option<&Found>, out: &mut DavRead) -> Result<(), Fail> {
+        let Some(site) = self.site_of(&coll.href) else {
+            // (Not on an origin of the homes: never asked.)
+            self.skip(1);
+            return Err(Fail::Skip);
+        };
+        // (Asked before anything is read: a change made while the collection is read is after
+        // them, and is seen again at the next run.)
+        let (ctag, token) = match listed {
+            Some(found) => (found.ctag.clone(), found.token.clone()),
+            None => self.state_of(site, &coll.href)?,
+        };
+        let same_token = !coll.sync_token.is_empty() && token.as_deref() == Some(coll.sync_token.as_str());
+        let same_ctag = !coll.ctag.is_empty() && ctag.as_deref() == Some(coll.ctag.as_str());
+        if same_token || same_ctag {
+            out.state = DavReadState::Unchanged;
+            return Ok(());
+        }
+        out.state = DavReadState::Read;
+        let known: HashMap<&str, &str> = coll.known.iter().map(|k| (k.href.as_str(), k.etag.as_str())).collect();
+        let mut sync = listed.and_then(|f| f.sync) != Some(false);
+        if sync && !coll.sync_token.is_empty() {
+            match self.delta(site, coll, &known, out)? {
+                Delta::Done => {
+                    out.complete = true;
+                    out.ctag = ctag.unwrap_or_default();
+                    return Ok(());
+                }
+                Delta::Short => {
+                    self.more = true;
+                    return Ok(());
+                }
+                Delta::Afresh { sync: still } => {
+                    sync = still;
+                    // (What it had brought is dropped, and is no part of what the run brings.)
+                    self.changes = self.changes.saturating_sub(out.changes.len());
+                    let raw = out.changes.iter().filter_map(|change| change.raw.as_ref()).map(String::len).sum();
+                    self.raw = self.raw.saturating_sub(raw);
+                    *out = DavRead { href: coll.href.clone(), state: DavReadState::Read, ..Default::default() };
+                }
+            }
+        }
+        self.full(site, coll, &known, if sync { token } else { None }, out)?;
+        if out.complete {
+            out.ctag = ctag.unwrap_or_default();
+        }
+        Ok(())
+    }
+
+    /// The change tag and sync token of a collection, asked for by themselves.
+    fn state_of(&mut self, site: usize, href: &str) -> Result<(Option<String>, Option<String>), Fail> {
+        let response = match self.call(site, href, &|ep, url| ep.propfind_state(url)) {
+            Err(Fail::TooLarge) => return Ok((None, None)),
+            other => other?,
+        };
+        // (A server that can't be asked this way is read as if it had changed.)
+        let Ok(ms) = self.multistatus(site, &response, href) else { return Ok((None, None)) };
+        let own = ms.entries.iter().find(|e| e.is_base).or_else(|| ms.entries.first());
+        Ok((own.and_then(|e| e.ctag.clone()), own.and_then(|e| e.sync_token.clone())))
+    }
+
+    /// Every member of a collection (`PROPFIND`, Depth 1), and then each one that is new or
+    /// changed. `out.members` is set only from a listing that is whole; `out.complete` (and the
+    /// token, `token`, taken before the listing) only when every member that can be held was
+    /// fetched.
+    fn full(
+        &mut self,
+        site: usize,
+        coll: &DavAskCollection,
+        known: &HashMap<&str, &str>,
+        token: Option<String>,
+        out: &mut DavRead,
+    ) -> Result<(), Fail> {
+        out.complete = false;
+        out.sync_token = String::new();
+        let response = match self.call(site, &coll.href, &|ep, url| ep.propfind_members(url)) {
+            Err(Fail::TooLarge) => return Err(Fail::Skip),
+            other => other?,
+        };
+        // (Answered at another address: its members are not this collection's, as far as can be
+        // told. Nothing is read, and nothing is taken to be gone.)
+        if self.redirected {
+            return Err(Fail::Skip);
+        }
+        let ms = self.multistatus(site, &response, &coll.href)?;
+        self.skip(ms.skipped);
+        // Whether the listing is all there is (what isn't in it is gone), and whether every member
+        // that can be held is in it (the change tag and token may be kept once they are fetched).
+        // An answer that doesn't describe the collection itself is no listing of it at all.
+        let described = has_base(&ms);
+        let mut whole = described && ms.skipped == 0 && !ms.capped && !ms.truncated;
+        let mut all = described && !ms.capped && !ms.truncated;
+        let mut members: Vec<(String, String)> = Vec::new();
+        let mut seen: HashSet<&str> = HashSet::new();
+        for entry in ms.entries.iter().filter(|e| !e.is_base) {
+            if !self.inside(site, &coll.href, &entry.href) {
+                // (Never to be held here: it doesn't stop the read, but the listing is not whole.)
+                self.skip(1);
+                whole = false;
+                continue;
+            }
+            if !(200..300).contains(&entry.status) {
+                // (A member the server couldn't describe now: not read, so the read is not all.)
+                whole = false;
+                all = false;
+                continue;
+            }
+            if entry.typed && entry.is_collection {
+                continue;
+            }
+            // (A member whose kind didn't come is read as a resource; but it might have been
+            // something else, so the listing is not proof of anything.)
+            whole &= entry.typed;
+            if !seen.insert(entry.href.as_str()) {
+                continue;
+            }
+            if members.len() >= MAX_RESOURCES {
+                // (The first ones stand; what is over is said, and the listing is not all.)
+                whole = false;
+                all = false;
+                break;
+            }
+            members.push((entry.href.clone(), usable(entry.etag.as_deref())));
+        }
+        if whole {
+            out.members = Some(members.iter().map(|(h, _)| h.clone()).collect());
+        }
+        let wanted: Vec<(String, String)> = members.into_iter().filter(|(href, etag)| changed(known, href, etag)).collect();
+        let mut gets = 0usize;
+        let fetched = self.fetch(site, &coll.href, &wanted, &mut gets, out)?;
+        out.complete = all && matches!(fetched, Fetched::All);
+        if out.complete {
+            out.sync_token = token.unwrap_or_default();
+        }
+        Ok(())
+    }
+
+    /// Reads a collection's changes by `sync-collection` (RFC 6578) from its token, page by page.
+    /// A page is taken in whole or not at all: the token moves past it only when everything it
+    /// names is in `out.changes` (or can never be had).
+    fn delta(&mut self, site: usize, coll: &DavAskCollection, known: &HashMap<&str, &str>, out: &mut DavRead) -> Result<Delta, Fail> {
+        out.sync_token = coll.sync_token.clone();
+        let mut token = coll.sync_token.clone();
+        let mut gets = 0usize;
+        let mut pages = 0usize;
+        loop {
+            // (A page that can never be taken in whole, the first: by token there is no way on.
+            // After others, they stand, and the next run meets it first.)
+            let afresh = |pages: usize, sync: bool| if pages == 0 { Delta::Afresh { sync } } else { Delta::Short };
+            let stuck = |pages: usize| afresh(pages, true);
+            if pages >= self.limits.pages.max(1) {
+                return Ok(Delta::Short);
+            }
+            let asked = token.clone();
+            let response = match self.call(site, &coll.href, &|ep, url| ep.sync_collection(url, Some(&asked), Some(MAX_PAGE))) {
+                Err(Fail::TooLarge) => return Ok(stuck(pages)),
+                other => other?,
+            };
+            if self.redirected {
+                return Err(Fail::Skip);
+            }
+            match status::classify(&response, self.now) {
+                Verdict::Multistatus => {}
+                Verdict::SyncTokenInvalid => return Ok(stuck(pages)),
+                // A server that refuses the report (400, 403, 405, 501 and the like) is read by
+                // listing from now on; one that failed (5xx) may do it again later.
+                Verdict::Other(code) if code >= 500 && code != 501 => return Ok(stuck(pages)),
+                _ => return Ok(afresh(pages, false)),
+            }
+            let Ok(ms) = self.multistatus(site, &response, &coll.href) else { return Ok(stuck(pages)) };
+            self.skip(ms.skipped);
+            if ms.capped {
+                return Ok(stuck(pages));
+            }
+            let mut gone: Vec<String> = Vec::new();
+            let mut wanted: Vec<(String, String)> = Vec::new();
+            // (Named by an earlier page: gone since, or another version by now, whatever was here.)
+            let named: HashSet<&str> = out.changes.iter().map(|c| c.href.as_str()).collect();
+            for entry in ms.entries.iter().filter(|e| !e.is_base) {
+                if !self.inside(site, &coll.href, &entry.href) {
+                    // (Never held here, so nothing here can be missing it.)
+                    self.skip(1);
+                    continue;
+                }
+                if entry.is_gone() {
+                    gone.push(entry.href.clone());
+                    continue;
+                }
+                let etag = usable(entry.etag.as_deref());
+                // (One the server couldn't describe now is a change all the same: the page is
+                // taken in only once it has been read.)
+                let undescribed = !(200..300).contains(&entry.status);
+                if undescribed || named.contains(entry.href.as_str()) || changed(known, &entry.href, &etag) {
+                    wanted.push((entry.href.clone(), etag));
+                }
+            }
+            // (More deletions than any run holds: the page is never taken in whole.)
+            if gone.len() > self.limits.changes {
+                return Ok(stuck(pages));
+            }
+            // The deletions first, so that nothing that happens to a document keeps them, and what
+            // goes makes room for what comes: those of what is here before any other, as they are
+            // not here at the next run, should it ask for this page again. But half a run's worth
+            // at most: the documents come then too, and once each of them is here, the rest fits.
+            // (An address the page also names as there is there, and not taken for gone.)
+            let there: HashSet<&str> = ms.entries.iter().filter(|e| !e.is_gone()).map(|e| e.href.as_str()).collect();
+            gone.retain(|href| !there.contains(href.as_str()));
+            gone.sort_by_key(|href| !known.contains_key(href.as_str()));
+            let rest = gone.split_off(gone.len().min(self.limits.changes / 2));
+            self.push_gone(out, gone)?;
+            let fetched = self.fetch(site, &coll.href, &wanted, &mut gets, out)?;
+            self.push_gone(out, rest)?;
+            if let Fetched::Partly = fetched {
+                return Ok(Delta::Short);
+            }
+            // The page is in, whole.
+            pages += 1;
+            match ms.sync_token {
+                Some(next) if next != token => {
+                    out.sync_token = next.clone();
+                    token = next;
+                }
+                // (A page without a new token: there is nothing to go on from.)
+                _ if ms.truncated => return Ok(stuck(pages.saturating_sub(1))),
+                _ => {}
+            }
+            if !ms.truncated {
+                return Ok(Delta::Done);
+            }
+        }
+    }
+
+    /// The documents of `wanted` (address, ETag), into `out.changes`: by multiget in batches, and
+    /// one by one what a multiget left out, sent too large to hold, or couldn't bring at all.
+    fn fetch(&mut self, site: usize, collection: &str, wanted: &[(String, String)], gets: &mut usize, out: &mut DavRead) -> Result<Fetched, Fail> {
+        let etags: HashMap<&str, &str> = wanted.iter().map(|(h, e)| (h.as_str(), e.as_str())).collect();
+        let mut single: Vec<String> = Vec::new();
+        for batch in wanted.chunks(MAX_MULTIGET) {
+            self.room()?;
+            let hrefs: Vec<&str> = batch.iter().map(|(h, _)| h.as_str()).collect();
+            let kind = self.kind;
+            let ms = match self.call(site, collection, &|ep, url| ep.multiget(kind, url, &hrefs)) {
+                Ok(response) if !self.redirected => self.multistatus(site, &response, collection).ok(),
+                Ok(_) | Err(Fail::Skip | Fail::TooLarge) => None,
+                Err(stop) => return Err(stop),
+            };
+            // (A batch that couldn't be had together is asked for one by one.)
+            let Some(ms) = ms else {
+                single.extend(batch.iter().map(|(h, _)| h.clone()));
+                continue;
+            };
+            self.skip(ms.skipped);
+            let mut got: HashSet<String> = HashSet::new();
+            for entry in ms.entries.iter().filter(|e| !e.is_base && !e.is_gone()) {
+                // Only what was asked for: a server may name others, and none of them is taken.
+                let Some(asked) = etags.get(entry.href.as_str()) else {
+                    self.skip(1);
+                    continue;
+                };
+                if got.contains(&entry.href) {
+                    continue;
+                }
+                if let Some(data) = &entry.data {
+                    self.take(out, &entry.href, entry.etag.as_deref().unwrap_or(asked), data.clone())?;
+                    got.insert(entry.href.clone());
+                }
+            }
+            single.extend(batch.iter().filter(|(h, _)| !got.contains(h)).map(|(h, _)| h.clone()));
+        }
+        let mut all = true;
+        for href in single {
+            self.room()?;
+            if *gets >= self.limits.gets {
+                self.more = true;
+                all = false;
+                break;
+            }
+            *gets += 1;
+            match self.get(site, collection, &href)? {
+                Got::Doc(etag, body) => {
+                    let etag = etag.as_deref().or_else(|| etags.get(href.as_str()).copied()).unwrap_or_default().to_string();
+                    self.take(out, &href, &etag, body)?;
+                }
+                // (Said, without its document, so that it is not asked for at every run.)
+                Got::Never => {
+                    let etag = etags.get(href.as_str()).copied().unwrap_or_default().to_string();
+                    self.push(out, DavChange { href, etag, raw: None, gone: false })?;
+                }
+                Got::NotNow => {
+                    // lean: said as a problem each run, not counted per document; a count kept by
+                    // the engine would let one that keeps failing be passed over.
+                    self.errors = true;
+                    all = false;
+                }
+            }
+        }
+        Ok(if all { Fetched::All } else { Fetched::Partly })
+    }
+
+    /// One document, by `GET`.
+    fn get(&mut self, site: usize, collection: &str, href: &str) -> Result<Got, Fail> {
+        if !self.inside(site, collection, href) {
+            return Ok(Got::Never);
+        }
+        let response = match self.call(site, href, &|ep, url| ep.get(url)) {
+            Ok(response) => response,
+            Err(Fail::TooLarge) => return Ok(Got::Never),
+            Err(Fail::Skip) => return Ok(Got::NotNow),
+            Err(stop) => return Err(stop),
+        };
+        match status::classify(&response, self.now) {
+            Verdict::Done if response.body().len() > MAX_READ => Ok(Got::Never),
+            Verdict::Done => {
+                let etag = response.header("etag").map(str::to_owned);
+                // (A character a fold cut in two is put back together first: RFC 5545 §3.1. In a
+                // card, where a `.vcf` file's is, RFC 6350 §3.2: a vCard 2.1 fold keeps its white
+                // space, and a value in a set of its own keeps U+FFFD for what isn't UTF-8.)
+                let whole = match self.kind {
+                    Kind::AddressBook => mailcraft_vcard::mended(response.body()),
+                    Kind::Calendar => mailcraft_charset::fold::mended(response.body()),
+                };
+                Ok(text_of(&whole).map_or(Got::Never, |raw| Got::Doc(etag, raw)))
+            }
+            // (Not there, or refused for good: asking again brings the same.)
+            Verdict::Gone | Verdict::Forbidden | Verdict::Other(405) => Ok(Got::Never),
+            _ => Ok(Got::NotNow),
+        }
+    }
+
+    /// Keeps one document. The run's bytes end the run after this document: each run takes at
+    /// least one.
+    fn take(&mut self, out: &mut DavRead, href: &str, etag: &str, raw: String) -> Result<(), Fail> {
+        self.raw = self.raw.saturating_add(raw.len());
+        self.push(out, DavChange { href: href.to_string(), etag: etag.to_string(), raw: Some(raw), gone: false })?;
+        if self.raw > self.limits.raw_bytes { Err(Fail::Stop(DavProblem::Limits)) } else { Ok(()) }
+    }
 }
 
-/// Whether the answer's privilege set lets the sign-in write: `write`, `write-content`,
-/// `bind` or `all` under `current-user-privilege-set`.
-fn can_write(a: &proto::Answer<'_>) -> bool {
-    let Some(node) = proto::prop(a, DAV, "current-user-privilege-set") else { return false };
-    grants(node)
+/// A document's bytes as text; none when that is past the cap: a byte that isn't UTF-8 takes three
+/// as U+FFFD.
+fn text_of(bytes: &[u8]) -> Option<String> {
+    let text = String::from_utf8_lossy(bytes);
+    (text.len() <= MAX_READ).then(|| text.into_owned())
 }
 
-fn grants(node: &Node) -> bool {
-    node.children.iter().any(|c| c.is(DAV, "write") || c.is(DAV, "write-content") || c.is(DAV, "all") || c.is(DAV, "bind") || grants(c))
+/// Whether a multistatus describes the address that was asked, with a status that says it is
+/// there (a Depth 1 listing names the collection itself first, RFC 4918 §9.1). Without it, an
+/// answer with no members is no word that the collection is empty.
+fn has_base(ms: &Multistatus) -> bool {
+    ms.entries.iter().any(|e| e.is_base && (200..300).contains(&e.status))
+}
+
+/// Whether a member is to be read: it isn't here, or is here under another ETag. One the server
+/// gave no ETag for can't be compared: it is read when it isn't here, and the engine leaves it out
+/// of what is here once a day, so that it is read again. That holds in a change pass too: a page
+/// cut short is asked for again from its start, and reading again what it named without an ETag
+/// would take the same documents at every run and never get past them. (A server that keeps to
+/// RFC 4791 gives every calendar resource an ETag; one that doesn't has a change seen within a day.)
+///
+/// Only what is here *without* an ETag holds back one that came without: what is here under an
+/// ETag and now comes without one (its properties failed, the server stopped giving them) can't be
+/// said to be the same, and is read.
+fn changed(known: &HashMap<&str, &str>, href: &str, etag: &str) -> bool {
+    if etag.is_empty() { known.get(href).is_none_or(|have| !have.is_empty()) } else { known.get(href) != Some(&etag) }
+}
+
+/// An ETag as the server wrote it, or none when it wrote none that can be compared.
+fn usable(etag: Option<&str>) -> String {
+    etag.map(str::trim).filter(|e| !e.is_empty()).unwrap_or_default().to_string()
+}
+
+struct Listed {
+    found: Vec<Found>,
+    /// Every child of the home was understood, and none was left out.
+    whole: bool,
+    /// The server has no collection at the home's address.
+    no_home: bool,
+}
+
+/// The vCard versions among an address book's `supported-address-data`, each once.
+fn versions_of(data: &[String]) -> Vec<String> {
+    let mut versions: Vec<String> = Vec::new();
+    for version in data.iter().filter_map(|d| d.split_once(';')).filter(|(kind, _)| kind.eq_ignore_ascii_case("text/vcard")).map(|(_, v)| v.trim()) {
+        if matches!(version, "3.0" | "4.0") && !versions.iter().any(|v| v == version) {
+            versions.push(version.to_string());
+        }
+    }
+    versions
+}
+
+fn found_of(entry: &Entry) -> Found {
+    Found {
+        calendar: DavCalendar {
+            href: entry.href.clone(),
+            name: entry.display_name.clone().unwrap_or_default(),
+            color: entry.color.map(|[r, g, b]| Rgb(r, g, b)),
+            // (A server that says nothing of the owner's rights is taken as read-only.)
+            read_only: entry.read_only.unwrap_or(true),
+            components: if entry.is_addressbook { versions_of(&entry.address_data) } else { entry.components.clone().unwrap_or_default() },
+        },
+        ctag: entry.ctag.clone(),
+        token: entry.sync_token.clone(),
+        sync: (!entry.reports.is_empty()).then(|| entry.supports_sync()),
+    }
 }
 
 #[cfg(test)]

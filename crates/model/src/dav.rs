@@ -235,6 +235,7 @@ pub fn contact_to_remote(contact: &Contact, href: &str, etag: &str) -> RemoteCon
         websites: contact.websites.clone(),
         birthday: contact.birthday,
         notes: contact.notes.clone(),
+        categories: Some(contact.categories.clone()),
         modified: 0,
     }
 }
@@ -378,6 +379,7 @@ pub fn calendars_download(collections: &[Collection], account: &Account, complet
             rights: Rights::from_read_only(collection.read_only),
             owner: None,
             main: Some(collection.href.as_str()) == main,
+            group_id: String::new(),
             online_providers: None,
         });
     }
