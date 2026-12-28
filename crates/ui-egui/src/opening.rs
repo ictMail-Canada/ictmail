@@ -227,6 +227,13 @@ pub(crate) fn logic(app: &mut MailApp, ctx: &egui::Context) {
     o.since.get_or_insert_with(crate::now_ms);
     if o.held.is_none() {
         match o.rx.try_recv() {
+            // An upgraded mailbox's rewrite puts things right on the way: that isn't said a page
+            // of its own — the storage-upgrade notice covers it (`upgrade_notice`). A repair
+            // that is the only trouble stays in the log (`Opened::notice`).
+            Ok(mut arrival) if arrival.upgraded && matches!(arrival.trouble, Some(Trouble::Repaired(_))) => {
+                arrival.trouble = None;
+                return arrive(app, arrival);
+            }
             Ok(arrival) if arrival.trouble.is_some() => o.held = Some(arrival),
             Ok(arrival) => return arrive(app, arrival),
             Err(TryRecvError::Empty) => {}
@@ -553,19 +560,35 @@ pub(crate) fn upgrade_notice(app: &mut MailApp, ctx: &egui::Context) {
     let width = (ctx.content_rect().width() * 0.5).clamp(320.0, 560.0);
     let mut pressed = false;
     crate::dialogs::window_in(ctx, id, false, tl!("Your Mailbox's Storage Was Upgraded"), width, |ui| {
-        ui.label(tl!("This version of ictMail stores mailboxes in a new format that supports its upgraded security — mailbox encryption you can turn on, and per-message encrypted or signed sending."));
-        ui.add_space(4.0);
-        ui.label(tl!(
-            "Your mailbox was upgraded the first time this version opened it. All of your mail, contacts, calendars and settings are kept."
-        ));
-        ui.add_space(4.0);
-        ui.label(egui::RichText::new(tl!("Older versions cannot open an upgraded mailbox.")).strong());
-        ui.label(tl!(
-            "If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again."
-        ));
-        ui.add_space(8.0);
-        crate::dialogs::button_row(ui, |ui| {
-            pressed = crate::widgets::primary_button(ui, tl!("Continue"), true).clicked();
+        egui::Frame::NONE.inner_margin(egui::Margin::symmetric(14, 12)).show(ui, |ui| {
+            ui.vertical_centered(|ui| {
+                ui.add(
+                    egui::Label::new(tl!(
+                        "This version of ictMail stores mailboxes in a new format that supports its upgraded security — mailbox encryption you can turn on, and per-message encrypted or signed sending."
+                    ))
+                    .halign(egui::Align::Center),
+                );
+                ui.add_space(10.0);
+                ui.add(
+                    egui::Label::new(tl!(
+                        "Your mailbox was upgraded the first time this version opened it. All of your mail, contacts, calendars and settings are kept."
+                    ))
+                    .halign(egui::Align::Center),
+                );
+                ui.add_space(10.0);
+                ui.add(
+                    egui::Label::new(egui::RichText::new(tl!("Older versions cannot open an upgraded mailbox.")).strong())
+                        .halign(egui::Align::Center),
+                );
+                ui.add(
+                    egui::Label::new(tl!(
+                        "If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again."
+                    ))
+                    .halign(egui::Align::Center),
+                );
+                ui.add_space(12.0);
+                pressed = crate::widgets::primary_button(ui, tl!("Continue"), true).clicked();
+            });
         });
     });
     let layer = egui::LayerId::new(egui::Order::Middle, id);
