@@ -16,7 +16,7 @@ set -euo pipefail
 # (GITHUB_ACTOR carries the account's own spelling, `Jeremy8776`). A change here is a change to who
 # can sign: it is reviewed as one, and the `release` environment's required reviewers (the
 # boundary GitHub itself enforces, docs/releasing.md) are changed to match.
-allowed=(benandez james-chapman jeremy8776)
+allowed=(bayden10 benandez james-chapman jeremy8776)
 
 die() {
   echo "::error::$*" >&2
