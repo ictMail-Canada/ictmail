@@ -534,8 +534,8 @@ fn the_release_gate_lets_only_a_release_run_by_hand_on_main_by_the_allow_list_th
         ("GITHUB_EVENT_NAME", "workflow_dispatch"),
         ("GITHUB_REF", "refs/heads/main"),
         ("KIND", "release"),
-        ("GITHUB_ACTOR", "benandez"),
-        ("GITHUB_TRIGGERING_ACTOR", "benandez"),
+        ("GITHUB_ACTOR", "bayden10"),
+        ("GITHUB_TRIGGERING_ACTOR", "bayden10"),
     ];
     let with_all = |set: &[(&str, &str)]| -> Vec<(String, String)> {
         let mut v: Vec<(String, String)> =
@@ -551,7 +551,7 @@ fn the_release_gate_lets_only_a_release_run_by_hand_on_main_by_the_allow_list_th
     let (ok, said) = release_gate(&run);
     assert!(ok, "{said}");
     // GitHub's own spelling of the logins (review A and B, P2-1): compared without regard to case.
-    for who in ["james-chapman", "jeremy8776", "James-Chapman", "Jeremy8776", "BenAndez"] {
+    for who in ["bayden10", "Bayden10", "BAYDEN10"] {
         let (ok, said) = gate(&with_all(&[("GITHUB_ACTOR", who), ("GITHUB_TRIGGERING_ACTOR", who)]));
         assert!(ok, "{who}: {said}");
     }
@@ -565,8 +565,11 @@ fn the_release_gate_lets_only_a_release_run_by_hand_on_main_by_the_allow_list_th
         ("KIND", "dry-run"),
         ("KIND", ""),
         ("GITHUB_ACTOR", "someone-else"),
-        ("GITHUB_ACTOR", "benandez2"),
-        ("GITHUB_ACTOR", "BENANDEZ "),
+        ("GITHUB_ACTOR", "benandez"),
+        ("GITHUB_ACTOR", "james-chapman"),
+        ("GITHUB_ACTOR", "jeremy8776"),
+        ("GITHUB_ACTOR", "bayden102"),
+        ("GITHUB_ACTOR", "BAYDEN10 "),
         ("GITHUB_ACTOR", ""),
         // A re-run by someone else of a run an allowed person started.
         ("GITHUB_TRIGGERING_ACTOR", "someone-else"),
