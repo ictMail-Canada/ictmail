@@ -55,14 +55,21 @@
 
     <!-- Installer UI: the WixUI_FeatureTree dialog set, copied from the UI extension's own
          WixUI_FeatureTree.wxs (TextStyles, DialogRefs and Publishes are its, verbatim where
-         they can be) with four changes: the feature page is ours (IctMailCustomizeDlg
+         they can be) with five changes: the feature page is ours (IctMailCustomizeDlg
          below) so it has no Browse button — no feature offers its own directory, and the
          stock button would open a picker that changes nothing; an upgrade-notice page is
          ours (IctMailUpgradeDlg), shown only when an older ictMail is installed, for the
-         mailbox format an older version cannot read; the finish page is ours
+         mailbox format an older version cannot read; a remove-data page is ours
+         (IctMailRemoveDataDlg), shown only on the maintenance Remove path, whose checkbox
+         gates the RemoveUserData custom action so uninstall can delete the AppData
+         mailbox when the owner asks; the finish page is ours
          (IctMailExitDialog) so it can carry the launch checkbox; and the
          license page's Print button needs no per-architecture action (LicenseAgreementDlg
          prints through the MsiPrint event itself, unlike Minimal's WelcomeEulaDlg).
+         Every Publish here takes an explicit Order: when one control has several
+         NewDialog publishes, the highest Ordering whose condition is true wins, so the
+         conditional upgrade-notice publish must sit ABOVE the stock WelcomeDlg Next
+         publishes — at Ordering 1 the unguarded "NOT Installed" row beat it every time.
          ARPNOMODIFY is deliberately absent: Programs and Features must keep its Change
          entry, which is how the calendar/contacts feature is turned on or off after
          install. The launch-on-finish action is WixShellExec (WixToolset.Util.wixext); the
@@ -105,6 +112,16 @@
     <CustomAction Id="CreateDesktopShortcut" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
         Impersonate="yes" Return="ignore" />
     <CustomAction Id="RemoveDesktopShortcut" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec"
+        Impersonate="yes" Return="ignore" />
+
+    <!-- The uninstaller's "delete my data" choice. ICTMAIL_REMOVE_DATA is the checkbox on
+         IctMailRemoveDataDlg; Secure so the value reaches the execute sequence. RemoveUserData
+         is a second WixQuietExec: the EncodedCommand deletes %APPDATA%\ictMail and
+         %LOCALAPPDATA%\ictMail — mailbox, settings, locks and downloaded attachments — as the
+         uninstalling user (Impersonate), after InstallFinalize, only when they asked. -->
+    <Property Id="ICTMAIL_REMOVE_DATA" Secure="yes" />
+    <Property Id="WixQuietExec64CmdLine" Value="&quot;[SystemFolder]WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand JABkADEAIAA9ACAASgBvAGkAbgAtAFAAYQB0AGgAIAAkAGUAbgB2ADoAQQBQAFAARABBAFQAQQAgACcAaQBjAHQATQBhAGkAbAAnAA0ACgAkAGQAMgAgAD0AIABKAG8AaQBuAC0AUABhAHQAaAAgACQAZQBuAHYAOgBMAE8AQwBBAEwAQQBQAFAARABBAFQAQQAgACcAaQBjAHQATQBhAGkAbAAnAA0ACgBmAG8AcgBlAGEAYwBoACAAKAAkAGQAIABpAG4AIABAACgAJABkADEALAAgACQAZAAyACkAKQAgAHsADQAKACAAIABpAGYAIAAoAFQAZQBzAHQALQBQAGEAdABoACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAkAGQAKQAgAHsAIABSAGUAbQBvAHYAZQAtAEkAdABlAG0AIAAtAEwAaQB0AGUAcgBhAGwAUABhAHQAaAAgACQAZAAgAC0AUgBlAGMAdQByAHMAZQAgAC0ARgBvAHIAYwBlACAALQBFAHIAcgBvAHIAQQBjAHQAaQBvAG4AIABTAGkAbABlAG4AdABsAHkAQwBvAG4AdABpAG4AdQBlACAAfQANAAoAfQANAAoA" />
+    <CustomAction Id="RemoveUserData" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec64"
         Impersonate="yes" Return="ignore" />
     <UI>
       <!-- Everything below that is not ours is WixUI_FeatureTree's, kept so the dialogs,
@@ -195,6 +212,27 @@
         <Control Id="Body4" Type="Text" X="25" Y="182" Width="320" Height="45" Text="If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again." />
       </Dialog>
 
+      <!-- The remove-data choice, reached only from the Remove button on
+           MaintenanceTypeDlg. Uninstalling never deletes user data by itself, so the
+           owner chooses here: keep the mailbox (default, unchecked) or delete it with
+           the program. Same layout rules as IctMailUpgradeDlg; literal English texts. -->
+      <Dialog Id="IctMailRemoveDataDlg" Width="370" Height="270" Title="Remove ictMail data">
+        <Control Id="Back" Type="PushButton" X="192" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)" />
+        <Control Id="Next" Type="PushButton" X="248" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="WixUI_Bmp_Banner" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="373" Height="0" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="373" Height="0" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Text="{\WixUI_Font_Title}Remove ictMail data" />
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="300" Height="15" Transparent="yes" NoPrefix="yes" Text="Choose what happens to your mailboxes and settings" />
+        <Control Id="Body1" Type="Text" X="25" Y="55" Width="320" Height="55" Text="Uninstalling does not delete your data by itself. Your mailboxes, account settings and downloaded attachments are in your user folder (AppData\Roaming\ictMail and AppData\Local\ictMail)." />
+        <Control Id="RemoveData" Type="CheckBox" X="25" Y="115" Width="320" Height="35" Property="ICTMAIL_REMOVE_DATA" CheckBoxValue="1" Text="Also delete my ictMail data — mailboxes, settings and downloaded attachments" />
+        <Control Id="Body2" Type="Text" X="25" Y="160" Width="320" Height="30" Text="Unchecked, everything stays and is used again if you reinstall ictMail." />
+        <Control Id="Body3" Type="Text" X="25" Y="192" Width="320" Height="40" Text="{\WixUI_Font_Title}Checked, the data is deleted for good — there is no undo." />
+      </Dialog>
+
       <!-- The finish page: the extension's ExitDialog minus its desktop-shortcut checkbox —
            the shortcut is always made for the installing user now, so there is nothing to
            choose. It has its own Id (IctMailExitDialog) so the UI extension's ExitDialog
@@ -227,12 +265,12 @@
            IctMailCustomizeDlg. Its ExitDialog publish is ours already (the three
            IctMailExitDialog publishes above), and it has no BrowseDlg publishes — the
            stock ones served the Browse button this dialog set doesn't have. -->
-      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="IctMailUpgradeDlg" Order="1" Condition="NOT Installed AND WIX_UPGRADE_DETECTED" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="IctMailUpgradeDlg" Order="4" Condition="NOT Installed AND WIX_UPGRADE_DETECTED" />
       <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="LicenseAgreementDlg" Order="2" Condition="NOT Installed" />
-      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Condition="Installed AND PATCH" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Order="3" Condition="Installed AND PATCH" />
       <Publish Dialog="IctMailUpgradeDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" />
       <Publish Dialog="IctMailUpgradeDlg" Control="Next" Event="NewDialog" Value="LicenseAgreementDlg" />
-      <Publish Dialog="LicenseAgreementDlg" Control="Back" Event="NewDialog" Value="IctMailUpgradeDlg" Order="1" Condition="WIX_UPGRADE_DETECTED" />
+      <Publish Dialog="LicenseAgreementDlg" Control="Back" Event="NewDialog" Value="IctMailUpgradeDlg" Order="3" Condition="WIX_UPGRADE_DETECTED" />
       <Publish Dialog="LicenseAgreementDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" />
       <Publish Dialog="LicenseAgreementDlg" Control="Next" Event="NewDialog" Value="IctMailCustomizeDlg" Condition="LicenseAccepted = &quot;1&quot;" />
       <Publish Dialog="IctMailCustomizeDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="1" Condition="Installed" />
@@ -244,7 +282,9 @@
       <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog" Value="MaintenanceTypeDlg" />
       <Publish Dialog="MaintenanceTypeDlg" Control="ChangeButton" Event="NewDialog" Value="IctMailCustomizeDlg" />
       <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog" Value="VerifyReadyDlg" />
-      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="VerifyReadyDlg" />
+      <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog" Value="IctMailRemoveDataDlg" />
+      <Publish Dialog="IctMailRemoveDataDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" />
+      <Publish Dialog="IctMailRemoveDataDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" />
       <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog" Value="MaintenanceWelcomeDlg" />
 
       <UIRef Id="WixUI_Common" />
@@ -256,6 +296,7 @@
          is already unregistered but the session still impersonates the user. -->
     <InstallExecuteSequence>
       <Custom Action="RemoveDesktopShortcut" After="InstallFinalize" Condition="REMOVE=&quot;ALL&quot;" />
+      <Custom Action="RemoveUserData" After="InstallFinalize" Condition="REMOVE=&quot;ALL&quot; AND ICTMAIL_REMOVE_DATA=&quot;1&quot;" />
     </InstallExecuteSequence>
 
     <!-- An organisation turns ictMail's updating by itself off for every user of the computer
