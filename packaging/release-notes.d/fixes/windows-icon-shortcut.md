@@ -1,0 +1,1 @@
+- On Windows, ictMail's icon is back in Settings › Apps, and the desktop shortcut is made on a silent install too: only the interactive installer's finish page used to make it, so an install over an older copy could remove it and not make it again.
