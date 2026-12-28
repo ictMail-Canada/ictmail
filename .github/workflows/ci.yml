@@ -197,9 +197,11 @@ jobs:
   # The phone binding (`mailcraft-mobile`) must keep building for Android: a check, no tests, with
   # the NDK the runner image provides. When a package it is built from changes (the engine, the
   # network crate, the model…), or the Android app, or the run covers everything (`changes`).
+  # The Android legs are off for ictMail: no Android build ships, so set the repository variable
+  # ANDROID_CI to 'true' to run them again (like ANDROID_RELEASE on the packaging side).
   android:
     needs: changes
-    if: needs.changes.outputs.android_rust == 'true'
+    if: vars.ANDROID_CI == 'true' && needs.changes.outputs.android_rust == 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -231,7 +233,7 @@ jobs:
   # changes, or the run covers everything (`changes`).
   android-app:
     needs: changes
-    if: needs.changes.outputs.android_app == 'true'
+    if: vars.ANDROID_CI == 'true' && needs.changes.outputs.android_app == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
