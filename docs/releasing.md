@@ -82,7 +82,7 @@ latest tag rather than resolving the conflict to upstream's number.
    `gh workflow run release.yml --ref main -f kind=release -f sha=$(git rev-parse origin/main)`
    (after a `git fetch`; or Actions › Release › Run workflow, kind `release`, with the commit in
    `sha`). Only someone on the allow-list in `packaging/ci/release-gate.sh` may start one:
-   `benandez`, `James-Chapman`, `Jeremy8776` (compared without regard to case). It builds the
+   `bayden10` (compared without regard to case). It builds the
    top of `main` at that moment; with `sha` given, it refuses unless that top is the commit you
    checked, so a pull request merged in between doesn't ship unannounced. The first job
    (`version`) refuses the run unless it is on `main`, `ci-ok` passed on its commit (below), the
@@ -214,8 +214,8 @@ federated credential accepts only from the `release` environment; its secrets ar
 `AZURE_CERT_PROFILE`. Keep that credential's subject `environment:release`: never widen it to
 `ref:refs/heads/main`, which would let a test build's Windows job (which runs on `main`, with
 `id-token: write` and no environment) sign in to Azure. That environment accepts the branch
-`main` only, and each job in it waits for one of its required reviewers (`benandez`,
-`James-Chapman`, `Jeremy8776`; whoever started the run may approve it) to approve it: anything
+`main` only, and each job in it waits for one of its required reviewers (`bayden10`;
+whoever started the run may approve it) to approve it: anything
 merged to `main` can change the workflows and the allow-list, so the approval, which GitHub
 enforces outside the repository, is what keeps the signing keys from a change nobody on the list
 saw. The Windows and macOS jobs that sign, the Android signing and Google Play jobs, and the job
@@ -241,7 +241,7 @@ order. The order keeps a required reviewer on the `release` environment at every
    creating, updating and deleting restricted) › Bypass list: remove **Maintain**, keep
    **Repository admin** only. Save. Publishing a draft makes its tag, so only an admin can publish.
 3. **Required reviewers:** Settings › Environments › `release` › Deployment protection rules: tick
-   **Required reviewers** and add `benandez`, `James-Chapman` and `Jeremy8776` (the allow-list);
+   **Required reviewers** and add `bayden10` (the allow-list);
    leave **Prevent self-review** unticked; leave **Allow administrators to bypass configured
    protection rules** unticked. Save protection rules. (Keep the tag rule for now: the reviewer is
    there before anything else changes.)
