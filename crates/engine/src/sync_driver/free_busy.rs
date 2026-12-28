@@ -203,7 +203,7 @@ impl Session {
             return Err(if personal {
                 said!("Microsoft doesn't tell a personal account (Outlook.com) when other people are busy: only your own calendar is shown.")
             } else {
-                said!("MailCraft can't ask the server that keeps this calendar when other people are busy: only your own calendar is shown.")
+                said!("ictMail can't ask the server that keeps this calendar when other people are busy: only your own calendar is shown.")
             }
             .in_lang(lang));
         }

@@ -20,7 +20,7 @@
 //!            hashed and neither critical
 //! ```
 //!
-//! The signature is over the bound fields: `"MailCraft public-key lock v1\0"`, then everything
+//! The signature is over the bound fields: `"ictMail public-key lock v1\0"`, then everything
 //! above from the version to the recipient, then the SHA3-512 hash of the message (the same Keccak
 //! family as the signature). Writer and reader use the one hash; a reader refuses any other.
 //! Opening verifies the signature, against a signer the caller accepts (its roster), before the
@@ -45,7 +45,7 @@ use crate::{Fingerprint, Limits, guard};
 
 /// The only format version written and read.
 pub const VERSION: u8 = 1;
-const LABEL: &[u8] = b"MailCraft public-key lock v1\0";
+const LABEL: &[u8] = b"ictMail public-key lock v1\0";
 
 /// Whom a public-key lock is to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

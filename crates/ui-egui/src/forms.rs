@@ -6378,7 +6378,7 @@ pub(crate) mod rules {
             row(ui, "", |ui| {
                 ui.checkbox(&mut self.stop, tl!("Stop processing more rules"));
                 ui.checkbox(&mut self.alert, tl!("Show a desktop alert")).on_hover_text(tl!(
-                    "A desktop alert for the mail this rule acts on as it arrives, while MailCraft isn't the window in front, even when the one for new mail is off in File › Options"
+                    "A desktop alert for the mail this rule acts on as it arrives, while ictMail isn't the window in front, even when the one for new mail is off in File › Options"
                 ));
             });
             // Where it is kept: the owner says, while the server can do all of it; greyed, with why,
@@ -6400,7 +6400,7 @@ pub(crate) mod rules {
                     }
                     Some(why) if ticked => (
                         crate::i18n::fmt(
-                            tl!("The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while MailCraft is open."),
+                            tl!("The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while ictMail is open."),
                             &[("why", tl!(why.said()))],
                         ),
                         true,

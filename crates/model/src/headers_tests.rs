@@ -334,6 +334,7 @@ fn constant(name: &str) -> Option<&'static str> {
         "DIRECTIONALITY" => crate::auth_results::DIRECTIONALITY,
         "RESULTS" => "Authentication-Results",
         "NOT_DOWNLOADED" => crate::NOT_DOWNLOADED,
+        "NOT_DOWNLOADED_LEGACY" => "X-MailCraft-Not-Downloaded",
         "OPENED_FROM" | "OPENED_FILE_HEADER" => "X-ictMail-Opened-File-SHA256",
         "PST_ITEM_HEADER" => "X-ictMail-Pst-Item",
         "PLACE_HEADER" => "X-ictMail-Place",

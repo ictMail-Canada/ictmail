@@ -2260,7 +2260,7 @@ fn calendars_opened_by_address_are_asked_for_with_their_permission_and_nothing_m
 #[test]
 fn group_calendars_are_asked_for_with_reading_groups_and_nothing_of_other_peoples_mailboxes() {
     let granted = r#"{"token_type":"Bearer","expires_in":3600,"access_token":"groups-access","refresh_token":"re-fresh-3"}"#;
-    let unasked = r#"{"error":"invalid_grant","error_description":"AADSTS65001: The user or administrator has not consented to use the application with ID 'client-1' named 'MailCraft'.","error_codes":[65001],"suberror":"consent_required"}"#;
+    let unasked = r#"{"error":"invalid_grant","error_description":"AADSTS65001: The user or administrator has not consented to use the application with ID 'client-1' named 'ictMail'.","error_codes":[65001],"suberror":"consent_required"}"#;
     let server = FakeHttp::answering(ok(granted));
     let got = refresh_graph_group_calendars_at(&endpoints_of(&server), &oauth(), "re-fresh").unwrap();
     assert_eq!((got.tokens.access.as_str(), got.tokens.refresh.as_str(), server.asked()), ("groups-access", "re-fresh-3", 1));
@@ -2371,7 +2371,7 @@ fn a_contacts_job_asks_for_changing_contacts_by_itself_and_a_no_is_the_owners_to
     let server = FakeHttp::answering(ok(less));
     let refused = refresh_graph_contacts_at(&endpoints_of(&server), (&endpoints_of(&server), Resource::Mail), &oauth(), "re-fresh", false);
     assert!(refused.unwrap_err().is_consent_needed());
-    let unasked = r#"{"error":"invalid_grant","error_description":"AADSTS65001: The user or administrator has not consented to use the application with ID 'client-1' named 'MailCraft'.","error_codes":[65001],"suberror":"consent_required"}"#;
+    let unasked = r#"{"error":"invalid_grant","error_description":"AADSTS65001: The user or administrator has not consented to use the application with ID 'client-1' named 'ictMail'.","error_codes":[65001],"suberror":"consent_required"}"#;
     let server = FakeHttp::answering(response("400 Bad Request", unasked));
     let refused = refresh_graph_contacts_at(&endpoints_of(&server), (&endpoints_of(&server), Resource::Mail), &oauth(), "re-fresh", true);
     assert!(refused.unwrap_err().is_consent_needed());
@@ -2556,7 +2556,7 @@ fn a_change_of_the_categories_needs_the_settings_permission_and_nothing_less() {
     let scope = form_of(&server, 0)["scope"].to_string();
     assert!(scope.split(' ').any(|s| s == SETTINGS_WRITE) && !scope.contains("Tasks") && !scope.contains("Shared"), "{scope}");
     // A sign-in from before: the list is read-only until the owner allows it.
-    let unasked = r#"{"error":"invalid_grant","error_description":"AADSTS65001: The user or administrator has not consented to use the application with ID 'client-1' named 'MailCraft'.","error_codes":[65001],"suberror":"consent_required"}"#;
+    let unasked = r#"{"error":"invalid_grant","error_description":"AADSTS65001: The user or administrator has not consented to use the application with ID 'client-1' named 'ictMail'.","error_codes":[65001],"suberror":"consent_required"}"#;
     let server = FakeHttp::answering(response("400 Bad Request", unasked));
     let error = refresh_graph_categories_at(&endpoints_of(&server), (&endpoints_of(&server), Resource::Mail), &oauth(), "re-fresh").unwrap_err();
     assert!(error.is_consent_needed(), "{error}");

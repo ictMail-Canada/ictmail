@@ -126,7 +126,7 @@ fn uuid() -> String {
     format!("{}-{}-{}-{}-{}", piece(0, 8), piece(8, 12), piece(12, 16), piece(16, 20), piece(20, 32))
 }
 
-const NO_CARD: &str = "MailCraft has no copy of this contact's card as its server sent it, so a change could lose something of it";
+const NO_CARD: &str = "ictMail has no copy of this contact's card as its server sent it, so a change could lose something of it";
 const NO_TAG: &str = "this contact's server doesn't say which version of it there is, so a change could undo somebody else's";
 const STILL_SENT: &str = "what was changed of this contact is still being sent to its server: try again shortly";
 const NOT_WHOLE: &str = "this can't be written into the contact's card on its server without losing something of it";

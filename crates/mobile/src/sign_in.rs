@@ -128,7 +128,7 @@ pub(crate) fn run(
     let own = Endpoints::for_resource(oauth, Resource::GraphMail);
     let endpoints = endpoints.unwrap_or(&own);
     mailcraft_net::oauth::sign_in_explained_via(endpoints, oauth, address, open, cancel, &via).map_err(|end| match end {
-        SignInEnd::Approval => Ended::Said(words("Your organisation has to approve MailCraft before you can sign in. Ask an administrator.")),
+        SignInEnd::Approval => Ended::Said(words("Your organisation has to approve ictMail before you can sign in. Ask an administrator.")),
         SignInEnd::Declined => Ended::Said(words("The sign-in was declined.")),
         SignInEnd::TimedOut => Ended::Said(words("Nothing came back from the sign-in page in time.")),
         SignInEnd::Cancelled => Ended::Cancelled,

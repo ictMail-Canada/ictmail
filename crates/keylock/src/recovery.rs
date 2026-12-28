@@ -5,14 +5,14 @@
 //! gives (the output of its Argon2id), HKDF-SHA-512 (RFC 5869, empty salt, the whole seed as its
 //! input) derives FIPS 205's three 32-byte seeds, each with its own label:
 //!
-//! - `SK.seed`: `"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s SK.seed"`;
-//! - `SK.prf`: `"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s SK.prf"`;
-//! - `PK.seed`: `"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s PK.seed"`.
+//! - `SK.seed`: `"ictMail recovery verifier v1 SLH-DSA-SHAKE-256s SK.seed"`;
+//! - `SK.prf`: `"ictMail recovery verifier v1 SLH-DSA-SHAKE-256s SK.prf"`;
+//! - `PK.seed`: `"ictMail recovery verifier v1 SLH-DSA-SHAKE-256s PK.seed"`.
 //!
 //! The key pair is made from them with FIPS 205's `slh_keygen_internal`. The verifier
 //! ([`Verifier`]) is the 64-byte public key, `PK.seed || PK.root`; a signature is one
 //! SLH-DSA-SHAKE-256s signature, 29,792 bytes, made with FIPS 205's deterministic `slh_sign` and
-//! the context string `"MailCraft recovery verifier v1"`. Making one takes about a second
+//! the context string `"ictMail recovery verifier v1"`. Making one takes about a second
 //! natively, longer in the browser; checking one is quick.
 
 use hkdf::Hkdf;
@@ -23,11 +23,11 @@ use zeroize::Zeroizing;
 
 use crate::error::Error;
 
-const LABEL_SK_SEED: &[u8] = b"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s SK.seed";
-const LABEL_SK_PRF: &[u8] = b"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s SK.prf";
-const LABEL_PK_SEED: &[u8] = b"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s PK.seed";
-const LABEL_DUMMY: &[u8] = b"MailCraft recovery verifier v1 dummy";
-const CONTEXT: &[u8] = b"MailCraft recovery verifier v1";
+const LABEL_SK_SEED: &[u8] = b"ictMail recovery verifier v1 SLH-DSA-SHAKE-256s SK.seed";
+const LABEL_SK_PRF: &[u8] = b"ictMail recovery verifier v1 SLH-DSA-SHAKE-256s SK.prf";
+const LABEL_PK_SEED: &[u8] = b"ictMail recovery verifier v1 SLH-DSA-SHAKE-256s PK.seed";
+const LABEL_DUMMY: &[u8] = b"ictMail recovery verifier v1 dummy";
+const CONTEXT: &[u8] = b"ictMail recovery verifier v1";
 
 /// The shortest seed taken, in bytes.
 pub const MIN_SEED: usize = 32;

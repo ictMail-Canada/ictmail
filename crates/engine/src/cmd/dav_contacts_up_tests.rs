@@ -186,7 +186,7 @@ fn desk(name: &str) -> Desk {
 impl Desk {
     fn take_in(&mut self, download: DavDownload) -> Value {
         let a = self.s.mailbox.account(self.id).unwrap();
-        let server = a.dav.as_ref().unwrap().identity(&a.email);
+        let server = a.dav_server.as_ref().unwrap().identity(&a.email);
         let generation = self.s.dav_generation.get(&self.id).copied().unwrap_or(0);
         let download = DavDownload { account: self.id, email: "ada@example.org".into(), server, generation, contacts: true, ..download };
         let answer = self.s.run("sync.applyDav", &json!({"result": download})).unwrap();
@@ -196,7 +196,7 @@ impl Desk {
 
     /// A read of what changed since the last one that was taken in, as the server's token says.
     fn read(&mut self) {
-        let dav = self.s.mailbox.account(self.id).unwrap().dav.as_ref().unwrap();
+        let dav = self.s.mailbox.account(self.id).unwrap().dav_server.as_ref().unwrap();
         let token = dav.collections.iter().find(|c| c.href == BOOK).map(|c| c.sync_token.clone()).unwrap_or_default();
         let afresh = dav.collections.iter().any(|c| c.href == BOOK && c.afresh)
             && !self.s.mailbox.contact_changes.iter().any(|n| n.kind == ContactChangeKind::Delete && n.remote.starts_with(BOOK));
@@ -1672,7 +1672,7 @@ fn an_answer_about_an_address_book_the_settings_lack_waits() {
     d.s.clock.now = Some(d.s.now() + 3_600);
     let w = d.ask().writes[0].clone();
     let written = d.server.write(&w, Wire::Fine);
-    d.s.mailbox.account_mut(d.id).unwrap().dav.as_mut().unwrap().collections.clear();
+    d.s.mailbox.account_mut(d.id).unwrap().dav_server.as_mut().unwrap().collections.clear();
     d.take_in(DavDownload { written: vec![written], ..Default::default() });
     assert!(d.note().unsure.is_some() && d.note().next_try > d.s.now());
 }
@@ -1701,7 +1701,8 @@ fn a_card_skipped_for_a_deletion_is_asked_for_once_it_does_not_wait() {
     d.move_to(id, to);
     d.server.edit("NOTE:Old", "NOTE:Theirs");
     d.read();
-    let state = |d: &Desk| d.s.mailbox.account(d.id).unwrap().dav.as_ref().unwrap().collections.iter().find(|c| c.href == BOOK).unwrap().clone();
+    let state =
+        |d: &Desk| d.s.mailbox.account(d.id).unwrap().dav_server.as_ref().unwrap().collections.iter().find(|c| c.href == BOOK).unwrap().clone();
     assert_eq!(state(&d).sync_token, d.server.tags.to_string(), "the read went on");
     let asked = |d: &mut Desk| d.ask().collections.iter().find(|c| c.href == BOOK).unwrap().sync_token.clone();
     let w = d.ask().writes[0].clone();
@@ -2015,7 +2016,7 @@ fn a_server_put_away_tells_of_contacts_and_events_that_waited() {
     d.make();
     let work = "https://dav.example.org/cal/ada/work/";
     let state = mailcraft_model::DavCollectionState { href: work.into(), ..Default::default() };
-    d.s.mailbox.account_mut(d.id).unwrap().dav.as_mut().unwrap().collections.push(state);
+    d.s.mailbox.account_mut(d.id).unwrap().dav_server.as_mut().unwrap().collections.push(state);
     let base = mailcraft_model::Event { title: "Termin".into(), ..Default::default() };
     d.s.mailbox.event_changes.push(mailcraft_model::remote::EventChange {
         account: d.id,

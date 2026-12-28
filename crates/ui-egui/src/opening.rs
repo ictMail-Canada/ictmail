@@ -666,7 +666,7 @@ fn locked(ui: &mut Ui, t: &Tokens, why: &str, typed: &mut (Zeroizing<String>, bo
     }
     ui.add_space(20.0);
     ui.label(
-        egui::RichText::new(tl!("Without it MailCraft starts with an empty mailbox that is kept nowhere, and leaves the encrypted one as it is."))
+        egui::RichText::new(tl!("Without it ictMail starts with an empty mailbox that is kept nowhere, and leaves the encrypted one as it is."))
             .font(regular(13.0))
             .color(t.text_dim),
     );
@@ -704,7 +704,7 @@ fn plain_here(ui: &mut Ui, t: &Tokens) -> Option<PlainHere> {
     }
     ui.add_space(20.0);
     ui.label(
-        egui::RichText::new(tl!("Without it MailCraft starts with an empty mailbox that is kept nowhere, and leaves the encrypted one as it is."))
+        egui::RichText::new(tl!("Without it ictMail starts with an empty mailbox that is kept nowhere, and leaves the encrypted one as it is."))
             .font(regular(13.0))
             .color(t.text_dim),
     );
@@ -747,8 +747,8 @@ pub fn unkept_text(state: StoredState) -> Option<String> {
         StoredState::Held => Some(stored_held_text()),
         StoredState::Unreadable => Some(tl!("Not kept in this browser: the page couldn't read its storage, so nothing is written there. Reload the page to try again, and keep your work as a file with Open & Export.").to_string()),
         StoredState::Behind => Some(stored_overtaken_text()),
-        StoredState::Waiting => Some(tl!("Not kept in this browser yet: checking whether another MailCraft tab keeps the mailbox stored here. Nothing is saved until that is known; if it takes long, keep your work as a file with Open & Export.").to_string()),
-        StoredState::Elsewhere => Some(tl!("Not kept in this browser: another MailCraft tab keeps the mailbox stored here. Close that tab: this one then keeps it (or says if it changed meanwhile). Until then, keep your work as a file with Open & Export.").to_string()),
+        StoredState::Waiting => Some(tl!("Not kept in this browser yet: checking whether another ictMail tab keeps the mailbox stored here. Nothing is saved until that is known; if it takes long, keep your work as a file with Open & Export.").to_string()),
+        StoredState::Elsewhere => Some(tl!("Not kept in this browser: another ictMail tab keeps the mailbox stored here. Close that tab: this one then keeps it (or says if it changed meanwhile). Until then, keep your work as a file with Open & Export.").to_string()),
     }
 }
 
@@ -877,7 +877,7 @@ pub(crate) fn replaces_kept(app: &MailApp, id: &str, params: &Value) -> bool {
 pub(crate) fn replace_kept_question(app: &MailApp) -> crate::dialogs::Question {
     let text = match stored_state(app) {
         Some(StoredState::Elsewhere | StoredState::Waiting) => tl!(
-            "Another MailCraft tab keeps the mailbox stored in this browser, or that isn't known yet: the other mailbox isn't saved here. Once this tab may, only Replace the Stored Mailbox writes it over the stored one, for good."
+            "Another ictMail tab keeps the mailbox stored in this browser, or that isn't known yet: the other mailbox isn't saved here. Once this tab may, only Replace the Stored Mailbox writes it over the stored one, for good."
         ),
         _ => tl!("The mailbox kept in this browser is replaced by the other one as soon as it is saved, for good."),
     };
@@ -1062,7 +1062,7 @@ pub fn stored_held_text() -> String {
 
 /// Why the browser's storage wasn't written: another tab saved there since (I2).
 pub fn stored_overtaken_text() -> String {
-    tl!("Not kept in this browser: the mailbox stored here isn't the one in this window (another MailCraft tab saved it, or another mailbox was opened here). Reload this page to see the stored one, keep this one as a file with Open & Export, or choose Replace the Stored Mailbox (File › Info).").to_string()
+    tl!("Not kept in this browser: the mailbox stored here isn't the one in this window (another ictMail tab saved it, or another mailbox was opened here). Reload this page to see the stored one, keep this one as a file with Open & Export, or choose Replace the Stored Mailbox (File › Info).").to_string()
 }
 
 /// Why nothing was replaced (the browser shell's `keep.rs`).
@@ -1072,10 +1072,10 @@ pub fn replace_refused_text(state: StoredState) -> String {
             tl!("Nothing is replaced: this browser didn't let the page read its storage. Reload the page to try again.").to_string()
         }
         StoredState::Waiting => {
-            tl!("Nothing is replaced while the page checks whether another MailCraft tab keeps the mailbox stored here. Try again in a moment.")
+            tl!("Nothing is replaced while the page checks whether another ictMail tab keeps the mailbox stored here. Try again in a moment.")
                 .to_string()
         }
-        _ => tl!("Nothing is replaced while another MailCraft tab keeps the mailbox stored here. Close that tab first.").to_string(),
+        _ => tl!("Nothing is replaced while another ictMail tab keeps the mailbox stored here. Close that tab first.").to_string(),
     }
 }
 

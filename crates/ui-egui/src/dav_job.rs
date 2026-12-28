@@ -575,7 +575,7 @@ impl MailApp {
                     .unwrap_or_default();
                 let said = match problem {
                     DavProblem::WrongPassword | DavProblem::NeedsPassword | DavProblem::UnsupportedSignIn => {
-                        Some(tl!("The calendar server of {account} wouldn't sign in. MailCraft will try again later, or when the password changes."))
+                        Some(tl!("The calendar server of {account} wouldn't sign in. ictMail will try again later, or when the password changes."))
                     }
                     DavProblem::Certificate => {
                         Some(tl!("The calendar server of {account} has a certificate that isn't trusted, so nothing was sent to it."))
@@ -584,10 +584,10 @@ impl MailApp {
                         Some(tl!("No calendars were found at the address kept for {account}. File › Info says what to do."))
                     }
                     DavProblem::ServerErrors => Some(tl!(
-                        "The calendar server of {account} answered with errors, so some events may be out of date. MailCraft will try again later."
+                        "The calendar server of {account} answered with errors, so some events may be out of date. ictMail will try again later."
                     )),
                     DavProblem::Full => {
-                        Some(tl!("MailCraft holds as much from the calendar server of {account} as it can: some calendars or events were left out."))
+                        Some(tl!("ictMail holds as much from the calendar server of {account} as it can: some calendars or events were left out."))
                     }
                     _ => None,
                 };

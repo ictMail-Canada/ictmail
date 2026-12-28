@@ -14,7 +14,7 @@
 //! ```
 //!
 //! ```text
-//! header   16 bytes  "MailCraft sealed" (crate::io::SEALED_MAGIC): begins as every file of ours
+//! header   16 bytes  "ictMail sealed"   (crate::io::SEALED_MAGIC): begins as every file of ours
 //!                    does, so a MailCraft from before it says a newer one wrote it, and leaves it
 //!           4 bytes  this sealing's version, little-endian: 1
 //!           4 bytes  the format number of the log inside (index::VERSION)
@@ -69,7 +69,7 @@ const SALT: usize = 32;
 const TAG: usize = 16;
 
 /// Goes into everything made from a mailbox's key: this use of it and no other.
-const LABEL: &[u8] = b"MailCraft sealed mailbox 1";
+const LABEL: &[u8] = b"ictMail sealed mailbox 1";
 
 /// The end of a sealed content folder's name (`<file>.sealed`).
 pub const FOLDER: &str = ".sealed";
@@ -170,7 +170,7 @@ impl std::fmt::Display for BadRecovery {
         match self {
             BadRecovery::Length(n) => write!(f, "a recovery key has {RECOVERY_DIGITS} letters and digits; this has {n}"),
             BadRecovery::Digit => f.write_str("a recovery key has only letters and digits, in groups of four"),
-            BadRecovery::Check => f.write_str("that isn't a recovery key as MailCraft writes them: look for a mistyped letter or digit"),
+            BadRecovery::Check => f.write_str("that isn't a recovery key as ictMail writes them: look for a mistyped letter or digit"),
         }
     }
 }
@@ -184,7 +184,7 @@ impl MailboxKey {
 
     fn check(key: &[u8; 32]) -> [u8; 3] {
         let mut ctx = digest::Context::new(&digest::SHA256);
-        ctx.update(b"MailCraft recovery key");
+        ctx.update(b"ictMail recovery key");
         ctx.update(key);
         let sum = ctx.finish();
         let mut out = [0u8; 3];

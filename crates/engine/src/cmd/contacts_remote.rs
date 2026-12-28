@@ -66,9 +66,11 @@ pub fn specs() -> Vec<CommandSpec> {
     ]
 }
 
-/// The contacts folder `folder` when a server keeps it: its account is in the mailbox.
+/// The contacts folder `folder` when a server keeps it: its account is in the mailbox, and
+/// ictMail's own DAV engine ([`Account::dav`]) doesn't keep its contacts — those go through
+/// `dav_contact_changes`, and this engine is never to note, send or hold a thing for them.
 pub fn home(mailbox: &Mailbox, folder: Id) -> Option<&ContactFolder> {
-    mailbox.contact_folder(folder).filter(|f| mailbox.account(f.account).is_some())
+    mailbox.contact_folder(folder).filter(|f| mailbox.account(f.account).is_some_and(|a| a.dav.is_none()))
 }
 
 /// Whether the contact is in a folder the account may only read: it can't be changed or deleted
@@ -183,11 +185,14 @@ pub(crate) fn note_contact(mailbox: &mut Mailbox, id: Id, server: Option<Contact
         _ => (None, None),
     };
     put_note(mailbox, at, change)?;
+    // An account ictMail's own DAV engine keeps contacts on owns its copies through `origin`
+    // ([`home`] says no folder of it is this engine's), whatever folder it is in.
+    let dav_owned = mailbox.contact(id).is_some_and(|c| mailbox.account(c.origin.account).is_some_and(|a| a.dav.is_some()));
     if let Ok(c) = mailbox.contact_mut(id) {
         match origin {
             Some(origin) => c.origin = origin,
             // One kept on this computer has no server.
-            None if place.is_none() && c.origin.is_remote() => c.origin = Origin::default(),
+            None if place.is_none() && c.origin.is_remote() && !dav_owned => c.origin = Origin::default(),
             None => {}
         }
     }

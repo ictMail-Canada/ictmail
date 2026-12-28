@@ -198,7 +198,7 @@ pub(crate) fn zimbra_line(app: &MailApp, a: &mailcraft_model::Account) -> String
         crate::i18n::fmt(tl!("Zimbra {host} · not kept in step yet: this part is not built"), &[("host", host)])
     } else {
         crate::i18n::fmt(
-            tl!("Zimbra {host} · not kept in step: Zimbra accounts are switched off (start MailCraft with MAILCRAFT_ZIMBRA=1 to try them)"),
+            tl!("Zimbra {host} · not kept in step: Zimbra accounts are switched off (start ictMail with MAILCRAFT_ZIMBRA=1 to try them)"),
             &[("host", host)],
         )
     }
@@ -1020,7 +1020,7 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     {
         let mut on = app.ui.dock_badge;
         let switch = ui.checkbox(&mut on, tl!("Show the unread count on the Dock icon")).on_hover_text(tl!(
-            "The number of unread messages in the Inboxes of your own accounts, on MailCraft's icon in the Dock. Shared mailboxes, mail on this computer, Junk and other folders aren't counted. macOS's notification settings for MailCraft can hide it too."
+            "The number of unread messages in the Inboxes of your own accounts, on ictMail's icon in the Dock. Shared mailboxes, mail on this computer, Junk and other folders aren't counted. macOS's notification settings for ictMail can hide it too."
         ));
         app.hit.add("optionDockBadge", 0, switch.rect);
         if switch.changed() {
@@ -1035,8 +1035,8 @@ fn options(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
         all: &crate::start_view::StartView::ALL,
         cur: app.ui.start_view,
     };
-    let hover = tl!("Mail, or the module that was open when MailCraft was closed: Mail, Calendar, People or Tasks.");
-    choice_row(app, ui, tl!("When MailCraft starts, show"), hover, pick, |s| (s.label(), s.code()));
+    let hover = tl!("Mail, or the module that was open when ictMail was closed: Mail, Calendar, People or Tasks.");
+    choice_row(app, ui, tl!("When ictMail starts, show"), hover, pick, |s| (s.label(), s.code()));
     row(ui, tl!("Clock"), |ui| {
         let (chosen, twelve) = (app.session.prefs.clock_chosen, app.session.prefs.twelve_hour);
         let now = (chosen == Some(true)).then_some(twelve);

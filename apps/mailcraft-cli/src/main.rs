@@ -164,7 +164,7 @@ fn open_or_new(path: &str) -> Result<Session, String> {
 /// it lives. A file another MailCraft or MCP server holds is refused (#2184).
 fn hold(path: &str) -> Result<Option<mailcraft_engine::mailbox_lock::Lock>, String> {
     mailcraft_engine::mailbox_lock::lock(std::path::Path::new(path)).map_err(|_| {
-        format!("{path} is open in MailCraft or in another MCP server. To share it, start the app with `mailcraft --control <port>` and use `mailcraft-cli mcp --connect 127.0.0.1:<port>`")
+        format!("{path} is open in ictMail or in another MCP server. To share it, start the app with `mailcraft --control <port>` and use `mailcraft-cli mcp --connect 127.0.0.1:<port>`")
     })
 }
 

@@ -161,9 +161,7 @@ pub(crate) fn open_smtp_configured<'a>(
             return Err(NetError::Config(said!("Type the outgoing server's password")));
         }
         if !offered.auth_plain && !offered.auth_login {
-            return Err(NetError::Config(said!(
-                "This account signs in to its outgoing server, but the server offers no sign-in MailCraft supports."
-            )));
+            return Err(NetError::Config(said!("This account signs in to its outgoing server, but the server offers no sign-in ictMail supports.")));
         }
     }
     if let Some(oauth) = account.oauth.as_ref().filter(|o| o.provider == mailcraft_model::OAuthProvider::Custom) {

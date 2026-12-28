@@ -424,9 +424,13 @@ fn filters_and_extended_property_ids_are_read_carefully() {
     use super::{property_expansion, property_filter, property_id_ok, quoted};
     assert_eq!(
         property_filter("singleValueExtendedProperties/Any(ep: ep/id eq 'String 0x1' and ep/value eq 'it''s')"),
-        Some(("String 0x1".into(), "it's".into()))
+        Some((vec!["String 0x1".into()], "it's".into()))
     );
-    assert_eq!(property_filter("singleValueExtendedProperties/any(x:x/id eq 'a' and x/value eq 'b')"), Some(("a".into(), "b".into())));
+    assert_eq!(property_filter("singleValueExtendedProperties/any(x:x/id eq 'a' and x/value eq 'b')"), Some((vec!["a".into()], "b".into())));
+    assert_eq!(
+        property_filter("singleValueExtendedProperties/any(ep: (ep/id eq 'a' or ep/id eq 'b') and ep/value eq 'c')"),
+        Some((vec!["a".into(), "b".into()], "c".into()))
+    );
     for wrong in [
         "",
         "singleValueExtendedProperties/any(ep: ep/id eq 'a')",

@@ -63,7 +63,7 @@ fn read(changes: Vec<DavChange>, listed: bool, complete: bool, token: &str) -> D
 
 fn download(s: &Session, id: Id, listing: Option<DavListing>, collections: Vec<DavRead>) -> DavDownload {
     let a = s.mailbox.account(id).unwrap();
-    let server = a.dav.as_ref().unwrap().identity(&a.email);
+    let server = a.dav_server.as_ref().unwrap().identity(&a.email);
     let generation = s.dav_generation.get(&id).copied().unwrap_or(0);
     DavDownload { account: id, email: "ada@example.org".into(), server, generation, contacts: true, listing, collections, ..Default::default() }
 }
@@ -85,7 +85,7 @@ fn names(s: &Session) -> Vec<String> {
 }
 
 fn token(s: &Session, id: Id) -> String {
-    s.mailbox.account(id).unwrap().dav.as_ref().unwrap().collections[0].sync_token.clone()
+    s.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().collections[0].sync_token.clone()
 }
 
 fn ask(s: &mut Session, v: Value) -> Value {
@@ -177,7 +177,7 @@ fn an_address_book_goes_only_with_a_whole_listing() {
     }
     apply(&mut s, id, Some(listing_of(&[], true)), vec![]);
     assert!(names(&s).is_empty() && s.mailbox.contact_folders.is_empty());
-    assert!(s.mailbox.account(id).unwrap().dav.as_ref().unwrap().collections.is_empty());
+    assert!(s.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().collections.is_empty());
 }
 
 #[test]
@@ -410,7 +410,7 @@ fn an_undo_at_the_cap_drops_no_address_books_read() {
     let books = |n: usize| (0..n).map(|n| state(format!("{HOME}{n}/"), true)).collect::<Vec<_>>();
     let calendar = |name: &str| state(format!("https://dav.example.org/cal/ada/{name}/"), false);
     let set = |s: &mut Session, list: Vec<mailcraft_model::DavCollectionState>| {
-        s.mailbox.account_mut(id).unwrap().dav.as_mut().unwrap().collections = list;
+        s.mailbox.account_mut(id).unwrap().dav_server.as_mut().unwrap().collections = list;
     };
     let mut then = vec![calendar("gone"), calendar("work")];
     then.extend(books(most - 2));
@@ -420,7 +420,7 @@ fn an_undo_at_the_cap_drops_no_address_books_read() {
     now.extend(books(most - 1));
     set(&mut s, now.clone());
     s.run("edit.undo", &json!({})).unwrap();
-    assert_eq!(s.mailbox.account(id).unwrap().dav.as_ref().unwrap().collections, now);
+    assert_eq!(s.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().collections, now);
 }
 
 /// Forgetting what came from the server changes the file also when only the marks to read on from
@@ -432,7 +432,7 @@ fn forgetting_only_the_marks_is_a_change_to_save() {
     s.run("sync.forgetRemote", &json!({"account": id})).unwrap();
     assert!(!s.dirty, "there was nothing");
     let state = mailcraft_model::DavCollectionState { href: BOOK.into(), contacts: true, ..Default::default() };
-    s.mailbox.account_mut(id).unwrap().dav.as_mut().unwrap().collections.push(state);
+    s.mailbox.account_mut(id).unwrap().dav_server.as_mut().unwrap().collections.push(state);
     s.run("sync.forgetRemote", &json!({"account": id})).unwrap();
     assert!(s.dirty);
 }

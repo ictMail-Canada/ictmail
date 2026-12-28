@@ -121,7 +121,7 @@ fn what_is_forgotten_is_read_from_the_start_again() {
     let before = s.dav_generation.get(&id).copied();
     s.run("sync.forgetRemote", &json!({"account": id})).unwrap();
     assert_eq!(of_dav(&s), (0, 0));
-    let dav = s.mailbox.account(id).and_then(|a| a.dav.clone()).unwrap();
+    let dav = s.mailbox.account(id).and_then(|a| a.dav_server.clone()).unwrap();
     assert!(dav.collections.iter().all(|c| c.sync_token.is_empty() && c.ctag.is_empty()) && !dav.calendar_homes.is_empty());
     assert_ne!(s.dav_generation.get(&id).copied(), before, "a read asked for before is not taken in");
 }
@@ -132,7 +132,8 @@ fn what_is_forgotten_is_read_from_the_start_again() {
 #[test]
 fn a_calendar_an_undo_brings_back_without_its_events_is_read_from_the_start() {
     let (mut s, id) = session(AccountKind::Imap);
-    let token = |s: &Session| s.mailbox.account(id).and_then(|a| a.dav.as_ref()).and_then(|d| d.collections.first()).map(|c| c.sync_token.clone());
+    let token =
+        |s: &Session| s.mailbox.account(id).and_then(|a| a.dav_server.as_ref()).and_then(|d| d.collections.first()).map(|c| c.sync_token.clone());
     // (Undone with everything here, the place stays as it is.)
     s.run("calendar.new", &json!({"title": "Lunch", "start": "2026-10-20T12:00", "calendar": 900})).unwrap();
     s.run("edit.undo", &json!({})).unwrap();
@@ -185,7 +186,7 @@ fn a_calendar_an_undo_gives_back_to_its_server_is_read_from_the_start() {
     assert!(s.mailbox.calendar(calendar).is_some_and(|c| c.origin.id.is_empty()));
     s.run("edit.undo", &json!({})).unwrap();
     assert_eq!(of_dav(&s), (1, 0));
-    let dav = s.mailbox.account(id).and_then(|a| a.dav.clone()).unwrap();
+    let dav = s.mailbox.account(id).and_then(|a| a.dav_server.clone()).unwrap();
     assert!(dav.collections.iter().all(|c| c.sync_token.is_empty() && c.ctag.is_empty()), "{dav:?}");
 }
 
@@ -244,7 +245,7 @@ fn second_comes(s: &mut Session, id: Id) {
 /// How many calendars and events here are the second one's, and what it was read up to.
 fn second(s: &Session) -> (usize, usize, Option<String>) {
     let of = |id: &str| id.starts_with(SECOND);
-    let state = s.mailbox.accounts.iter().filter_map(|a| a.dav.as_ref()).flat_map(|d| &d.collections).find(|c| c.href == SECOND);
+    let state = s.mailbox.accounts.iter().filter_map(|a| a.dav_server.as_ref()).flat_map(|d| &d.collections).find(|c| c.href == SECOND);
     (
         s.mailbox.calendars.iter().filter(|c| of(&c.origin.id)).count(),
         s.mailbox.events.values().filter(|e| of(&e.origin.id)).count(),
@@ -361,7 +362,7 @@ fn books(s: &mut Session, id: Id, n: usize) {
     let download = mailcraft_model::DavDownload {
         account: id,
         email: ME.into(),
-        server: a.dav.as_ref().unwrap().identity(&a.email),
+        server: a.dav_server.as_ref().unwrap().identity(&a.email),
         generation: s.dav_generation.get(&id).copied().unwrap_or(0),
         contacts: true,
         listing: Some(mailcraft_model::DavListing { calendars, complete: true, capped: false }),
@@ -486,7 +487,7 @@ fn a_calendar_that_came_since_stays_through_an_undo_to_a_full_list() {
         s.run("account.davSet", &json!({"id": id, "contactHomes": [BOOKS]})).unwrap();
         let most = mailcraft_model::DavServer::MAX_COLLECTIONS;
         books(&mut s, id, most - 1);
-        let listed = |s: &Session| s.mailbox.account(id).unwrap().dav.as_ref().unwrap().collections.len();
+        let listed = |s: &Session| s.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().collections.len();
         assert_eq!(listed(&s), most);
         s.run("calendar.new", &json!({"title": "Lunch", "start": "2026-10-20T12:00", "calendar": 900})).unwrap();
         books(&mut s, id, most - 2);
@@ -533,7 +534,7 @@ fn a_calendar_back_over_the_cap_is_never_asked_of_microsoft() {
     remote::apply_calendars(&mut s, &whole_list(id, vec![main_calendar()])).unwrap();
     assert_eq!((second(&s).0, asked(&s)), (1, vec![String::new()]));
     super::graph_switch::switch(&mut s, id).unwrap();
-    assert!(s.mailbox.account(id).unwrap().dav.is_none());
+    assert!(s.mailbox.account(id).unwrap().dav_server.is_none());
     assert_eq!((second(&s).0, asked(&s)), (0, vec![String::new()]), "it is the mailbox's own now");
     assert!(s.mailbox.calendars.iter().any(|c| c.name == "Trips" && c.origin.is_local()));
 }
@@ -548,7 +549,7 @@ fn a_calendar_the_settings_no_longer_list_goes_with_them() {
         ("account.edit", json!({"kind": "local"})),
     ] {
         let (mut s, id) = session(AccountKind::Imap);
-        s.mailbox.account_mut(id).unwrap().dav.as_mut().unwrap().collections.clear();
+        s.mailbox.account_mut(id).unwrap().dav_server.as_mut().unwrap().collections.clear();
         let mut with = params.clone();
         with["id"] = json!(id);
         s.run(command, &with).unwrap();
@@ -566,9 +567,9 @@ fn a_calendar_of_no_known_server_is_offered_to_none() {
             remote::apply_calendars(&mut s, &whole_list(id, vec![main_calendar()])).unwrap();
             let a = s.mailbox.account_mut(id).unwrap();
             if settings {
-                a.dav.as_mut().unwrap().collections.clear()
+                a.dav_server.as_mut().unwrap().collections.clear()
             } else {
-                a.dav = None
+                a.dav_server = None
             }
             let calendar = s.mailbox.calendars.iter_mut().find(|c| c.origin.id == COLLECTION).unwrap();
             calendar.rights = Rights::Edit;
@@ -630,7 +631,7 @@ fn no_other_server_is_told_of_a_contacts_servers_address_books() {
     books(&mut s, id, 2);
     s.run("edit.undo", &json!({})).unwrap();
     // (With what was read of them forgotten by the settings.)
-    s.mailbox.account_mut(id).unwrap().dav.as_mut().unwrap().collections.retain(|c| !c.contacts);
+    s.mailbox.account_mut(id).unwrap().dav_server.as_mut().unwrap().collections.retain(|c| !c.contacts);
     assert_eq!(s.mailbox.contact_folders.len(), 2);
     for other in [
         json!({"id": id, "kind": "exchange", "ews": {"url": "https://exchange.example.org/EWS/Exchange.asmx"}}),

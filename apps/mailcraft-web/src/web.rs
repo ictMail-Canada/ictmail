@@ -605,7 +605,7 @@ fn leave_guard(window: &web_sys::Window) {
         if UNSAVED.try_with(std::cell::Cell::get).unwrap_or(false) {
             event.prevent_default();
             // (Older browsers ask only for a text that isn't empty; none shows it.)
-            event.set_return_value("MailCraft has changes that aren't kept.");
+            event.set_return_value("ictMail has changes that aren't kept.");
         }
     });
     window.set_onbeforeunload(Some(guard.as_ref().unchecked_ref()));

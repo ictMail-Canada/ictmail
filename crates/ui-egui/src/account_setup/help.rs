@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! What Add Account says about a sign-in on Microsoft's page: while the browser has it, when it
-//! ended without signing anybody in, and when the organisation has to approve MailCraft first
+//! ended without signing anybody in, and when the organisation has to approve ictMail first
 //! ([`crate::approval`]).
 //!
 //! Many organisations let only an administrator approve a new program. Microsoft's page then
@@ -66,7 +66,7 @@ const NO_BROWSER_HELP: &str = tl_later!(
 );
 
 impl AccountSetup {
-    /// The page that says what to do when its organisation has to approve MailCraft first, for
+    /// The page that says what to do when its organisation has to approve ictMail first, for
     /// an account that exists. `None` for one that doesn't sign in with Microsoft.
     pub(super) fn approval_for(app: &MailApp, id: Id) -> Option<AccountSetup> {
         let account = app.session.mailbox.account(id).filter(|_| app.is_microsoft(id))?;
@@ -316,7 +316,7 @@ impl AccountSetup {
                 note(
                     ui,
                     tl!(
-                        "If your organization blocks MailCraft, ask its Workspace administrator. That page may not return here: cancel, then retry when access is granted or use an app password if allowed."
+                        "If your organization blocks ictMail, ask its Workspace administrator. That page may not return here: cancel, then retry when access is granted or use an app password if allowed."
                     ),
                     t.text_dim,
                 );
@@ -477,7 +477,7 @@ impl AccountSetup {
         }
     }
 
-    /// "Your organisation has to approve MailCraft first": why, and what to do next, as actions.
+    /// "Your organisation has to approve ictMail first": why, and what to do next, as actions.
     pub(super) fn approval_page(&mut self, app: &mut MailApp, ui: &mut Ui, pass: &Pass) -> Option<Action> {
         if self.approval.approving {
             return self.approving_page(ui, pass);

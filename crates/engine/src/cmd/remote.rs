@@ -71,9 +71,9 @@
 //! Contacts of an account whose DAV server keeps its address books go back the same way:
 //! `people.new`/`edit`/`delete` note a [`ContactChange`] in [`Mailbox::contact_changes`]
 //! ([`note_contact_created`], [`note_contact_changed`], [`note_contact_deleted`]),
-//! `sync.contactChanges` ([`contact_upload`]) says what the server is to be told, a host
+//! `sync.davContactChanges` ([`contact_upload`]) says what the server is to be told, a host
 //! carries that out (`mailcraft-net`'s DAV runner: CardDAV PUT/DELETE), and
-//! `sync.applyContactChanges` ([`apply_contact_changes`]) takes in what the server said. A
+//! `sync.applyDavContactChanges` ([`apply_contact_changes`]) takes in what the server said. A
 //! contact kept for such an account is the server's from the start: the next download that
 //! lists it is what gives it its resource's name and ETag. Other servers' contacts, and
 //! calendars as such, are still not sent back: the commands that would change or delete one
@@ -89,14 +89,11 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use mailcraft_model::remote::EventZones;
 use mailcraft_model::remote::{
-    CalendarsDownload, CategoriesDownload, ContactsDownload, EventChange, EventChangeKind,
-    EventCheck, EventFields, EventOp, EventOutcome, EventReminder, EventRepeat, EventResult,
-    EventTime, EventWall, EventsDownload, EventsUpload, EventsUploaded, FavoritesDownload,
-    FavoritesOutcome, MAX_CHECK_AGE, MAX_CHECK_TRIES, MAX_EVENT_CHANGES, MAX_EVENT_CHECKS,
-    MAX_EVENT_OPS, MAX_EVENTS, MAX_FAVORITE_DEPTH, MAX_KEY, RemoteContact, RemoteEvent,
-    RemoteEventKind, RemoteFavorite, at_address, clean_key, id_tag, ContactChange,
-    ContactChangeKind, ContactOp, ContactOutcome, ContactResult, ContactsUpload, ContactsUploaded,
-    MAX_CONTACTS, MAX_CONTACT_CHANGES, MAX_CONTACT_OPS
+    CalendarsDownload, CategoriesDownload, ContactChange, ContactChangeKind, ContactOp, ContactOutcome, ContactResult, ContactsDownload,
+    ContactsUpload, ContactsUploaded, EventChange, EventChangeKind, EventCheck, EventFields, EventOp, EventOutcome, EventReminder, EventRepeat,
+    EventResult, EventTime, EventWall, EventsDownload, EventsUpload, EventsUploaded, FavoritesDownload, FavoritesOutcome, MAX_CHECK_AGE,
+    MAX_CHECK_TRIES, MAX_CONTACT_CHANGES, MAX_CONTACT_OPS, MAX_CONTACTS, MAX_EVENT_CHANGES, MAX_EVENT_CHECKS, MAX_EVENT_OPS, MAX_EVENTS,
+    MAX_FAVORITE_DEPTH, MAX_KEY, RemoteContact, RemoteEvent, RemoteEventKind, RemoteFavorite, at_address, clean_key, id_tag,
 };
 use mailcraft_model::zoned;
 use mailcraft_model::{
@@ -134,9 +131,9 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("sync.applyContacts", "Apply Downloaded Contacts", "Send / Receive", apply_contacts_command)
             .pure()
             .params(r#"{"download": ContactsDownload} — what a host brought of one contacts folder from the account's server: {"account": number, "email"?: string, "complete": bool, "contacts": [RemoteContact], "folder"?: {"id": string (none: the main one), "name", "parent"?: string, "owner"?: {"mailbox": address} | {"person": address}, "writable": bool} (none: the account's own main folder), "gone"?: [string] (contacts the server deleted), "delta"?: string (where its list of changes is read up to)} — a contact changed here keeps the fields the owner changed (field by field), and one deleted there that was changed here is made again"#),
-        CommandSpec::new("sync.contactChanges", "Contact Changes to Send", "Send / Receive", contact_changes_command)
+        CommandSpec::new("sync.davContactChanges", "Contact Changes to Send", "Send / Receive", contact_changes_command)
             .params(r#"{"account": number} — what that account's DAV server is to be told of contacts made, changed or deleted here: {"account", "email", "ops": [{"kind": "create"|"update"|"delete", "contact": number, "remote"?: string, "etag"?: string, "card": {…a Contact…}}]}"#),
-        CommandSpec::new("sync.applyContactChanges", "Apply Sent Contact Changes", "Send / Receive", apply_contact_changes_command)
+        CommandSpec::new("sync.applyDavContactChanges", "Apply Sent Contact Changes", "Send / Receive", apply_contact_changes_command)
             .pure()
             .params(r#"{"result": ContactsUploaded} — what a host heard from the DAV server: {"account": number, "email"?: string, "outcomes": [{"op": ContactOp, "result": "done"|"gone"|"refused"|"denied"|"failed", "remote"?: string, "changeKey"?: string, "error"?: string}]} — answers {"done", "refused", "failed", "denied", "waiting", "messages": [string]}"#),
         CommandSpec::new("sync.applyCalendars", "Apply Downloaded Calendar List", "Send / Receive", apply_calendars_command)
@@ -1035,7 +1032,7 @@ pub(crate) fn dav_shown(s: &Session, e: &Event) -> Result<(), CmdError> {
         return Ok(());
     }
     Err(fail(
-        "This appointment's document on the calendar server holds more than MailCraft shows of it (more days, people, or more than one appointment), so it can't be changed or deleted from here: do that on the server.",
+        "This appointment's document on the calendar server holds more than ictMail shows of it (more days, people, or more than one appointment), so it can't be changed or deleted from here: do that on the server.",
     ))
 }
 
@@ -1171,8 +1168,11 @@ pub(crate) fn note_deleted(mailbox: &mut Mailbox, before: &Event) -> Result<(), 
                 tried,
                 ..Default::default()
             });
-            if let Some(state) =
-                mailbox.account_mut(account).ok().and_then(|a| a.dav_server.as_mut()).and_then(|d| d.collections.iter_mut().find(|c| c.href == collection))
+            if let Some(state) = mailbox
+                .account_mut(account)
+                .ok()
+                .and_then(|a| a.dav_server.as_mut())
+                .and_then(|d| d.collections.iter_mut().find(|c| c.href == collection))
             {
                 state.sync_token.clear();
                 state.ctag.clear();
@@ -3936,7 +3936,6 @@ pub fn merge_contacts(mailbox: &mut Mailbox, download: &ContactsDownload) -> Res
     // ictMail's own DAV contacts merge for its `dav` accounts; all others take
     // the folder-aware merge ([`super::contacts_remote::merge_contacts`]).
     if mailbox.account(account).is_some_and(|a| a.dav.is_some()) {
-
         let mut merged = Merged::default();
         let mut known: HashMap<String, Id> = HashMap::new();
         let mut extra: Vec<Id> = Vec::new();
@@ -3945,7 +3944,8 @@ pub fn merge_contacts(mailbox: &mut Mailbox, download: &ContactsDownload) -> Res
         }
         // A contact with a change still waiting to go up keeps what was changed here: the server's
         // copy is the one before it, and taking it in would undo the change before it is sent.
-        let pending: HashSet<Id> = mailbox.dav_contact_changes.iter().filter(|change| change.account == account).map(|change| change.contact).collect();
+        let pending: HashSet<Id> =
+            mailbox.dav_contact_changes.iter().filter(|change| change.account == account).map(|change| change.contact).collect();
         let mut seen: HashSet<String> = HashSet::new();
         for remote in download.contacts.iter().take(MAX_CONTACTS) {
             let mut remote = remote.clone();
@@ -3964,6 +3964,12 @@ pub fn merge_contacts(mailbox: &mut Mailbox, download: &ContactsDownload) -> Res
                     fresh.categories = old.categories.clone();
                     fresh.favorite = old.favorite;
                     fresh.uid = old.uid.clone();
+                    fresh.keys.clone_from(&old.keys);
+                    fresh.imported.clone_from(&old.imported);
+                    fresh.imported_from.clone_from(&old.imported_from);
+                    fresh.moved_from = old.moved_from;
+                    fresh.by_agent = old.by_agent;
+                    fresh.folder = old.folder;
                     if *old == fresh || pending.contains(&old.id) {
                         merged.unchanged += 1;
                     } else if let Ok(contact) = mailbox.contact_mut(fresh.id) {
@@ -3972,6 +3978,8 @@ pub fn merge_contacts(mailbox: &mut Mailbox, download: &ContactsDownload) -> Res
                     }
                 }
                 None => {
+                    // A card the book lists anew goes where the account keeps its contacts.
+                    fresh.folder = mailbox.main_contact_folder(account).unwrap_or(0);
                     mailbox.add_contact(fresh);
                     merged.added += 1;
                 }

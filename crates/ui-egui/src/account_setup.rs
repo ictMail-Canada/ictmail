@@ -2770,7 +2770,7 @@ impl AccountSetup {
         let unchanged = self.unchanged();
         let configured = app.google_registration_ready();
         let how = match &self.oauth {
-            _ if managed => tl!("This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from MailCraft leaves it in GNOME.").to_string(),
+            _ if managed => tl!("This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from ictMail leaves it in GNOME.").to_string(),
             None if exchange => tl!("Signs in to an Exchange server with a user name and password").to_string(),
             // (An own identity provider has no name to put in a sentence made for one, #1844 review.)
             Some(oauth) if oauth.provider == OAuthProvider::Custom => tl!("Signs in on your identity provider's page in your browser").to_string(),
@@ -2865,7 +2865,7 @@ impl AccountSetup {
                     self.exchange_settings(ui, &t, server.as_ref());
                 } else if !self.graph {
                     self.settings(ui, pass, app.secret_watch());
-                self.dav_settings(ui, pass, app);
+                    self.dav_settings(ui, pass, app);
                 }
                 if self.oauth.is_some() {
                     self.oauth_section(app, ui, pass);
@@ -2900,7 +2900,7 @@ impl AccountSetup {
             if let Some((_, ask)) = self.ask_sync.as_mut() {
                 caption(ui, tl!("Keeping in step"), &t);
                 ui.checkbox(ask, tl!("Ask to keep tasks, rules and settings in step with Outlook"))
-                    .on_hover_text(tl!("When this account's sign-in lacks the permission, MailCraft asks for it. Turn off to stop being asked; File › Info › Ask again still asks."));
+                    .on_hover_text(tl!("When this account's sign-in lacks the permission, ictMail asks for it. Turn off to stop being asked; File › Info › Ask again still asks."));
             }
             if let Some(senders) = self.senders.as_mut() {
                 senders.show(ui, &t, &signatures);
@@ -3104,7 +3104,7 @@ impl AccountSetup {
                 note(
                     ui,
                     tl!(
-                        "The system's credential store keeps it for next time when you let MailCraft remember sign-ins. It is never written to the mailbox."
+                        "The system's credential store keeps it for next time when you let ictMail remember sign-ins. It is never written to the mailbox."
                     ),
                     pass.t.text_dim,
                 );

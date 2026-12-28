@@ -242,32 +242,15 @@ pub fn at_start(folders: &Folders, running: &str) -> UpdateStart {
     let _ = fs::remove_dir_all(folders.helper().join("program"));
     let _ = fs::remove_dir_all(folders.mount());
     let _ = fs::remove_dir_all(folders.handed());
-    let Some(record) = read_record(folders) else { return out };
-    if record.to == running {
-        if !record.settled {
-            let starts = read_json(&folders.starts());
-            let same = starts.as_ref().and_then(|s| s.get("version")).and_then(Value::as_str) == Some(running);
-            let unfinished = if same { starts.as_ref().and_then(|s| s.get("unfinished")).and_then(Value::as_u64).unwrap_or(0) } else { 0 };
-            let kept = read_kept(&folders.previous()).filter(|k| k.version == record.from);
-            if unfinished >= UNFINISHED && !record.back && kept.is_some() {
-                out.didnt_start = Some((running.to_string(), record.from.clone()));
-            }
-            if let Err(e) = write_json(&folders.starts(), &json!({"version": running, "unfinished": unfinished.saturating_add(1).min(1_000)})) {
-                log::warn!("couldn't note this start of a newly installed ictMail: {}", e.kind());
-            }
+    let Some(record) = read_record(folders).filter(|r| r.to != running) else { return out };
+    if record.from == running {
+        // What was to be installed when ictMail last closed wasn't.
+        if record.back {
+            out.not_gone_back = Some(record.to.clone());
+        } else {
+            out.not_installed = Some(record.to.clone());
         }
-    } else {
-        if record.from == running {
-            // What was to be installed when MailCraft last closed wasn't.
-            if record.back {
-                out.not_gone_back = Some(record.to.clone());
-            } else {
-                out.not_installed = Some(record.to.clone());
-            }
-            log::warn!("ictMail {} was to be installed and wasn't; {running} is still the one here", record.to);
-        }
-        let _ = fs::remove_file(folders.record());
-        let _ = fs::remove_file(folders.starts());
+        log::warn!("ictMail {} was to be installed and wasn't; {running} is still the one here", record.to);
     }
     let _ = fs::remove_file(folders.record());
     let _ = fs::remove_file(folders.starts());
@@ -297,7 +280,7 @@ pub fn count_start(folders: &Folders, running: &str) -> Option<(String, String)>
     let same = starts.as_ref().and_then(|s| s.get("version")).and_then(Value::as_str) == Some(running);
     let unfinished = if same { starts.as_ref().and_then(|s| s.get("unfinished")).and_then(Value::as_u64).unwrap_or(0) } else { 0 };
     if let Err(e) = write_json(&folders.starts(), &json!({"version": running, "unfinished": unfinished.saturating_add(1).min(1_000)})) {
-        log::warn!("couldn't note this start of a newly installed MailCraft: {}", e.kind());
+        log::warn!("couldn't note this start of a newly installed ictMail: {}", e.kind());
     }
     let kept = read_kept(&folders.previous()).filter(|k| k.version == record.from);
     (unfinished >= UNFINISHED && !record.back && kept.is_some()).then(|| (running.to_string(), record.from))

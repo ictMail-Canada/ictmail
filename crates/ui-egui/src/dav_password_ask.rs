@@ -106,15 +106,13 @@ pub fn show(ctx: &egui::Context, d: &mut DavPasswordAsk, app: &mut MailApp, t: &
             }
         }
         let said = if remember {
-            tl!("Once the server has taken it, MailCraft keeps it in your system's credential store, as File › Options lets it.")
+            tl!("Once the server has taken it, ictMail keeps it in your system's credential store, as File › Options lets it.")
         } else {
-            tl!("MailCraft keeps it in memory until you close the app. It is never written to disk.")
+            tl!("ictMail keeps it in memory until you close the app. It is never written to disk.")
         };
         ui.label(egui::RichText::new(said).color(t.text_dim).size(11.0));
         if d.waiting {
-            ui.label(
-                egui::RichText::new(tl!("MailCraft is still removing the old password for this server. Try OK again in a moment.")).color(t.red),
-            );
+            ui.label(egui::RichText::new(tl!("ictMail is still removing the old password for this server. Try OK again in a moment.")).color(t.red));
         }
         let ready = d.fields.iter().any(|(_, password, _)| !password.is_empty());
         (ok, cancel) = buttons(ui, tl!("OK"), ready);

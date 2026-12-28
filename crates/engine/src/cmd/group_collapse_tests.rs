@@ -92,7 +92,7 @@ fn collapsed_groups_are_kept_for_each_folder() {
     let saved = serde_json::to_value(&s.prefs).unwrap();
     let key = date(&group);
     assert_eq!(saved["collapsedGroupKeys"][inbox_id.to_string()], json!([key]), "kept with its kind (#2289)");
-    assert!(saved.get("collapsedGroups").is_none(), "where a MailCraft from before kinds reads headings, nothing is written");
+    assert!(saved.get("collapsedGroups").is_none(), "where a ictMail from before kinds reads headings, nothing is written");
     let back: Prefs = serde_json::from_value(saved).unwrap();
     assert!(back.is_collapsed(inbox_id, &key));
     // Settings from before there was any: nothing is collapsed.

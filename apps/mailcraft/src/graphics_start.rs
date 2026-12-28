@@ -199,7 +199,7 @@ pub fn run(options: &NativeOptions, drawing: Drawing, creator: AppCreator<'_>) -
         match open_device(&options, troubles) {
             Ok((existing, used)) => {
                 options.wgpu_options.wgpu_setup = WgpuSetup::Existing(existing);
-                (used, eframe::run_native("MailCraft", options, creator).map_err(|e| e.to_string()))
+                (used, eframe::run_native("ictMail", options, creator).map_err(|e| e.to_string()))
             }
             Err((done, why)) => (done, Err(why)),
         }
@@ -219,8 +219,10 @@ pub fn run(options: &NativeOptions, drawing: Drawing, creator: AppCreator<'_>) -
 fn cannot_draw() {
     let _ = rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Error)
-        .set_title("MailCraft")
-        .set_description("MailCraft can't draw its window on this computer. Your mail is not affected. Installing the latest driver for the graphics card may help.")
+        .set_title("ictMail")
+        .set_description(
+            "ictMail can't draw its window on this computer. Your mail is not affected. Installing the latest driver for the graphics card may help.",
+        )
         .show();
 }
 

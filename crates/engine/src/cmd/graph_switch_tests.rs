@@ -401,7 +401,7 @@ fn a_message_put_aside_whose_draft_went_with_the_switch_counts_as_not_saved_too(
 fn a_switched_account_has_no_calendar_and_contacts_server_of_its_own() {
     let (mut s, ids) = mailbox();
     const WORK: &str = "https://dav.example.org/cal/work/";
-    s.mailbox.account_mut(ids.account).unwrap().dav = Some(mailcraft_model::DavServer {
+    s.mailbox.account_mut(ids.account).unwrap().dav_server = Some(mailcraft_model::DavServer {
         calendar_homes: vec!["https://dav.example.org/cal/".into()],
         collections: vec![mailcraft_model::DavCollectionState { href: WORK.into(), ..Default::default() }],
         ..Default::default()

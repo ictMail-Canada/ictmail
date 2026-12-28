@@ -601,7 +601,7 @@ fn a_cancelled_meeting_a_calendar_server_shows_is_not_said_to_be_off_the_calenda
     let origin = |id: &str| mailcraft_model::Origin { account, id: id.into(), ..Default::default() };
     let collections = vec![mailcraft_model::DavCollectionState { href: href.clone(), ..Default::default() }];
     let mb = &mut app.session.mailbox;
-    mb.account_mut(account).unwrap().dav = Some(mailcraft_model::DavServer { collections, ..Default::default() });
+    mb.account_mut(account).unwrap().dav_server = Some(mailcraft_model::DavServer { collections, ..Default::default() });
     mb.calendars.push(mailcraft_model::Calendar { id: 9_000, origin: origin(&href), visible: true, ..Default::default() });
     let at = |hour| mailcraft_time::DateTime::new(mailcraft_time::Date::new(2026, 10, 15).unwrap(), hour, 0, 0).unwrap();
     let event = mailcraft_model::Event {

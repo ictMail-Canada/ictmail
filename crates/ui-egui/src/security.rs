@@ -422,10 +422,8 @@ fn remove_private_key(app: &mut MailApp, p: &Value) -> Result<Value, String> {
     };
     if !gone {
         let said = tl!("The key couldn't be removed from the system's credential store.").to_string();
-        let text = format!(
-            "{said}\n\n{}",
-            tl!("Unlock the store and try again, or let MailCraft stop keeping track of the key: it may then still be there.")
-        );
+        let text =
+            format!("{said}\n\n{}", tl!("Unlock the store and try again, or let ictMail stop keeping track of the key: it may then still be there."));
         app.security.said = Some((false, said));
         app.set_dialog(Some(Dialog::Confirm {
             command: "ui.removePrivateKey".to_string(),
@@ -436,7 +434,7 @@ fn remove_private_key(app: &mut MailApp, p: &Value) -> Result<Value, String> {
     }
     app.ui.imported_keys.retain(|k| k.store_key != key.store_key);
     let said = if given_up {
-        tl!("MailCraft no longer keeps track of this key. It may still be in the system's credential store, in an entry named MailCraft.")
+        tl!("ictMail no longer keeps track of this key. It may still be in the system's credential store, in an entry named ictMail.")
     } else {
         tl!("The key was removed from this computer.")
     }

@@ -178,7 +178,7 @@ impl MailApp {
         let Some(address) = self.session.mailbox.account(account).map(|a| a.email.trim().to_string()) else { return false };
         let text = match (self.sync_covers_lists(account), self.sync_tasks_kept(account)) {
             _ if self.sync_only_smtp(account) => tl!(
-                "To send the mail of {address}, MailCraft needs your permission to send it through Outlook.com's mail server, which is the way Microsoft delivers it. Microsoft's page opens in your browser to ask you, once.\n\nUntil you allow it, your mail waits in the Outbox and nothing of it is sent."
+                "To send the mail of {address}, ictMail needs your permission to send it through Outlook.com's mail server, which is the way Microsoft delivers it. Microsoft's page opens in your browser to ask you, once.\n\nUntil you allow it, your mail waits in the Outbox and nothing of it is sent."
             ),
             _ if self.sync_only_shared(account) => tl!(
                 "To read and send from the shared mailboxes you open with {address}, and to show the calendars shared with you, ictMail needs your permission. Microsoft's page opens in your browser to ask you, once, for everything ictMail uses that you haven't allowed yet.\n\nUntil you allow it, nothing of those mailboxes and calendars is read, mail and meeting answers from a shared mailbox wait on this computer, and nothing is sent from your own address in their place."

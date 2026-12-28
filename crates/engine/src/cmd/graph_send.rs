@@ -153,7 +153,7 @@ pub fn date_undated(mb: &mut Mailbox, account: Id, now: i64) -> bool {
 }
 
 /// What a message kept as Encrypted bytes that was put in an Outbox is held with (#30 part 7).
-pub const KEPT_ENCRYPTED_HELD: &str = "Kept Encrypted, so it isn't sent: it can't be sent from here until MailCraft can decrypt";
+pub const KEPT_ENCRYPTED_HELD: &str = "Kept Encrypted, so it isn't sent: it can't be sent from here until ictMail can decrypt";
 
 /// Hold every message of `account`'s Outbox that is kept as Encrypted bytes (a draft kept
 /// Encrypted, or a message sent Encrypted, moved in): it is never sent ([`sends`] and the IMAP
@@ -484,7 +484,7 @@ fn blind_copies_may_go(mb: &Mailbox, m: &mailcraft_model::Message) -> bool {
 }
 
 /// [`MAY_HAVE_GONE`] for a message whose Bcc recipients may have had messages of their own.
-pub const MAY_HAVE_GONE_BLIND: &str = "It may have been sent: it was handed to the server, and the answer never came back (another mailbox was opened, or MailCraft stopped). Copies for Bcc recipients aren't kept in Sent Items; check with them before you send it again.";
+pub const MAY_HAVE_GONE_BLIND: &str = "It may have been sent: it was handed to the server, and the answer never came back (another mailbox was opened, or ictMail stopped). Copies for Bcc recipients aren't kept in Sent Items; check with them before you send it again.";
 
 /// What a message held for having been handed to a server without an answer coming back says.
 pub const MAY_HAVE_GONE: &str = "It may have been sent: it was handed to the server, and the answer never came back (another mailbox was opened, or ictMail stopped). Look in Sent Items before you send it again.";
@@ -653,7 +653,7 @@ fn refused_held(why: &str, had: bool) -> String {
     if why == SMTP_SENDING_OFF {
         let copies = if had { " Some of its Bcc recipients had their own copy already." } else { "" };
         return format!(
-            "It wasn't sent: {why}, which it does to many newer Outlook.com accounts. MailCraft can't change that.{copies} Send it from Outlook.com in a web browser instead; Send Again here works only if Microsoft turns sending back on."
+            "It wasn't sent: {why}, which it does to many newer Outlook.com accounts. ictMail can't change that.{copies} Send it from Outlook.com in a web browser instead; Send Again here works only if Microsoft turns sending back on."
         );
     }
     if had {
@@ -723,7 +723,7 @@ fn send_again(s: &mut Session, v: &Value) -> CmdResult {
     // bytes read back when the store keeps them apart (CodeRabbit on #1116).
     let loaded = s.loaded_message(id)?;
     if super::encrypting::kept_encrypted(m) || super::encrypting::kept_encrypted(&loaded) {
-        return Err(fail("this message was Encrypted when it was sent, and can't be sent again from here until MailCraft can decrypt"));
+        return Err(fail("this message was Encrypted when it was sent, and can't be sent again from here until ictMail can decrypt"));
     }
     // (Bytes that can't be read back are no answer: they may be Encrypted ones, and it stays held,
     // CodeRabbit on #2236.)

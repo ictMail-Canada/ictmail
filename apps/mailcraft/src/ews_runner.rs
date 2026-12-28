@@ -917,7 +917,7 @@ fn run_address_list(request: &EwsResolveRequest, password: &str, cancel: &Arc<At
             out.address_list_lasting = true;
         }
         Err(OabError::TooLarge) => {
-            out.error = Some(format!("{LINE}: it is larger than MailCraft downloads"));
+            out.error = Some(format!("{LINE}: it is larger than ictMail downloads"));
             out.address_list_lasting = true;
         }
         Err(OabError::File(_)) => {

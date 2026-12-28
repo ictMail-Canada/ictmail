@@ -140,16 +140,16 @@ impl MailApp {
         }
         let said = match problem {
             DavProblem::WrongPassword | DavProblem::NeedsPassword | DavProblem::UnsupportedSignIn => {
-                tl!("The contacts server of {account} wouldn't sign in. MailCraft will try again later, or when the password changes.")
+                tl!("The contacts server of {account} wouldn't sign in. ictMail will try again later, or when the password changes.")
             }
             DavProblem::Certificate => {
                 tl!("The contacts server of {account} has a certificate that isn't trusted, so nothing was sent to it.")
             }
             DavProblem::NotCalendarServer => tl!("No contacts were found at the address kept for {account}. File › Info says what to do."),
             DavProblem::ServerErrors => {
-                tl!("The contacts server of {account} answered with errors, so some contacts may be out of date. MailCraft will try again later.")
+                tl!("The contacts server of {account} answered with errors, so some contacts may be out of date. ictMail will try again later.")
             }
-            DavProblem::Full => tl!("MailCraft holds as much from the contacts server of {account} as it can: some contacts were left out."),
+            DavProblem::Full => tl!("ictMail holds as much from the contacts server of {account} as it can: some contacts were left out."),
             _ => return,
         };
         let name = self

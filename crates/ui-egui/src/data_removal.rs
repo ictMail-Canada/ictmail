@@ -407,7 +407,7 @@ fn sort_sealed_keys(mailbox: Option<&std::path::Path>, keys: SealedKeys) -> Mail
 /// What a removal whose thread died says.
 fn died() -> WipeReport {
     WipeReport {
-        failed: vec![(tl!("MailCraft's data").to_string(), Why::Io(tl!("the removal stopped before it was done").to_string()))],
+        failed: vec![(tl!("ictMail's data").to_string(), Why::Io(tl!("the removal stopped before it was done").to_string()))],
         ..Default::default()
     }
 }
@@ -528,7 +528,7 @@ impl MailApp {
     /// The mailbox the window had open is handed back.
     fn stop_writing(&mut self) -> Result<Option<std::path::PathBuf>, String> {
         if self.data_removal.is_some() {
-            return Err(tl!("MailCraft's data is being removed").to_string());
+            return Err(tl!("ictMail's data is being removed").to_string());
         }
         if self.data_removed {
             return Err(tl!("ictMail's data has been removed already").to_string());
@@ -587,7 +587,7 @@ impl MailApp {
             report.failed.push((
                 tl!("The system's credential store").to_string(),
                 Why::Io(
-                    tl!("the names of some sign-ins and private keys kept there couldn't be read, so they may still be there: look for entries named MailCraft, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them")
+                    tl!("the names of some sign-ins and private keys kept there couldn't be read, so they may still be there: look for entries named ictMail, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them")
                         .to_string(),
                 ),
             ));
@@ -601,7 +601,7 @@ impl MailApp {
             report.failed.push((
                 tl!("The system's credential store").to_string(),
                 Why::Io(
-                    tl!("something MailCraft kept there may still be there: unlock it if it is locked, look for entries named MailCraft and delete them, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them")
+                    tl!("something ictMail kept there may still be there: unlock it if it is locked, look for entries named ictMail and delete them, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them")
                         .to_string(),
                 ),
             ));
@@ -704,14 +704,14 @@ impl MailApp {
         let t = Tokens::get(ctx);
         let id = egui::Id::unique("data_removal");
         crate::dialogs::scrim(ctx, &t, egui::LayerId::new(egui::Order::Middle, egui::Id::unique("data_removal_scrim")));
-        crate::dialogs::window_in(ctx, id, false, tl!("Remove MailCraft's Data"), 420.0, |ui| {
+        crate::dialogs::window_in(ctx, id, false, tl!("Remove ictMail's Data"), 420.0, |ui| {
             ui.horizontal(|ui| {
                 crate::software::spinner(ui, ui.spacing().interact_size.y, None);
                 ui.label(removal.progress.area().text());
             });
             ui.label(tln!(removal.progress.removed() as u64, "{n} file or folder removed", "{n} files and folders removed"));
             ui.label(
-                egui::RichText::new(tl!("This can't be stopped. When it is done, MailCraft says what couldn't be removed, if anything, and quits."))
+                egui::RichText::new(tl!("This can't be stopped. When it is done, ictMail says what couldn't be removed, if anything, and quits."))
                     .color(t.text_dim),
             );
         });
@@ -799,11 +799,11 @@ fn lines(report: &WipeReport, in_browser: bool) -> Vec<String> {
 pub(crate) fn question(in_browser: bool) -> Question {
     if in_browser {
         return Question::new(
-            tl!("Remove MailCraft's Data"),
+            tl!("Remove ictMail's Data"),
             format!(
                 "{}\n\n{}",
                 tl!(
-                    "This removes everything MailCraft keeps in this browser: the mailbox with its mail, contacts, calendar and tasks, and the settings. Changes that aren't saved are lost, and MailCraft starts again with nothing."
+                    "This removes everything ictMail keeps in this browser: the mailbox with its mail, contacts, calendar and tasks, and the settings. Changes that aren't saved are lost, and ictMail starts again with nothing."
                 ),
                 tl!("Mail on the servers is not touched. This can't be undone."),
             ),
@@ -834,10 +834,8 @@ pub(crate) fn section(app: &mut MailApp, ui: &mut Ui, t: &Tokens) {
     ui.add_space(10.0);
     if app.services.data_wipe.as_ref().is_some_and(|host| host.in_browser()) {
         ui.label(egui::RichText::new(tl!("Data in this browser")).font(crate::theme::semibold(14.0)).color(t.accent_text));
-        ui.label(
-            egui::RichText::new(tl!("Take everything MailCraft keeps here with you when you are done with a shared computer.")).color(t.text_dim),
-        );
-        if ui.button(tl!("Remove MailCraft's data from this browser…")).on_hover_text(tl!("Mail on the servers is not touched.")).clicked() {
+        ui.label(egui::RichText::new(tl!("Take everything ictMail keeps here with you when you are done with a shared computer.")).color(t.text_dim));
+        if ui.button(tl!("Remove ictMail's data from this browser…")).on_hover_text(tl!("Mail on the servers is not touched.")).clicked() {
             let _ = app.run("ui.removeAllData", json!({}));
         }
         return;

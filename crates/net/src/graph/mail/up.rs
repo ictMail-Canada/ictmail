@@ -54,6 +54,13 @@ use crate::http;
 /// MailCraft's marker: a named string property of a property set of MailCraft's own, which
 /// nothing but MailCraft reads.
 pub(crate) const MARKER: &str = "String {6d1c4e3a-8f2b-4c5d-9e0a-1b2c3d4e5f60} Name ictMailMarker";
+/// MARKER's name before the ictMail rename: a release before it wrote under the old name, so
+/// a marker of it is looked for under both.
+pub(crate) const MARKER_LEGACY: &str = "String {6d1c4e3a-8f2b-4c5d-9e0a-1b2c3d4e5f60} Name MailCraftMarker";
+/// The filter for the messages that carry the marker, under either of its names.
+pub(crate) fn marker_filter(marker: &str) -> String {
+    format!("singleValueExtendedProperties/any(ep: (ep/id eq '{MARKER}' or ep/id eq '{MARKER_LEGACY}') and ep/value eq '{marker}')")
+}
 /// Most categories taken from the server's answer, and longest name.
 const MAX_CATEGORIES: usize = 25;
 const MAX_CATEGORY: usize = 255;
@@ -542,7 +549,7 @@ impl Up<'_, '_, '_> {
                 .iter()
                 .filter_map(|at| {
                     let (_, to, marker) = plan.get(at)?;
-                    let filter = format!("singleValueExtendedProperties/any(ep: ep/id eq '{MARKER}' and ep/value eq '{marker}')");
+                    let filter = marker_filter(marker);
                     let query = http::form(&[("$filter", &filter), ("$select", "id,parentFolderId"), ("$top", "1")]);
                     Some(Sub {
                         at: *at,

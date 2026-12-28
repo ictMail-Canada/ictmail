@@ -1148,12 +1148,10 @@ impl Account {
     /// Whether its server keeps its contacts: Microsoft for its to-dos as well ([`Account::keeps_tasks`]),
     /// an Exchange server account that is neither a shared mailbox nor an online archive — an
     /// archive has no directory of its own, and its owner's run reads the one the archive lives in
-    /// — or a DAV server's address books (ictMail's [`Account::dav`] or upstream's `dav_server`).
+    /// — or a DAV server's address books (ictMail's [`Account::dav`]; an account that has one
+    /// never takes another through upstream's `dav_server`).
     pub fn keeps_contacts(&self) -> bool {
-        self.keeps_tasks()
-            || (self.kind == AccountKind::Exchange && !self.is_shared() && !self.is_archive())
-            || self.dav.is_some()
-            || self.dav_server.is_some()
+        self.keeps_tasks() || (self.kind == AccountKind::Exchange && !self.is_shared() && !self.is_archive()) || self.dav.is_some()
     }
 
     /// Whether its contacts are kept through Microsoft Graph, which has only so many places for
@@ -2483,7 +2481,7 @@ impl Mailbox {
             return Err(invalid("a shared mailbox can't open another one: name the account it is opened through"));
         }
         if o.goa.is_some() {
-            return Err(invalid("shared mailboxes require a separate Microsoft sign-in in MailCraft"));
+            return Err(invalid("shared mailboxes require a separate Microsoft sign-in in ictMail"));
         }
         if o.kind != AccountKind::Microsoft {
             return Err(invalid("shared mailboxes open under an account that is kept in step through Microsoft Graph"));

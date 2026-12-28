@@ -10,7 +10,7 @@ use mailcraft_engine::store::convert::{ConvertProgress, encrypt};
 use mailcraft_engine::store::seal::{MailboxId, MailboxKey};
 
 fn cli(args: &[&str], stdin: &str) -> Output {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_mailcraft-cli"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_ictmail-cli"))
         .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -67,7 +67,7 @@ fn an_encrypted_mailbox_opens_with_its_recovery_key_and_not_without() {
     let out = cli(&["--recovery-key-file", key_file, "run", "--file", path, "--cmd", "mail.markAllRead", "--save", path], "");
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
     let after = std::fs::read(&file).unwrap();
-    assert!(after != before && after.starts_with(b"MailCraft sealed"));
+    assert!(after != before && after.starts_with(b"ictMail sealed"));
     let plain = dir.join("plain.mailcraft");
     let plain = plain.to_str().unwrap();
     assert!(cli(&["convert", path, plain, "--recovery-key-file", key_file], "").status.success());

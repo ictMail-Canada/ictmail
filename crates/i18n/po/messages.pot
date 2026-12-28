@@ -616,7 +616,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "A desktop alert for the mail this rule acts on as it arrives, while MailCraft isn't the window in front, even when the one for new mail is off in File › Options"
+msgid "A desktop alert for the mail this rule acts on as it arrives, while ictMail isn't the window in front, even when the one for new mail is off in File › Options"
 msgstr ""
 
 #. interface
@@ -1812,7 +1812,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-msgid "Another MailCraft tab keeps the mailbox stored in this browser, or that isn't known yet: the other mailbox isn't saved here. Once this tab may, only Replace the Stored Mailbox writes it over the stored one, for good."
+msgid "Another ictMail tab keeps the mailbox stored in this browser, or that isn't known yet: the other mailbox isn't saved here. Once this tab may, only Replace the Stored Mailbox writes it over the stored one, for good."
 msgstr ""
 
 #. interface
@@ -2733,7 +2733,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
-msgid "Bring mail from your GNOME accounts into MailCraft."
+msgid "Bring mail from your GNOME accounts into ictMail."
 msgstr ""
 
 #. interface
@@ -5406,7 +5406,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/senders.rs
-msgid "Each ticked sender's newest message says how: MailCraft asks first."
+msgid "Each ticked sender's newest message says how: ictMail asks first."
 msgstr ""
 
 #. android, interface, name
@@ -6643,7 +6643,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/address_book.rs
-msgid "From the organisation's address book of {account}, held in memory while MailCraft runs and never saved: Add to Contacts keeps a copy on this computer."
+msgid "From the organisation's address book of {account}, held in memory while ictMail runs and never saved: Add to Contacts keeps a copy on this computer."
 msgstr ""
 
 #. interface
@@ -7541,12 +7541,12 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "If you use what is there now, the mail MailCraft keeps here from now on isn't encrypted. Encrypted content beside it is left where it is."
+msgid "If you use what is there now, the mail ictMail keeps here from now on isn't encrypted. Encrypted content beside it is left where it is."
 msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "If your organization blocks MailCraft, ask its Workspace administrator. That page may not return here: cancel, then retry when access is granted or use an app password if allowed."
+msgid "If your organization blocks ictMail, ask its Workspace administrator. That page may not return here: cancel, then retry when access is granted or use an app password if allowed."
 msgstr ""
 
 #. command label, interface
@@ -8063,7 +8063,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "It doesn't protect the mailbox while you are signed in to this computer. Messages you export or save, attachments you open and MailCraft's settings aren't encrypted. An older MailCraft can't open the mailbox. Search builds its index anew at each start."
+msgid "It doesn't protect the mailbox while you are signed in to this computer. Messages you export or save, attachments you open and ictMail's settings aren't encrypted. An older ictMail can't open the mailbox. Search builds its index anew at each start."
 msgstr ""
 
 #. interface
@@ -8093,7 +8093,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
-msgid "It is compressed with bzip2, which MailCraft can't open yet."
+msgid "It is compressed with bzip2, which ictMail can't open yet."
 msgstr ""
 
 #. interface
@@ -8103,7 +8103,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/digital_signatures.rs
-msgid "It is held in memory until MailCraft closes, and never saved. Send Again sends a message that waits for it; an Encrypted message is opened again at once."
+msgid "It is held in memory until ictMail closes, and never saved. Send Again sends a message that waits for it; an Encrypted message is opened again at once."
 msgstr ""
 
 #. what a command says
@@ -8183,7 +8183,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
-msgid "It was downloaded before MailCraft kept the bytes it came as: Check Again downloads them."
+msgid "It was downloaded before ictMail kept the bytes it came as: Check Again downloads them."
 msgstr ""
 
 #. interface
@@ -9145,82 +9145,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "Mail, or the module that was open when MailCraft was closed: Mail, Calendar, People or Tasks."
-msgstr ""
-
-#. what a command says
-#: crates/engine/src/sync_driver/free_busy.rs
-msgid "MailCraft can't ask the server that keeps this calendar when other people are busy: only your own calendar is shown."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/attachment_open.rs
-msgid "MailCraft can't open {name} because of its file type."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/dav_settings.rs
-msgid "MailCraft doesn't have the account's mail password yet: Send/Receive asks for it. Or tick the box above and type it here."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/microsoft_removed.rs
-msgid "MailCraft has forgotten the sign-in of {address} on this computer. Microsoft keeps it until it expires; to end it now, remove MailCraft's access on Microsoft's page."
-msgstr ""
-
-#. what a command says
-#: crates/engine/src/cmd/dav_contacts_up.rs
-msgid "MailCraft has no copy of this contact's card as its server sent it, so a change could lose something of it"
-msgstr ""
-
-#. what a command says
-#: crates/engine/src/cmd/rules.rs
-msgid "MailCraft hasn't read this rule from the server yet: change it after the next Send/Receive"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/dav_job.rs
-msgid "MailCraft holds as much from the calendar server of {account} as it can: some calendars or events were left out."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/dav_contacts_job.rs
-msgid "MailCraft holds as much from the contacts server of {account} as it can: some contacts were left out."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/dav_password_ask.rs
-msgid "MailCraft is still removing the old password for this server. Try OK again in a moment."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/dav_settings.rs
-msgid "MailCraft is still removing the old password for this server. Try Save again in a moment."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/dav_password_ask.rs crates/ui-egui/src/dav_settings.rs
-msgid "MailCraft keeps it in memory until you close the app. It is never written to disk."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/lib.rs
-msgid "MailCraft no longer keeps track of these sign-ins. They may still be in the system's credential store, in entries named MailCraft."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/security.rs
-msgid "MailCraft no longer keeps track of this key. It may still be in the system's credential store, in an entry named MailCraft."
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-msgid "MailCraft's data"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs crates/ui-egui/src/lib.rs
-msgid "MailCraft's data is being removed"
+msgid "Mail, or the module that was open when ictMail was closed: Mail, Calendar, People or Tasks."
 msgstr ""
 
 #. interface
@@ -9295,7 +9220,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
-msgid "Managed by MailCraft"
+msgid "Managed by ictMail"
 msgstr ""
 
 #. android
@@ -9620,7 +9545,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/smtp_permission.rs
-msgid "Microsoft didn't allow MailCraft to send this account's mail: it waits in the Outbox"
+msgid "Microsoft didn't allow ictMail to send this account's mail: it waits in the Outbox"
 msgstr ""
 
 #. interface
@@ -11202,12 +11127,12 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-msgid "Not kept in this browser yet: checking whether another MailCraft tab keeps the mailbox stored here. Nothing is saved until that is known; if it takes long, keep your work as a file with Open & Export."
+msgid "Not kept in this browser yet: checking whether another ictMail tab keeps the mailbox stored here. Nothing is saved until that is known; if it takes long, keep your work as a file with Open & Export."
 msgstr ""
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-msgid "Not kept in this browser: another MailCraft tab keeps the mailbox stored here. Close that tab: this one then keeps it (or says if it changed meanwhile). Until then, keep your work as a file with Open & Export."
+msgid "Not kept in this browser: another ictMail tab keeps the mailbox stored here. Close that tab: this one then keeps it (or says if it changed meanwhile). Until then, keep your work as a file with Open & Export."
 msgstr ""
 
 #. interface
@@ -11217,7 +11142,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-msgid "Not kept in this browser: the mailbox stored here isn't the one in this window (another MailCraft tab saved it, or another mailbox was opened here). Reload this page to see the stored one, keep this one as a file with Open & Export, or choose Replace the Stored Mailbox (File › Info)."
+msgid "Not kept in this browser: the mailbox stored here isn't the one in this window (another ictMail tab saved it, or another mailbox was opened here). Reload this page to see the stored one, keep this one as a file with Open & Export, or choose Replace the Stored Mailbox (File › Info)."
 msgstr ""
 
 #. interface
@@ -11357,12 +11282,12 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-msgid "Nothing is replaced while another MailCraft tab keeps the mailbox stored here. Close that tab first."
+msgid "Nothing is replaced while another ictMail tab keeps the mailbox stored here. Close that tab first."
 msgstr ""
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-msgid "Nothing is replaced while the page checks whether another MailCraft tab keeps the mailbox stored here. Try again in a moment."
+msgid "Nothing is replaced while the page checks whether another ictMail tab keeps the mailbox stored here. Try again in a moment."
 msgstr ""
 
 #. interface
@@ -11712,7 +11637,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_password_ask.rs crates/ui-egui/src/dav_settings.rs
-msgid "Once the server has taken it, MailCraft keeps it in your system's credential store, as File › Options lets it."
+msgid "Once the server has taken it, ictMail keeps it in your system's credential store, as File › Options lets it."
 msgstr ""
 
 #. what a command says
@@ -12536,7 +12461,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/private_settings.rs
-msgid "Part of the settings can't be read yet, so sign-ins remembered for other mailboxes may still be in the credential store. MailCraft removes them once it can read which they are."
+msgid "Part of the settings can't be read yet, so sign-ins remembered for other mailboxes may still be in the credential store. ictMail removes them once it can read which they are."
 msgstr ""
 
 #. interface
@@ -13505,16 +13430,6 @@ msgstr ""
 msgid "Remove Link"
 msgstr ""
 
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-msgid "Remove MailCraft's Data"
-msgstr ""
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-msgid "Remove MailCraft's data from this browser…"
-msgstr ""
-
 #. command label
 #: crates/engine/src/cmd/offline.rs
 msgid "Remove Older Mail from This Computer"
@@ -13635,6 +13550,11 @@ msgstr ""
 #. command label
 #: crates/ui-egui/src/lib.rs
 msgid "Remove ictMail's Data from This Computer"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs
+msgid "Remove ictMail's data from this browser…"
 msgstr ""
 
 #. interface
@@ -14379,7 +14299,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
-msgid "Save doesn't keep what was found on {hosts}: MailCraft didn't ask you about it. Type its address to use it."
+msgid "Save doesn't keep what was found on {hosts}: ictMail didn't ask you about it. Type its address to use it."
 msgstr ""
 
 #. interface
@@ -14490,7 +14410,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
-msgid "Saving sends nothing itself. MailCraft then reads the servers on its own."
+msgid "Saving sends nothing itself. ictMail then reads the servers on its own."
 msgstr ""
 
 #. interface
@@ -15909,7 +15829,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
-msgid "Sign in again to create a separate account in MailCraft."
+msgid "Sign in again to create a separate account in ictMail."
 msgstr ""
 
 #. interface
@@ -16334,7 +16254,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/private_settings.rs
-msgid "Some of your settings (such as remembered senders and recent files) can't be read: their key isn't in this computer's credential store. MailCraft keeps them, and they come back when the key does."
+msgid "Some of your settings (such as remembered senders and recent files) can't be read: their key isn't in this computer's credential store. ictMail keeps them, and they come back when the key does."
 msgstr ""
 
 #. interface
@@ -16854,7 +16774,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "Take everything MailCraft keeps here with you when you are done with a shared computer."
+msgid "Take everything ictMail keeps here with you when you are done with a shared computer."
 msgstr ""
 
 #. interface
@@ -17264,7 +17184,7 @@ msgstr ""
 
 #. why a mail server couldn't be used
 #: apps/mailcraft/src/gnome_accounts.rs
-msgid "The GNOME account connection changed. Remove it from MailCraft and link it again to keep mail from different servers separate."
+msgid "The GNOME account connection changed. Remove it from ictMail and link it again to keep mail from different servers separate."
 msgstr ""
 
 #. why a mail server couldn't be used
@@ -17314,7 +17234,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/google_revoke.rs
-msgid "The account is removed, but its sign-in could not be revoked at Google. In your Google Account, remove MailCraft under Third-party connections."
+msgid "The account is removed, but its sign-in could not be revoked at Google. In your Google Account, remove ictMail under Third-party connections."
 msgstr ""
 
 #. why a mail server couldn't be used
@@ -17589,7 +17509,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_job.rs
-msgid "The calendar server of {account} answered with errors, so some events may be out of date. MailCraft will try again later."
+msgid "The calendar server of {account} answered with errors, so some events may be out of date. ictMail will try again later."
 msgstr ""
 
 #. interface
@@ -17599,7 +17519,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_job.rs
-msgid "The calendar server of {account} wouldn't sign in. MailCraft will try again later, or when the password changes."
+msgid "The calendar server of {account} wouldn't sign in. ictMail will try again later, or when the password changes."
 msgstr ""
 
 #. interface
@@ -17778,7 +17698,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_contacts_job.rs
-msgid "The contacts server of {account} answered with errors, so some contacts may be out of date. MailCraft will try again later."
+msgid "The contacts server of {account} answered with errors, so some contacts may be out of date. ictMail will try again later."
 msgstr ""
 
 #. interface
@@ -17788,7 +17708,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_contacts_job.rs
-msgid "The contacts server of {account} wouldn't sign in. MailCraft will try again later, or when the password changes."
+msgid "The contacts server of {account} wouldn't sign in. ictMail will try again later, or when the password changes."
 msgstr ""
 
 #. interface
@@ -18122,7 +18042,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "The mail, attachments, calendars and contacts MailCraft keeps on this computer are encrypted, with a key kept in the system's credential store. Whoever gets at the disk or a copy of the files can't read them without it."
+msgid "The mail, attachments, calendars and contacts ictMail keeps on this computer are encrypted, with a key kept in the system's credential store. Whoever gets at the disk or a copy of the files can't read them without it."
 msgstr ""
 
 #. interface
@@ -18402,7 +18322,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "The number of unread messages in the Inboxes of your own accounts, on MailCraft's icon in the Dock. Shared mailboxes, mail on this computer, Junk and other folders aren't counted. macOS's notification settings for MailCraft can hide it too."
+msgid "The number of unread messages in the Inboxes of your own accounts, on ictMail's icon in the Dock. Shared mailboxes, mail on this computer, Junk and other folders aren't counted. macOS's notification settings for ictMail can hide it too."
 msgstr ""
 
 #. interface
@@ -18412,7 +18332,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
-msgid "The one registered for MailCraft"
+msgid "The one registered for ictMail"
 msgstr ""
 
 #. interface
@@ -18749,7 +18669,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
-msgid "The server answered some requests with errors. MailCraft asks again later."
+msgid "The server answered some requests with errors. ictMail asks again later."
 msgstr ""
 
 #. interface
@@ -18764,12 +18684,12 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-msgid "The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while MailCraft is open."
+msgid "The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while ictMail is open."
 msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
-msgid "The server couldn't be reached. MailCraft tries again later."
+msgid "The server couldn't be reached. ictMail tries again later."
 msgstr ""
 
 #. what a command says
@@ -18925,7 +18845,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/dav_find.rs
-msgid "The server wants a way of signing in that MailCraft can't do yet."
+msgid "The server wants a way of signing in that ictMail can't do yet."
 msgstr ""
 
 #. interface
@@ -19241,7 +19161,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "The system's credential store couldn't keep the key and give it back, so the mailbox wasn't encrypted: without it MailCraft couldn't open the mailbox at the next start."
+msgid "The system's credential store couldn't keep the key and give it back, so the mailbox wasn't encrypted: without it ictMail couldn't open the mailbox at the next start."
 msgstr ""
 
 #. interface
@@ -19256,7 +19176,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "The system's credential store keeps it for next time when you let MailCraft remember sign-ins. It is never written to the mailbox."
+msgid "The system's credential store keeps it for next time when you let ictMail remember sign-ins. It is never written to the mailbox."
 msgstr ""
 
 #. interface
@@ -19453,12 +19373,12 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "These are still there, because they couldn't be removed or hold something that couldn't be read or isn't MailCraft's. Remove them yourself once you don't need them:"
+msgid "These are still there, because they couldn't be removed or hold something that couldn't be read or isn't ictMail's. Remove them yourself once you don't need them:"
 msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "These are still there: they couldn't be removed, hold something that couldn't be read or isn't MailCraft's, or may belong to another mailbox. They may hold mail that isn't encrypted. Remove them yourself once you don't need them:"
+msgid "These are still there: they couldn't be removed, hold something that couldn't be read or isn't ictMail's, or may belong to another mailbox. They may hold mail that isn't encrypted. Remove them yourself once you don't need them:"
 msgstr ""
 
 #. interface
@@ -19493,7 +19413,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "These folders of the mailbox were moved aside. If mail is missing its text or attachments, close MailCraft and give the folder its old name again, without “.aside-” and what follows it. Delete them yourself once nothing is missing:"
+msgid "These folders of the mailbox were moved aside. If mail is missing its text or attachments, close ictMail and give the folder its old name again, without “.aside-” and what follows it. Delete them yourself once nothing is missing:"
 msgstr ""
 
 #. interface
@@ -19518,7 +19438,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
-msgid "These settings will no longer be {provider}'s: MailCraft will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
+msgid "These settings will no longer be {provider}'s: ictMail will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
 msgstr ""
 
 #. interface
@@ -19608,12 +19528,12 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from MailCraft leaves it in GNOME."
+msgid "This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from ictMail leaves it in GNOME."
 msgstr ""
 
 #. why a mail server couldn't be used
 #: crates/net/src/sync.rs
-msgid "This account is managed by GNOME Online Accounts. Use a GOA-capable MailCraft desktop on Linux."
+msgid "This account is managed by GNOME Online Accounts. Use a GOA-capable ictMail desktop on Linux."
 msgstr ""
 
 #. interface
@@ -19648,7 +19568,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
-msgid "This account needs separate setup in this version of MailCraft."
+msgid "This account needs separate setup in this version of ictMail."
 msgstr ""
 
 #. interface
@@ -19658,7 +19578,7 @@ msgstr ""
 
 #. why a mail server couldn't be used
 #: crates/net/src/send.rs
-msgid "This account signs in to its outgoing server, but the server offers no sign-in MailCraft supports."
+msgid "This account signs in to its outgoing server, but the server offers no sign-in ictMail supports."
 msgstr ""
 
 #. interface
@@ -19703,7 +19623,7 @@ msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/remote.rs
-msgid "This appointment's document on the calendar server holds more than MailCraft shows of it (more days, people, or more than one appointment), so it can't be changed or deleted from here: do that on the server."
+msgid "This appointment's document on the calendar server holds more than ictMail shows of it (more days, people, or more than one appointment), so it can't be changed or deleted from here: do that on the server."
 msgstr ""
 
 #. interface
@@ -19838,7 +19758,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "This can't be stopped. When it is done, MailCraft says what couldn't be removed, if anything, and quits."
+msgid "This can't be stopped. When it is done, ictMail says what couldn't be removed, if anything, and quits."
 msgstr ""
 
 #. what a command says
@@ -19887,13 +19807,13 @@ msgid "This contacts folder can only be read, so this contact can't be edited or
 msgstr ""
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs
-msgid "This copy of MailCraft runs in a Flatpak sandbox, where it can't make sure that a file of this kind opens with the right program. Save it with Save As and open it yourself."
+#: crates/ui-egui/src/updates.rs
+msgid "This copy of ictMail doesn't update itself."
 msgstr ""
 
 #. interface
-#: crates/ui-egui/src/updates.rs
-msgid "This copy of ictMail doesn't update itself."
+#: crates/ui-egui/src/attachment_open.rs
+msgid "This copy of ictMail runs in a Flatpak sandbox, where it can't make sure that a file of this kind opens with the right program. Save it with Save As and open it yourself."
 msgstr ""
 
 #. interface
@@ -20301,7 +20221,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
-msgid "This message is encrypted in a way MailCraft can't open yet."
+msgid "This message is encrypted in a way ictMail can't open yet."
 msgstr ""
 
 #. what a command says
@@ -20445,7 +20365,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "This removes everything MailCraft keeps in this browser: the mailbox with its mail, contacts, calendar and tasks, and the settings. Changes that aren't saved are lost, and MailCraft starts again with nothing."
+msgid "This removes everything ictMail keeps in this browser: the mailbox with its mail, contacts, calendar and tasks, and the settings. Changes that aren't saved are lost, and ictMail starts again with nothing."
 msgstr ""
 
 #. interface
@@ -20490,7 +20410,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/microsoft_removed.rs
-msgid "This signs {address} out of Microsoft everywhere: every program, phone and browser that uses this account, not only MailCraft, has to sign in again. Microsoft has no way to end MailCraft's sign-in alone."
+msgid "This signs {address} out of Microsoft everywhere: every program, phone and browser that uses this account, not only ictMail, has to sign in again. Microsoft has no way to end ictMail's sign-in alone."
 msgstr ""
 
 #. android
@@ -20699,7 +20619,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/attachment_open.rs
-msgid "To open an attachment, MailCraft first asks the desktop what kind of file it is, and neither gio (from GLib) nor kmimetypefinder (from KDE) is installed. Install one of them, or save the attachment with Save As."
+msgid "To open an attachment, ictMail first asks the desktop what kind of file it is, and neither gio (from GLib) nor kmimetypefinder (from KDE) is installed. Install one of them, or save the attachment with Save As."
 msgstr ""
 
 #. interface
@@ -20713,7 +20633,7 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 msgid ""
-"To send the mail of {address}, MailCraft needs your permission to send it through Outlook.com's mail server, which is the way Microsoft delivers it. Microsoft's page opens in your browser to ask you, once.\n"
+"To send the mail of {address}, ictMail needs your permission to send it through Outlook.com's mail server, which is the way Microsoft delivers it. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, your mail waits in the Outbox and nothing of it is sent."
 msgstr ""
@@ -21010,7 +20930,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/security.rs
-msgid "Unlock the store and try again, or let MailCraft stop keeping track of the key: it may then still be there."
+msgid "Unlock the store and try again, or let ictMail stop keeping track of the key: it may then still be there."
 msgstr ""
 
 #. interface
@@ -21567,7 +21487,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
-msgid "What it opens to is larger than MailCraft keeps open at once."
+msgid "What it opens to is larger than ictMail keeps open at once."
 msgstr ""
 
 #. interface
@@ -21612,7 +21532,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/lib.rs
-msgid "What was remembered may still be in the system's credential store, in entries named MailCraft."
+msgid "What was remembered may still be in the system's credential store, in entries named ictMail."
 msgstr ""
 
 #. interface
@@ -21674,7 +21594,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "When MailCraft starts, show"
+msgid "When ictMail starts, show"
 msgstr ""
 
 #. android
@@ -21684,7 +21604,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-msgid "When this account's sign-in lacks the permission, MailCraft asks for it. Turn off to stop being asked; File › Info › Ask again still asks."
+msgid "When this account's sign-in lacks the permission, ictMail asks for it. Turn off to stop being asked; File › Info › Ask again still asks."
 msgstr ""
 
 #. interface
@@ -21779,12 +21699,12 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
-msgid "With this off, nothing about pictures from the web is written to this computer's disk. They are held in memory only while MailCraft runs, and dropped when the window is hidden or you clear pictures. A picture is then downloaded again when it is next needed, so its server may see more openings. Pictures already kept stay until you clear them."
+msgid "With this off, nothing about pictures from the web is written to this computer's disk. They are held in memory only while ictMail runs, and dropped when the window is hidden or you clear pictures. A picture is then downloaded again when it is next needed, so its server may see more openings. Pictures already kept stay until you clear them."
 msgstr ""
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-msgid "Without it MailCraft starts with an empty mailbox that is kept nowhere, and leaves the encrypted one as it is."
+msgid "Without it ictMail starts with an empty mailbox that is kept nowhere, and leaves the encrypted one as it is."
 msgstr ""
 
 #. interface
@@ -22274,12 +22194,7 @@ msgid "Your organisation has approved ictMail. Now sign in with your own account
 msgstr ""
 
 #. what a command says
-#: crates/mobile/src/sign_in.rs
-msgid "Your organisation has to approve MailCraft before you can sign in. Ask an administrator."
-msgstr ""
-
-#. what a command says
-#: crates/mobile/src/sync_api.rs
+#: crates/mobile/src/sign_in.rs crates/mobile/src/sync_api.rs
 msgid "Your organisation has to approve ictMail before you can sign in. Ask an administrator."
 msgstr ""
 
@@ -22380,7 +22295,7 @@ msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/zimbra_mail.rs
-msgid "Zimbra accounts are being tested: start MailCraft with MAILCRAFT_ZIMBRA=1 to try them"
+msgid "Zimbra accounts are being tested: start ictMail with MAILCRAFT_ZIMBRA=1 to try them"
 msgstr ""
 
 #. what a command says
@@ -22400,7 +22315,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-msgid "Zimbra {host} · not kept in step: Zimbra accounts are switched off (start MailCraft with MAILCRAFT_ZIMBRA=1 to try them)"
+msgid "Zimbra {host} · not kept in step: Zimbra accounts are switched off (start ictMail with MAILCRAFT_ZIMBRA=1 to try them)"
 msgstr ""
 
 #. interface
@@ -22530,7 +22445,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "a cloud drive put away a copy of the mailbox that MailCraft kept beside it; nothing was changed: have the drive download the files beside the mailbox, and try again"
+msgid "a cloud drive put away a copy of the mailbox that ictMail kept beside it; nothing was changed: have the drive download the files beside the mailbox, and try again"
 msgstr ""
 
 #. interface
@@ -22901,7 +22816,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "an encrypted mailbox was kept here, but the mailbox file isn't encrypted, or is gone; it may have been replaced, or a change of its encryption may not have finished: open it in MailCraft's window to say what to do"
+msgid "an encrypted mailbox was kept here, but the mailbox file isn't encrypted, or is gone; it may have been replaced, or a change of its encryption may not have finished: open it in ictMail's window to say what to do"
 msgstr ""
 
 #. what a command says
@@ -23130,7 +23045,7 @@ msgstr ""
 
 #. what a command says
 #: crates/model/src/oauth.rs
-msgid "enter the client id registered for MailCraft at your identity provider"
+msgid "enter the client id registered for ictMail at your identity provider"
 msgstr ""
 
 #. why a mail server couldn't be used
@@ -23306,9 +23221,19 @@ msgstr ""
 msgid "ictMail can now keep {account} in step with Microsoft through Microsoft Graph, the way Outlook on the web does, instead of IMAP. Your folders, flags, categories and drafts then match what you see in Outlook, and your mail keeps coming even where your organisation has turned IMAP off."
 msgstr ""
 
+#. what a command says
+#: crates/engine/src/sync_driver/free_busy.rs
+msgid "ictMail can't ask the server that keeps this calendar when other people are busy: only your own calendar is shown."
+msgstr ""
+
 #. name
 #: crates/engine/src/cmd/rules.rs
 msgid "ictMail can't keep this account's rules on its server"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+msgid "ictMail can't open {name} because of its file type."
 msgstr ""
 
 #. interface
@@ -23352,6 +23277,11 @@ msgid "ictMail doesn't delete a JMAP account's folders yet: the next Send/Receiv
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/dav_settings.rs
+msgid "ictMail doesn't have the account's mail password yet: Send/Receive asks for it. Or tick the box above and type it here."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "ictMail doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
 msgstr ""
@@ -23367,6 +23297,31 @@ msgid "ictMail doesn't support POP yet. Use your provider's IMAP server instead 
 msgstr ""
 
 #. interface
+#: crates/ui-egui/src/microsoft_removed.rs
+msgid "ictMail has forgotten the sign-in of {address} on this computer. Microsoft keeps it until it expires; to end it now, remove ictMail's access on Microsoft's page."
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/dav_contacts_up.rs
+msgid "ictMail has no copy of this contact's card as its server sent it, so a change could lose something of it"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/rules.rs
+msgid "ictMail hasn't read this rule from the server yet: change it after the next Send/Receive"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dav_job.rs
+msgid "ictMail holds as much from the calendar server of {account} as it can: some calendars or events were left out."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dav_contacts_job.rs
+msgid "ictMail holds as much from the contacts server of {account} as it can: some contacts were left out."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/software.rs
 msgid "ictMail is drawing without the graphics card, which uses a lot of processor time. Installing or updating the graphics driver usually fixes this."
 msgstr ""
@@ -23379,6 +23334,16 @@ msgstr ""
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 msgid "ictMail is open source, under the MIT and Apache 2.0 licences."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dav_password_ask.rs
+msgid "ictMail is still removing the old password for this server. Try OK again in a moment."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/dav_settings.rs
+msgid "ictMail is still removing the old password for this server. Try Save again in a moment."
 msgstr ""
 
 #. interface
@@ -23402,7 +23367,7 @@ msgid "ictMail keeps at most {n} keys imported here, and has that many: remove o
 msgstr ""
 
 #. interface
-#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dialogs.rs
+#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_password_ask.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs
 msgid "ictMail keeps it in memory until you close the app. It is never written to disk."
 msgstr ""
 
@@ -23434,6 +23399,16 @@ msgstr ""
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "ictMail needs your system browser to sign in. You can also use a Google app password."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/lib.rs
+msgid "ictMail no longer keeps track of these sign-ins. They may still be in the system's credential store, in entries named ictMail."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/security.rs
+msgid "ictMail no longer keeps track of this key. It may still be in the system's credential store, in an entry named ictMail."
 msgstr ""
 
 #. interface
@@ -23545,12 +23520,22 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
+msgid "ictMail's data"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs
 msgid "ictMail's data has been removed already"
 msgstr ""
 
 #. interface
 #: crates/ui-egui/src/lib.rs
 msgid "ictMail's data has been removed: nothing is sent or received"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs crates/ui-egui/src/lib.rs
+msgid "ictMail's data is being removed"
 msgstr ""
 
 #. interface
@@ -24599,7 +24584,7 @@ msgstr ""
 
 #. what a command says
 #: crates/model/src/mailbox.rs
-msgid "shared mailboxes require a separate Microsoft sign-in in MailCraft"
+msgid "shared mailboxes require a separate Microsoft sign-in in ictMail"
 msgstr ""
 
 #. interface
@@ -24649,7 +24634,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "something MailCraft kept there may still be there: unlock it if it is locked, look for entries named MailCraft and delete them, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
+msgid "something ictMail kept there may still be there: unlock it if it is locked, look for entries named ictMail and delete them, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
 msgstr ""
 
 #. interface
@@ -24699,7 +24684,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "that isn't a recovery key as MailCraft writes them: look for a mistyped letter or digit"
+msgid "that isn't a recovery key as ictMail writes them: look for a mistyped letter or digit"
 msgstr ""
 
 #. what a command says
@@ -25044,7 +25029,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/encryption.rs
-msgid "the draft is kept Encrypted on this computer, and can't be reopened to edit until MailCraft can decrypt"
+msgid "the draft is kept Encrypted on this computer, and can't be reopened to edit until ictMail can decrypt"
 msgstr ""
 
 #. interface
@@ -25264,7 +25249,7 @@ msgstr ""
 
 #. why a mail server couldn't be used
 #: crates/net/src/oauth/discovery.rs
-msgid "the identity provider's description says it doesn't take the protected sign-in (PKCE with S256) MailCraft uses"
+msgid "the identity provider's description says it doesn't take the protected sign-in (PKCE with S256) ictMail uses"
 msgstr ""
 
 #. what a command says
@@ -25314,7 +25299,7 @@ msgstr ""
 
 #. why a mail server couldn't be used
 #: crates/proto/src/oauthbearer.rs
-msgid "the mail server says the sign-in doesn't allow MailCraft to use the mail: sign in again, and allow all it asks for"
+msgid "the mail server says the sign-in doesn't allow ictMail to use the mail: sign in again, and allow all it asks for"
 msgstr ""
 
 #. why a mail server couldn't be used
@@ -25329,7 +25314,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "the mailbox file was replaced by another one meanwhile (a cloud drive or a backup may have put an earlier one back), so the files beside it that weren't gone yet were kept. Close MailCraft, make sure that the mailbox file you want is in place, and start again: File › Info lists what is left"
+msgid "the mailbox file was replaced by another one meanwhile (a cloud drive or a backup may have put an earlier one back), so the files beside it that weren't gone yet were kept. Close ictMail, make sure that the mailbox file you want is in place, and start again: File › Info lists what is left"
 msgstr ""
 
 #. interface
@@ -25344,7 +25329,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-msgid "the mailbox is open in another MailCraft: close it there, and try again"
+msgid "the mailbox is open in another ictMail: close it there, and try again"
 msgstr ""
 
 #. what a command says
@@ -25434,7 +25419,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-msgid "the names of some sign-ins and private keys kept there couldn't be read, so they may still be there: look for entries named MailCraft, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
+msgid "the names of some sign-ins and private keys kept there couldn't be read, so they may still be there: look for entries named ictMail, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
 msgstr ""
 
 #. why a mail server couldn't be used
@@ -26229,7 +26214,7 @@ msgstr ""
 
 #. name
 #: crates/model/src/sync.rs
-msgid "this address is a Microsoft 365 group's, and MailCraft can't open a group's mailbox yet"
+msgid "this address is a Microsoft 365 group's, and ictMail can't open a group's mailbox yet"
 msgstr ""
 
 #. interface
@@ -26274,7 +26259,7 @@ msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/compose.rs
-msgid "this draft is kept Encrypted to your own key, and opening a draft kept Encrypted to edit isn't possible in this version of MailCraft yet: what you wrote is safe here, and it can still be deleted"
+msgid "this draft is kept Encrypted to your own key, and opening a draft kept Encrypted to edit isn't possible in this version of ictMail yet: what you wrote is safe here, and it can still be deleted"
 msgstr ""
 
 #. what a command says
@@ -26374,7 +26359,7 @@ msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/compose.rs crates/engine/src/cmd/graph_send.rs
-msgid "this message was Encrypted when it was sent, and can't be sent again from here until MailCraft can decrypt"
+msgid "this message was Encrypted when it was sent, and can't be sent again from here until ictMail can decrypt"
 msgstr ""
 
 #. what a command says
@@ -26384,7 +26369,7 @@ msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/rules.rs
-msgid "this rule has parts the server knows but MailCraft doesn't: it can be switched on or off, moved or deleted only"
+msgid "this rule has parts the server knows but ictMail doesn't: it can be switched on or off, moved or deleted only"
 msgstr ""
 
 #. what a command says
@@ -26715,7 +26700,7 @@ msgstr ""
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
-msgid "{address} is a Microsoft 365 group, not a shared mailbox. MailCraft can't open a group's mailbox yet."
+msgid "{address} is a Microsoft 365 group, not a shared mailbox. ictMail can't open a group's mailbox yet."
 msgstr ""
 
 #. interface

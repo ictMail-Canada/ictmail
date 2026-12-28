@@ -74,7 +74,7 @@ impl Desk {
         token: &str,
     ) {
         let a = self.s.mailbox.account(self.id).unwrap();
-        let server = a.dav.as_ref().unwrap().identity(&a.email);
+        let server = a.dav_server.as_ref().unwrap().identity(&a.email);
         let generation = self.s.dav_generation.get(&self.id).copied().unwrap_or(0);
         let calendars = homes.iter().map(|h| DavCalendar { href: format!("{h}one/"), name: "One".into(), ..Default::default() }).collect();
         let ctag = if complete { "ctag".into() } else { String::new() };
@@ -106,7 +106,7 @@ impl Desk {
     }
 
     fn token(&self, contacts: bool) -> Option<String> {
-        let d = self.s.mailbox.account(self.id).unwrap().dav.as_ref().unwrap();
+        let d = self.s.mailbox.account(self.id).unwrap().dav_server.as_ref().unwrap();
         d.collections.iter().find(|c| c.contacts == contacts).map(|c| c.sync_token.clone())
     }
 }
@@ -118,7 +118,7 @@ fn no_undo_or_redo_reaches_past_a_change_of_server() {
     d.s.run("people.new", &json!({"displayName": "Mine"})).unwrap();
     d.both();
     assert!(!d.s.can_undo());
-    assert!(d.s.mailbox.account(d.id).unwrap().dav.is_some());
+    assert!(d.s.mailbox.account(d.id).unwrap().dav_server.is_some());
     assert_eq!(d.counts(), (1, 1));
     // Stopped, and undone: the contacts would come back as this computer's own, and double.
     d.s.run("people.new", &json!({"displayName": "Mine too"})).unwrap();
@@ -127,7 +127,7 @@ fn no_undo_or_redo_reaches_past_a_change_of_server() {
     d.s.run("account.davOff", &json!({"id": d.id})).unwrap();
     assert!(!d.s.can_undo() && !d.s.can_redo());
     assert_eq!(d.s.mailbox.contacts.len(), 1);
-    assert!(d.s.mailbox.account(d.id).unwrap().dav.is_none());
+    assert!(d.s.mailbox.account(d.id).unwrap().dav_server.is_none());
     // Nor past one that isn't asked for by name: Microsoft keeps the contacts now.
     d.both();
     d.s.run("account.edit", &json!({"id": d.id, "auth": "oauth2", "provider": "microsoft"})).unwrap();
@@ -137,7 +137,7 @@ fn no_undo_or_redo_reaches_past_a_change_of_server() {
     d.both();
     d.set(json!({"separatePassword": true}));
     d.s.run("edit.undo", &json!({})).unwrap();
-    assert!(!d.s.mailbox.account(d.id).unwrap().dav.as_ref().unwrap().separate_password);
+    assert!(!d.s.mailbox.account(d.id).unwrap().dav_server.as_ref().unwrap().separate_password);
     assert_eq!(d.counts(), (1, 1));
 }
 

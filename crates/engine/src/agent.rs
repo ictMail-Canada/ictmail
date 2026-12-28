@@ -770,8 +770,8 @@ const NEVER: &[&str] = &[
     "sync.contactChanges",
     "sync.applyContactChanges",
     "sync.applyContacts",
-    "sync.contactChanges",
-    "sync.applyContactChanges",
+    "sync.davContactChanges",
+    "sync.applyDavContactChanges",
     "sync.taskChanges",
     "sync.applyTaskChanges",
     "sync.applyTasks",
@@ -2502,7 +2502,7 @@ pub(crate) fn sign_in_said(was_account: Option<&mailcraft_model::Account>, new: 
                 };
                 if client_changed {
                     if built_in {
-                        text.push_str(" as MailCraft's own client");
+                        text.push_str(" as ictMail's own client");
                     } else {
                         text.push_str(&format!(" as the client \u{201c}{}\u{201d}", clip(&client, 80)));
                     }
@@ -3780,11 +3780,11 @@ fn what_it_does(s: &Session, id: &str, params: &Value) -> String {
                     let renamed = if r.name == was.name { String::new() } else { format!(", renaming it {}", quoted(&r.name)) };
                     let to_server = r.keep == mailcraft_model::Keep::Server;
                     let place = match (was.on_server(), was.keep == mailcraft_model::Keep::Server, to_server) {
-                        (true, _, true) => format!(" on the server of {server}, where it runs whether MailCraft is open or not"),
+                        (true, _, true) => format!(" on the server of {server}, where it runs whether ictMail is open or not"),
                         (true, _, false) => format!(", deleting it from the server of {server} and keeping it on this computer"),
-                        (false, true, true) => format!(", which goes to the server of {server} to run there whether MailCraft is open or not"),
+                        (false, true, true) => format!(", which goes to the server of {server} to run there whether ictMail is open or not"),
                         (false, true, false) => format!(", keeping it on this computer instead of sending it to the server of {server}"),
-                        (false, false, true) => format!(", moving it to the server of {server}, where it runs whether MailCraft is open or not"),
+                        (false, false, true) => format!(", moving it to the server of {server}, where it runs whether ictMail is open or not"),
                         (false, false, false) => whose(s, r.account),
                     };
                     let off = if r.enabled { "" } else { " (switched off)" };

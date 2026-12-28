@@ -177,7 +177,7 @@ pub(crate) fn sync_within(request: &SyncRequest, limits: Limits) -> SyncResult {
 pub(crate) fn sync_as(request: &SyncRequest, limits: Limits, host: Host, cancel: &AtomicBool, emit: &mut dyn FnMut(SyncResult)) {
     if request.account.goa.is_some() {
         let mut result = blank(request);
-        result.problem(said!("This account is managed by GNOME Online Accounts. Use a GOA-capable MailCraft desktop on Linux."));
+        result.problem(said!("This account is managed by GNOME Online Accounts. Use a GOA-capable ictMail desktop on Linux."));
         emit(result);
         return;
     }

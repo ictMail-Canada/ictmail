@@ -178,7 +178,7 @@ fn an_answer_made_by_itself_says_what_it_answers() {
     let there = made_by_itself(&server, up);
     assert_eq!(property(&there, "String 0x1042"), Some("<agenda-2@example.org>"));
     assert_eq!(property(&there, "String 0x1039"), Some("<agenda-1@example.org> <agenda-2@example.org>"));
-    assert!(property(&there, "String {6d1c4e3a-8f2b-4c5d-9e0a-1b2c3d4e5f60} Name MailCraftMarker").is_some());
+    assert!(property(&there, "String {6d1c4e3a-8f2b-4c5d-9e0a-1b2c3d4e5f60} Name ictMailMarker").is_some());
 
     // One that names no chain: the message it answers is the chain.
     let up = DraftUp { message: 8, marker: "mailcraft-draft-8".into(), in_reply_to: "only@example.org".into(), ..Default::default() };
@@ -267,7 +267,7 @@ fn a_draft_refused_for_what_it_answers_is_made_without() {
     };
     let there = made_by_itself(&server, up);
     assert!(property(&there, "String 0x1042").is_none() && property(&there, "String 0x1039").is_none());
-    assert!(property(&there, "String {6d1c4e3a-8f2b-4c5d-9e0a-1b2c3d4e5f60} Name MailCraftMarker").is_some());
+    assert!(property(&there, "String {6d1c4e3a-8f2b-4c5d-9e0a-1b2c3d4e5f60} Name ictMailMarker").is_some());
 
     // One that answers nothing writes no such property, and is made at once.
     let server = StandIn::start().unwrap();

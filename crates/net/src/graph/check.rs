@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! A check of the calendar connection, for the owner to run on the real account.
 //!
-//! [`check_calendar`] makes one appointment called "MailCraft connection check" a year from
+//! [`check_calendar`] makes one appointment called "ictMail connection check" a year from
 //! today in the account's main calendar, reads it back, changes its time, reads it back again,
 //! changes it once more with the time said in the owner's own time zone (as a whole-day event
 //! and a series are said), reads that back too, and deletes it. Each step comes with what

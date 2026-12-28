@@ -19,7 +19,7 @@
 //!    -       ciphertext (the transferable secret key, unprotected), then the 16-byte tag
 //! ```
 //!
-//! Associated data: `"MailCraft key lock v1\0"`, the header bytes (everything before the
+//! Associated data: `"ictMail key lock v1\0"`, the header bytes (everything before the
 //! ciphertext: 45 for `p1`), the address's length as two bytes big-endian, the address. A server
 //! that stores locks reads the header with [`inspect`] and never the secret. The whole lock is at
 //! most its profile's [`Limits::lock_bytes`](crate::Limits) (128 KiB for `p1`).
@@ -39,7 +39,7 @@ pub const VERSION: u8 = 1;
 /// The header's bytes after the profile id: kind, Argon2id parameters, salt and nonce.
 const FIXED: usize = 1 + 12 + 16 + 12;
 const TAG: usize = 16;
-const LABEL: &[u8] = b"MailCraft key lock v1\0";
+const LABEL: &[u8] = b"ictMail key lock v1\0";
 /// The longest address a lock is made for, in bytes.
 pub const MAX_ADDRESS: usize = 320;
 

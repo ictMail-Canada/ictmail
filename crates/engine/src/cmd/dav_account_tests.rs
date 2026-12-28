@@ -319,7 +319,7 @@ fn an_exchange_server_accounts_servers_always_have_their_own_password() {
     let (mut s, id) = session();
     s.mailbox.account_mut(id).unwrap().kind = AccountKind::Exchange;
     s.run("account.davSet", &json!({"id": id, "calendarHomes": ["https://dav.example.org/cal/ada/"], "separatePassword": false})).unwrap();
-    assert!(s.mailbox.account(id).unwrap().dav.as_ref().unwrap().separate_password);
+    assert!(s.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().separate_password);
 }
 
 /// So do a JMAP account's when it signs in with a bearer token, which is no password for other
@@ -332,7 +332,7 @@ fn a_bearer_jmap_accounts_servers_always_have_their_own_password() {
         a.kind = AccountKind::Jmap;
         a.jmap = Some(mailcraft_model::JmapServer { session: "https://jmap.example.org/session".into(), bearer });
         s.run("account.davSet", &json!({"id": id, "calendarHomes": ["https://dav.example.org/cal/ada/"], "separatePassword": false})).unwrap();
-        assert_eq!(s.mailbox.account(id).unwrap().dav.as_ref().unwrap().separate_password, separate, "bearer: {bearer}");
+        assert_eq!(s.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().separate_password, separate, "bearer: {bearer}");
     }
 }
 
@@ -342,5 +342,5 @@ fn an_oauth_accounts_servers_always_have_their_own_password() {
     let (mut s, id) = session();
     s.mailbox.account_mut(id).unwrap().oauth = Some(mailcraft_model::OAuth::default());
     s.run("account.davSet", &json!({"id": id, "calendarHomes": ["https://dav.example.org/cal/ada/"], "separatePassword": false})).unwrap();
-    assert!(s.mailbox.account(id).unwrap().dav.as_ref().unwrap().separate_password);
+    assert!(s.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().separate_password);
 }

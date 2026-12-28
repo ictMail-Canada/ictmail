@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: MailCraft contributors
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Whether a new version of MailCraft is out: one question to GitHub's API about the newest
-//! release of the repository under its new owner ([`RENAMED`]), and, only when GitHub has no
+//! release of the repository under its second name ([`RENAMED`]), and, only when GitHub has no
 //! such repository yet, the same question about the one the build names (`CARGO_PKG_REPOSITORY`).
 //!
 //! The request is a GET over HTTPS with the crate's fixed `User-Agent` (`MailCraft`, no version)
@@ -40,14 +40,12 @@ pub const RELEASE_KEYS: [&str; 4] = [
 
 /// The repository this build came from: `https://github.com/{owner}/{repo}`.
 pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
-/// The repository after its organisation is renamed `UCS-Care-Group` → `UCSLabs`, asked first.
-/// Until the rename GitHub has no such repository (404) and [`REPOSITORY`] is asked; after it,
-/// this answers and the old name, which GitHub only redirects, is never asked. Each answer is
-/// checked against the repository asked, so one owner's release never passes as the other's.
-/// lean: two names for one move; the next release after the rename names only `UCSLabs`.
-pub const RENAMED: &str = "https://github.com/UCSLabs/mailcraft";
+/// The repository this build came from under a second name, asked first: ours has no rename
+/// pending, so it is the same address as [`REPOSITORY`]. Each answer is checked against the
+/// repository asked, so another owner's release never passes as ours.
+pub const RENAMED: &str = "https://github.com/ictMail-Canada/ictmail";
 /// What [`latest_at`] says when GitHub has no such repository or no release of it.
-const NO_RELEASE: &str = "GitHub has no release of MailCraft";
+const NO_RELEASE: &str = "GitHub has no release of ictMail";
 /// GitHub's API.
 const API: &str = "https://api.github.com";
 /// How long connecting may take, and so may the answer: ten seconds together at most.

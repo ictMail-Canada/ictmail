@@ -1191,7 +1191,7 @@ pub fn store_trouble_notice(trouble: StoreTrouble) -> String {
 
 /// What giving up the names of entries that stayed means: on its button, and once it is done.
 pub(crate) fn names_forgotten() -> &'static str {
-    tl!("MailCraft no longer keeps track of these sign-ins. They may still be in the system's credential store, in entries named MailCraft.")
+    tl!("ictMail no longer keeps track of these sign-ins. They may still be in the system's credential store, in entries named ictMail.")
 }
 
 /// Whether bytes are an SVG drawing by how they begin, as the reading pane tells one that it
@@ -1778,7 +1778,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.dictionary.ignore",
         "Ignore All",
         "Message",
-        r#"{"word": string} — ignore the word until MailCraft quits (not saved). A duplicate is a success. A full list (10000 words) is an error. Answers {"word", "ignored": true}"#,
+        r#"{"word": string} — ignore the word until ictMail quits (not saved). A duplicate is a success. A full list (10000 words) is an error. Answers {"word", "ignored": true}"#,
     ),
     ("ui.dictionary.list", "List Dictionary", "File › Options", r#"{} — the custom dictionary, the owner's words. Answers {"words": [string]}"#),
     ("ui.theme", "Interface Theme", "File › Options", r#"{"value": "light"|"classicLight"|"dark"|"system"}"#),
@@ -1800,7 +1800,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.startView",
         "Start In",
         "File › Options",
-        r#"{"value": "mail"|"last"} — what the window shows when MailCraft starts: Mail, or the module that was open when it was closed (Mail, Calendar, People or Tasks)"#,
+        r#"{"value": "mail"|"last"} — what the window shows when ictMail starts: Mail, or the module that was open when it was closed (Mail, Calendar, People or Tasks)"#,
     ),
     (
         "ui.lightMessages",
@@ -2085,7 +2085,7 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "ui.dockBadge",
         "Show the unread count on the Dock icon",
         "File › Options › General",
-        r#"{"value"?: bool (default: toggle)} — macOS: the number of unread messages in the Inboxes of your own server accounts (not shared mailboxes, online archives or local accounts) on MailCraft's icon in the Dock (on unless turned off); the switch is kept on other systems and shows nothing there. Answers the switch"#,
+        r#"{"value"?: bool (default: toggle)} — macOS: the number of unread messages in the Inboxes of your own server accounts (not shared mailboxes, online archives or local accounts) on ictMail's icon in the Dock (on unless turned off); the switch is kept on other systems and shows nothing there. Answers the switch"#,
     ),
     (
         "ui.importPrivateKey",
@@ -3402,7 +3402,7 @@ impl MailApp {
         // MailCraft's data is being removed (#1876): nothing is asked or opened meanwhile, and the
         // status bar says why (a box of its own would hold the quit after it).
         if self.data_removal.is_some() {
-            let said = tl!("MailCraft's data is being removed").to_string();
+            let said = tl!("ictMail's data is being removed").to_string();
             self.status(said.clone());
             return Err(said);
         }
@@ -3744,7 +3744,7 @@ impl MailApp {
         self.last_error = None;
         // The files and sign-ins are going on their thread: nothing else runs until they are gone.
         if self.data_removal.is_some() {
-            return Err(tl!("MailCraft's data is being removed").to_string());
+            return Err(tl!("ictMail's data is being removed").to_string());
         }
         if self.opening.is_some() {
             return Err(opening::STILL_OPENING.into());
@@ -3814,6 +3814,16 @@ impl MailApp {
             && let Ok(answer) = &r
         {
             self.say_dav_messages(answer);
+        }
+        // A DAV server just named in Account Settings is read without waiting for the next round:
+        // what it keeps shows in Settings at once.
+        if r.is_ok()
+            && id == "account.edit"
+            && params.get("dav").is_some()
+            && let Some(account) = params.get("id").and_then(Value::as_u64)
+            && self.session.mailbox.account(account).is_some_and(|a| a.dav.is_some())
+        {
+            self.session.driver.calendar.after_round(account);
         }
         // A request for the keyboard is the open signature's alone: one closed, replaced or
         // opened again (`signature.open`, `signature.close`, an undo) takes it with it (#580); one
@@ -5047,7 +5057,7 @@ impl MailApp {
             self.note_secret_trouble(trouble);
         }
         if left.iter().any(|key| self.ui.remembered_keys.contains(key)) {
-            self.status(tl!("What was remembered may still be in the system's credential store, in entries named MailCraft."));
+            self.status(tl!("What was remembered may still be in the system's credential store, in entries named ictMail."));
         }
     }
 
@@ -7053,7 +7063,7 @@ impl MailApp {
     pub fn open_from_system(&mut self, what: &str) {
         // Nothing is opened while MailCraft's data is being removed.
         if self.data_removal.is_some() {
-            self.status(tl!("MailCraft's data is being removed"));
+            self.status(tl!("ictMail's data is being removed"));
             return;
         }
         // Handed over while the mailbox opens: opened once it is.

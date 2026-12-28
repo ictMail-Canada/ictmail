@@ -598,15 +598,15 @@ fn a_calendar_is_kept_whichever_server_keeps_it() {
     assert!(alone_with(AccountKind::Exchange, |_| {}).is_empty(), "no server set");
     assert!(alone_with(AccountKind::Exchange, |a| a.ews = Some(EwsServer::default())).is_empty(), "a server that can't be used");
     for kind in [AccountKind::Imap, AccountKind::Jmap, AccountKind::Exchange] {
-        assert_eq!(alone_with(kind, |a| a.dav = calendar_server()), ["calendar"], "{kind:?}");
-        assert!(alone_with(kind, |a| a.dav = contacts_server()).is_empty(), "{kind:?}: a contacts home has no calendar");
+        assert_eq!(alone_with(kind, |a| a.dav_server = calendar_server()), ["calendar"], "{kind:?}");
+        assert!(alone_with(kind, |a| a.dav_server = contacts_server()).is_empty(), "{kind:?}: a contacts home has no calendar");
     }
     // Settings a file gives an account that may have none are never used.
     for kind in [AccountKind::Local, AccountKind::Microsoft, AccountKind::Zimbra, AccountKind::Unknown] {
-        assert!(alone_with(kind, |a| a.dav = calendar_server()).is_empty(), "{kind:?}");
+        assert!(alone_with(kind, |a| a.dav_server = calendar_server()).is_empty(), "{kind:?}");
     }
     // An account that signs in with Microsoft keeps it so, a calendar server or not.
-    assert_eq!(alone_with(AccountKind::Imap, |a| (a.oauth, a.dav) = (work(), calendar_server())), alone(AccountKind::Imap, work()));
+    assert_eq!(alone_with(AccountKind::Imap, |a| (a.oauth, a.dav_server) = (work(), calendar_server())), alone(AccountKind::Imap, work()));
     // Neither a shared mailbox nor an online archive has an Exchange server of its own.
     let mut mb = Mailbox::default();
     let owner = mb.add_account(Account { ews: ews(), ..account("ada@example.org", AccountKind::Exchange) });
@@ -616,7 +616,7 @@ fn a_calendar_is_kept_whichever_server_keeps_it() {
     assert!(can(&mb, archive).is_empty() && can(&mb, shared).is_empty());
     mb.account_mut(archive).unwrap().ews = ews();
     assert!(can(&mb, archive).is_empty(), "an online archive is read through its account's server");
-    mb.account_mut(shared).unwrap().dav = calendar_server();
+    mb.account_mut(shared).unwrap().dav_server = calendar_server();
     assert!(can(&mb, shared).is_empty(), "a shared mailbox follows its owner's");
 }
 
@@ -633,12 +633,12 @@ fn a_jmap_accounts_contacts_are_kept_once_it_has_an_address_book() {
     assert!(mb.account_row(jmap).unwrap().can_sync_contacts());
     assert!(mb.add_contact_folder(crate::contact_sync::ContactFolder { account: other, remote: "book-2".into(), ..Default::default() }).is_some());
     assert!(!mb.account_row(other).unwrap().can_sync_contacts());
-    mb.account_mut(other).unwrap().dav = contacts_server();
+    mb.account_mut(other).unwrap().dav_server = contacts_server();
     assert!(mb.account_row(other).unwrap().can_sync_contacts());
     // (An account whose own server keeps its contacts has them there alone.)
-    mb.account_mut(jmap).unwrap().dav = contacts_server();
+    mb.account_mut(jmap).unwrap().dav_server = contacts_server();
     assert!(!mb.account(jmap).unwrap().contacts_in_dav());
-    assert!(alone_with(AccountKind::Imap, |a| a.dav = contacts_server()).is_empty(), "no address book yet");
+    assert!(alone_with(AccountKind::Imap, |a| a.dav_server = contacts_server()).is_empty(), "no address book yet");
 }
 
 /// A JMAP account's calendar is kept in step with its server once the server has listed a calendar

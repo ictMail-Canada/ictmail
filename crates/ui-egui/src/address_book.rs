@@ -895,7 +895,7 @@ fn card(app: &mut MailApp, ui: &mut Ui) {
             let place = widgets::place_name(&app.session.mailbox, account);
             let from = if app.address_book.as_ref().is_some_and(|b| b.local.is_some()) {
                 crate::i18n::fmt(
-                    tl!("From the organisation's address book of {account}, held in memory while MailCraft runs and never saved: Add to Contacts keeps a copy on this computer."),
+                    tl!("From the organisation's address book of {account}, held in memory while ictMail runs and never saved: Add to Contacts keeps a copy on this computer."),
                     &[("account", &place)],
                 )
             } else {

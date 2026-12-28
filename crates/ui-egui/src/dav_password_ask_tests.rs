@@ -124,7 +124,7 @@ fn the_dialog_goes_when_another_mailbox_takes_the_place_of_this_one() {
 fn nothing_is_asked_for_an_account_that_may_have_no_calendar_server() {
     let (mut a, id) = app(true, CAL);
     a.session.mailbox.account_mut(id).unwrap().kind = mailcraft_model::AccountKind::Microsoft;
-    assert!(a.session.mailbox.account(id).unwrap().dav.is_some());
+    assert!(a.session.mailbox.account(id).unwrap().dav_server.is_some());
     assert!(a.dav_origins_wanting_password(id).is_empty());
     assert!(DavPasswordAsk::open(&a, id).is_none());
 }

@@ -720,7 +720,7 @@ fn entries_only_sealed_settings_name_go_too_or_the_owner_is_told() {
             a.execute("ui.removeAllData", json!({})).unwrap();
         }
         let left = store.0.lock().unwrap().len();
-        let told = matches!(&a.dialog, Some(Dialog::Report { lines, .. }) if lines.iter().any(|l| l.contains("look for entries named MailCraft")));
+        let told = matches!(&a.dialog, Some(Dialog::Report { lines, .. }) if lines.iter().any(|l| l.contains("look for entries named ictMail")));
         assert_eq!((left, told), if key_there { (0, false) } else { (2, true) }, "{by_hand} {key_there}");
     }
 }

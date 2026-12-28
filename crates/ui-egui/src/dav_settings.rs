@@ -432,7 +432,7 @@ impl DavSettings {
                 (calendar_homes.clone(), contact_homes.clone(), self.username.trim().to_string());
             after.dav_server = Some(server);
             if MailApp::dav_secret_key(&after, &origin).is_some_and(|key| app.dav_forget_pending(&key)) {
-                self.error = tl!("MailCraft is still removing the old password for this server. Try Save again in a moment.").to_string();
+                self.error = tl!("ictMail is still removing the old password for this server. Try Save again in a moment.").to_string();
                 return false;
             }
         }
@@ -458,7 +458,7 @@ impl DavSettings {
             && !app.hold_dav_password(self.account, &origin, &self.password)
         {
             // (Kept, but the password couldn't be: the window stays, with it, for another Save.)
-            self.error = tl!("MailCraft is still removing the old password for this server. Try Save again in a moment.").to_string();
+            self.error = tl!("ictMail is still removing the old password for this server. Try Save again in a moment.").to_string();
             return false;
         }
         // (The settings are new: the job may look at once, and what the last one said of the old
@@ -558,7 +558,7 @@ pub(crate) fn status(app: &MailApp, a: &Account) -> Option<String> {
         Some(DavProblem::NeedsPassword) if !app.dav_origins_wanting_password(a.id).is_empty() => return None,
         Some(DavProblem::NeedsPassword | DavProblem::WrongPassword | DavProblem::UnsupportedSignIn) => tl!("The server wouldn't sign in."),
         Some(DavProblem::Certificate) => tl!("The server's certificate isn't trusted, so nothing was sent to it."),
-        Some(DavProblem::Unreachable | DavProblem::Busy) => tl!("The server couldn't be reached. MailCraft tries again later."),
+        Some(DavProblem::Unreachable | DavProblem::Busy) => tl!("The server couldn't be reached. ictMail tries again later."),
         Some(DavProblem::NotCalendarServer) => {
             tl!(
                 "No calendars were found at this address: it may not be the calendars' folder. Find, in Change…, looks for the right one. If that finds nothing, clear the address and try Find again."
@@ -567,7 +567,7 @@ pub(crate) fn status(app: &MailApp, a: &Account) -> Option<String> {
         Some(DavProblem::Redirected | DavProblem::Refused) => {
             tl!("The address doesn't lead to calendars or contacts. Check it in Change….")
         }
-        Some(DavProblem::ServerErrors) => tl!("The server answered some requests with errors. MailCraft asks again later."),
+        Some(DavProblem::ServerErrors) => tl!("The server answered some requests with errors. ictMail asks again later."),
         Some(DavProblem::Full) => tl!("The mailbox holds as much from this server as it may."),
         Some(DavProblem::None | DavProblem::Limits) | None => {
             // (Address books only where they are read: an Exchange server's account has its contacts there.)
@@ -649,9 +649,9 @@ pub fn show(ctx: &egui::Context, d: &mut DavSettings, app: &mut MailApp, t: &Tok
             }
             // (A server nothing is read from isn't signed in to: its password is never taken, nor kept.)
             let said = if remember && !unread {
-                tl!("Once the server has taken it, MailCraft keeps it in your system's credential store, as File › Options lets it.")
+                tl!("Once the server has taken it, ictMail keeps it in your system's credential store, as File › Options lets it.")
             } else {
-                tl!("MailCraft keeps it in memory until you close the app. It is never written to disk.")
+                tl!("ictMail keeps it in memory until you close the app. It is never written to disk.")
             };
             hint(ui, t, said);
         } else {
@@ -660,7 +660,7 @@ pub fn show(ctx: &egui::Context, d: &mut DavSettings, app: &mut MailApp, t: &Tok
                 hint(
                     ui,
                     t,
-                    tl!("MailCraft doesn't have the account's mail password yet: Send/Receive asks for it. Or tick the box above and type it here."),
+                    tl!("ictMail doesn't have the account's mail password yet: Send/Receive asks for it. Or tick the box above and type it here."),
                 );
             }
         }
@@ -723,7 +723,7 @@ pub fn show(ctx: &egui::Context, d: &mut DavSettings, app: &mut MailApp, t: &Tok
                         ui,
                         t,
                         &crate::i18n::fmt(
-                            tl!("Save doesn't keep what was found on {hosts}: MailCraft didn't ask you about it. Type its address to use it."),
+                            tl!("Save doesn't keep what was found on {hosts}: ictMail didn't ask you about it. Type its address to use it."),
                             &[("hosts", &hosts.join(", "))],
                         ),
                     );
@@ -755,7 +755,7 @@ pub fn show(ctx: &egui::Context, d: &mut DavSettings, app: &mut MailApp, t: &Tok
             stop = ui.link(tl!("Stop using these servers")).on_hover_text(stop_tip()).clicked();
         }
         if !unread {
-            hint(ui, t, tl!("Saving sends nothing itself. MailCraft then reads the servers on its own."));
+            hint(ui, t, tl!("Saving sends nothing itself. ictMail then reads the servers on its own."));
         }
         hint(ui, t, tl!("Giving an account other servers can't be undone, and nor can anything done before it."));
         let ready = !(d.calendars.trim().is_empty() && d.contacts.trim().is_empty());
@@ -790,6 +790,14 @@ fn stop_tip() -> &'static str {
 /// Where the account's calendars and contacts are, in a line.
 fn server_line(a: &Account) -> String {
     let host = a.dav_server.as_ref().and_then(|server| server.home_origins().first().map(|o| host_shown(o))).unwrap_or_default();
+    crate::i18n::fmt(tl!("Calendars and contacts: {server}"), &[("server", &host)])
+}
+
+/// The server ictMail's own setting in Account Settings names (`account.dav`), in a line.
+fn dav_ict_line(a: &Account) -> String {
+    let url = a.dav.as_ref().map(|dav| dav.url.trim()).unwrap_or("");
+    let host = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://")).unwrap_or(url).split('/').next().unwrap_or("");
+    let host = crate::account_setup::host_shown(host, HOST_SHOWN);
     crate::i18n::fmt(tl!("Calendars and contacts: {server}"), &[("server", &host)])
 }
 
@@ -836,7 +844,10 @@ pub(crate) fn info_row(app: &mut MailApp, ui: &mut Ui, t: &Tokens, a: &Account) 
     let status = status(app, a);
     ui.horizontal(|ui| {
         ui.add_space(36.0);
-        let (line, link) = match a.dav_server.as_ref() {
+        // ictMail's own setting (Account Settings › Sync calendars and address books) names the
+        // account's server: the row shows it and opens that page, and does not offer a second one.
+        let (line, link, dialog) = match a.dav_server.as_ref() {
+            None if a.dav.is_some() => (dav_ict_line(a), tl!("Change…"), "account"),
             None if own_calendars_elsewhere(a).is_some() => {
                 // (Its contacts too, but for one whose own server keeps them.)
                 let line = if a.may_have_contacts_in_dav() {
@@ -844,14 +855,14 @@ pub(crate) fn info_row(app: &mut MailApp, ui: &mut Ui, t: &Tokens, a: &Account) 
                 } else {
                     tl!("Calendars from another server: not set up")
                 };
-                (line.to_string(), tl!("Set Up…"))
+                (line.to_string(), tl!("Set Up…"), "davSettings")
             }
-            None => (tl!("Calendars and contacts: not set up").to_string(), tl!("Set Up…")),
-            Some(_) => (server_line(a), tl!("Change…")),
+            None => (tl!("Calendars and contacts: not set up").to_string(), tl!("Set Up…"), "davSettings"),
+            Some(_) => (server_line(a), tl!("Change…"), "davSettings"),
         };
         ui.label(egui::RichText::new(line).font(regular(11.5)).color(t.text_dim));
         if ui.link(link).on_hover_text(tl!("Where this account's calendars and contacts are kept")).clicked() {
-            let _ = app.run("ui.dialog", json!({"name": "davSettings", "id": a.id}));
+            let _ = app.run("ui.dialog", json!({"name": dialog, "id": a.id}));
         }
     });
     for line in [Some(preview(app.session.dav_writes_on()).to_string()), status].into_iter().flatten() {

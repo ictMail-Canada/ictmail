@@ -553,7 +553,7 @@ fn removing_all_data_deletes_what_was_kept_and_lists_what_a_locked_store_holds()
         let lines = lines.join("\n");
         assert!(NOTED.iter().all(|k| lines.contains(k)), "{lines}");
         assert_eq!(lines.matches("credential store: ").count(), NOTED.len() + 2, "{lines}");
-        assert!(lines.contains("look for entries named MailCraft"), "{lines}");
+        assert!(lines.contains("look for entries named ictMail"), "{lines}");
         assert_eq!(store.prompted(), 1, "one prompt for the private key and the sign-ins together");
     }
 }

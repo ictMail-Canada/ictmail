@@ -219,7 +219,7 @@ pub(crate) fn question(app: &MailApp) -> Option<crate::dialogs::Question> {
         "{}\n\n{}",
         crate::i18n::fmt(
             tl!(
-                "This signs {address} out of Microsoft everywhere: every program, phone and browser that uses this account, not only MailCraft, has to sign in again. Microsoft has no way to end MailCraft's sign-in alone."
+                "This signs {address} out of Microsoft everywhere: every program, phone and browser that uses this account, not only ictMail, has to sign in again. Microsoft has no way to end ictMail's sign-in alone."
             ),
             &[("address", &address)],
         ),
@@ -239,7 +239,7 @@ pub(crate) fn bar(app: &mut MailApp, ui: &mut Ui) {
     let address = mailcraft_names::shown(&removed.grant.email, 254);
     let said = crate::i18n::fmt(
         tl!(
-            "MailCraft has forgotten the sign-in of {address} on this computer. Microsoft keeps it until it expires; to end it now, remove MailCraft's access on Microsoft's page."
+            "ictMail has forgotten the sign-in of {address} on this computer. Microsoft keeps it until it expires; to end it now, remove ictMail's access on Microsoft's page."
         ),
         &[("address", &address)],
     );

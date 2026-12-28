@@ -468,7 +468,7 @@ fn a_copy_the_server_cannot_take_for_a_few_runs_is_kept_here() {
 #[test]
 fn a_copy_whose_marker_the_server_drops_is_there_once() {
     let mut rig = Rig::with(false);
-    rig.imap.world().strip_on_append = vec!["X-MailCraft-Place".into()];
+    rig.imap.world().strip_on_append = vec!["X-ictMail-Place".into(), "X-MailCraft-Place".into()];
     let id = rig.send("Unmarked");
     for _ in 0..3 {
         assert_eq!(rig.sync(), Vec::<String>::new());
@@ -482,7 +482,7 @@ fn a_copy_whose_marker_the_server_drops_is_there_once() {
 #[test]
 fn a_copy_that_cannot_be_known_again_is_not_put_there_for_ever() {
     let mut rig = Rig::with(false);
-    rig.imap.world().strip_on_append = vec!["X-MailCraft-Place".into(), "Message-ID".into()];
+    rig.imap.world().strip_on_append = vec!["X-ictMail-Place".into(), "X-MailCraft-Place".into(), "Message-ID".into()];
     let id = rig.send("Unknowable");
     for _ in 0..8 {
         rig.sync();
@@ -609,7 +609,7 @@ fn a_message_moved_off_the_account_and_back_while_its_copy_waits_is_there_once()
 fn a_copy_whose_marker_the_server_drops_and_whose_answer_was_lost_is_there_once() {
     for uidplus in [true, false] {
         let mut rig = Rig::with(uidplus);
-        rig.imap.world().strip_on_append = vec!["X-MailCraft-Place".into()];
+        rig.imap.world().strip_on_append = vec!["X-ictMail-Place".into(), "X-MailCraft-Place".into()];
         let id = rig.send("Unmarked, lost");
         rig.imap.world().hang_up_after = Some("APPEND".into());
         assert!(!rig.sync().is_empty());
@@ -648,7 +648,7 @@ fn a_copy_whose_sent_mailbox_is_gone_is_kept_here_and_said_once() {
 #[test]
 fn a_copy_taken_on_its_last_try_without_its_marker_is_still_known() {
     let mut rig = Rig::with(false);
-    rig.imap.world().strip_on_append = vec!["X-MailCraft-Place".into()];
+    rig.imap.world().strip_on_append = vec!["X-ictMail-Place".into(), "X-MailCraft-Place".into()];
     let id = rig.send("Last try");
     rig.imap.world().answers = vec![("APPEND".into(), "{tag} NO [OVERQUOTA] mailbox full\r\n".into())];
     for _ in 0..3 {
@@ -765,7 +765,7 @@ fn a_copy_taken_on_its_last_try_and_moved_on_before_it_came_down_is_there_once()
     for strip in [false, true] {
         let mut rig = Rig::with(false);
         if strip {
-            rig.imap.world().strip_on_append = vec!["X-MailCraft-Place".into()];
+            rig.imap.world().strip_on_append = vec!["X-ictMail-Place".into(), "X-MailCraft-Place".into()];
         }
         let id = rig.send("Late copy");
         rig.imap.world().answers = vec![("APPEND".into(), "{tag} NO [OVERQUOTA] mailbox full\r\n".into())];
@@ -1124,7 +1124,7 @@ fn a_copy_given_up_moved_back_to_sent_items_waits_for_no_move() {
 #[test]
 fn a_copy_taken_without_its_uid_while_moved_on_is_known_to_be_there() {
     let mut rig = Rig::with(false);
-    rig.imap.world().strip_on_append = vec!["X-MailCraft-Place".into(), "Message-ID".into()];
+    rig.imap.world().strip_on_append = vec!["X-ictMail-Place".into(), "X-MailCraft-Place".into(), "Message-ID".into()];
     let id = rig.send("Moved, taken");
     let projects = rig.folder_named("Projects");
     rig.imap.world().refuse = vec!["APPEND".into()];
@@ -1198,7 +1198,7 @@ fn a_copy_given_up_with_sent_gone_or_unopenable_is_said_once() {
         let mut rig = Rig::new();
         // (Kept without its marker or Message-ID, the copy isn't found again: it waits, as one
         // that may be there.)
-        rig.imap.world().strip_on_append = vec!["X-MailCraft-Place".into(), "Message-ID".into()];
+        rig.imap.world().strip_on_append = vec!["X-ictMail-Place".into(), "X-MailCraft-Place".into(), "Message-ID".into()];
         rig.imap.world().hang_up_after = Some("APPEND".into());
         let id = rig.send("No Sent");
         let mut said = rig.sync();
@@ -1319,7 +1319,7 @@ fn a_copy_the_server_files_late_deleted() {
 #[test]
 fn a_copy_taken_without_its_uid_while_moved_on_on_its_last_try_is_given_up_on() {
     let mut rig = Rig::with(false);
-    rig.imap.world().strip_on_append = vec!["X-MailCraft-Place".into(), "Message-ID".into()];
+    rig.imap.world().strip_on_append = vec!["X-ictMail-Place".into(), "X-MailCraft-Place".into(), "Message-ID".into()];
     let id = rig.send("Moved, last");
     rig.imap.world().refuse = vec!["APPEND".into()];
     rig.sync();
@@ -1459,7 +1459,7 @@ fn a_copy_whose_header_is_refused_is_not_put_there_again() {
 fn a_deletion_whose_copy_the_limit_may_hide_is_not_let_go_of_quietly() {
     let mut rig = Rig::new();
     rig.s.prefs.sync_limit = 1;
-    rig.imap.world().strip_on_append = vec!["X-MailCraft-Place".into(), "Message-ID".into()];
+    rig.imap.world().strip_on_append = vec!["X-ictMail-Place".into(), "X-MailCraft-Place".into(), "Message-ID".into()];
     rig.imap.world().hang_up_after = Some("APPEND".into());
     let id = rig.send("Hidden");
     rig.sync_cut_after(|piece| piece.maybe_placed.contains(&id));

@@ -97,7 +97,7 @@ fn a_calendar_servers_own_settings_are_part_of_the_pinned_routing() {
         for form in ["batch", "legacy"] {
             let mut f = fixture();
             let account = second(&f);
-            f.s.mailbox.account_mut(account).expect("fixture: the second account").dav = Some(DavServer {
+            f.s.mailbox.account_mut(account).expect("fixture: the second account").dav_server = Some(DavServer {
                 calendar_homes: vec!["https://dav.example.org/calendars/second/".into()],
                 contact_homes: vec!["https://dav.example.org/contacts/second/".into()],
                 username: "second".into(),
@@ -108,7 +108,7 @@ fn a_calendar_servers_own_settings_are_part_of_the_pinned_routing() {
             let what = agent::describe(&f.s, "calendar.delete", &params);
             let shown = agent::bind::Shown::new(&f.s, "calendar.delete", &params, &what).expect("a delete of a kept appointment is asked about");
             assert!(shown.check(&f.s, "calendar.delete", &params).is_ok(), "{form}: untouched, the question is answerable");
-            let dav = f.s.mailbox.account_mut(account).ok().and_then(|a| a.dav.as_mut()).expect("fixture: the server's settings");
+            let dav = f.s.mailbox.account_mut(account).ok().and_then(|a| a.dav_server.as_mut()).expect("fixture: the server's settings");
             change(dav);
             assert!(
                 shown.check(&f.s, "calendar.delete", &params).is_err(),

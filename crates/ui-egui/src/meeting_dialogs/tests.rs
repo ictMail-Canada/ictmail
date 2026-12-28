@@ -295,7 +295,7 @@ fn on_a_calendar_server(harness: &mut Harness, event: Id) -> Id {
     let have = mailbox.calendars.iter_mut().find(|c| c.id == calendar).unwrap();
     (have.origin.id, have.rights) = (href.into(), mailcraft_model::Rights::Read);
     let collection = mailcraft_model::DavCollectionState { href: href.into(), read_only: false, ..Default::default() };
-    mailbox.account_mut(account).unwrap().dav = Some(mailcraft_model::DavServer { collections: vec![collection], ..Default::default() });
+    mailbox.account_mut(account).unwrap().dav_server = Some(mailcraft_model::DavServer { collections: vec![collection], ..Default::default() });
     calendar
 }
 

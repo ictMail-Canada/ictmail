@@ -43,7 +43,7 @@ use serde_json::{Map, Value, json};
 use super::super::pace::Kind;
 use super::super::{Doing, Graph, MAX_PAGE, SEND_TIMEOUT, WRITE_TIMEOUT, code_of, text};
 use super::id_of;
-use super::up::MARKER;
+use super::up::{MARKER, marker_filter};
 use crate::NetError;
 use crate::http::{self, Reply, Url};
 
@@ -238,11 +238,6 @@ const ORPHAN_AFTER_SECONDS: i64 = 15 * 60;
 
 /// The marker of the drafts the copies for Bcc recipients are made as (every one the same).
 pub(super) const BCC_COPY_MARKER: &str = "mailcraft-bcc-copy";
-
-/// The filter for the messages with `marker`.
-fn marker_filter(marker: &str) -> String {
-    format!("singleValueExtendedProperties/any(ep: ep/id eq '{MARKER}' and ep/value eq '{marker}')")
-}
 
 /// The filter for the messages that carry the Message-ID `id` (a Message-ID this program made:
 /// anything else is not looked for).
@@ -463,7 +458,7 @@ fn refused(graph: &Graph<'_>, reply: &Reply, what: &str) {
 
 /// The draft in Drafts that carries `marker`, when there is one: its id and folder.
 pub(super) fn look(graph: &Graph<'_>, marker: &str) -> Result<Option<(String, String)>, NetError> {
-    let filter = format!("singleValueExtendedProperties/any(ep: ep/id eq '{MARKER}' and ep/value eq '{marker}')");
+    let filter = marker_filter(marker);
     let query = http::form(&[("$filter", &filter), ("$select", "id,parentFolderId"), ("$top", "1")]);
     let reply = graph.call(
         Kind::Read,

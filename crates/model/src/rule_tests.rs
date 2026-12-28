@@ -249,7 +249,7 @@ fn a_header_rule_reads_the_headers_mail_came_with_and_not_mailcrafts_own() {
     // which the server's own rule never sees.
     let m = Message {
         headers: vec![
-            ("X-MailCraft-Pst-Item".into(), "5a110e93c0ffee00c0ffee00c0ffee00:00200024".into()),
+            ("X-ictMail-Pst-Item".into(), "5a110e93c0ffee00c0ffee00c0ffee00:00200024".into()),
             ("x-mailcraft-place".into(), "pst-marker".into()),
             ("X-Mailer".into(), "Harbor Mail 3".into()),
         ],
@@ -261,7 +261,7 @@ fn a_header_rule_reads_the_headers_mail_came_with_and_not_mailcrafts_own() {
     assert!(Condition::HeaderContains(words(&["harbor"])).matches(&m));
     // A name too short to be one of ours, or with a letter outside ASCII where ours has its
     // dash, is read as it came.
-    let odd = Message { headers: vec![("X-MailCraft".into(), "plain".into()), ("X-MailCraft\u{e9}x".into(), "accent".into())], ..Default::default() };
+    let odd = Message { headers: vec![("X-ictMail".into(), "plain".into()), ("X-ictMail\u{e9}x".into(), "accent".into())], ..Default::default() };
     assert!(Condition::HeaderContains(words(&["plain"])).matches(&odd) && Condition::HeaderContains(words(&["accent"])).matches(&odd));
 }
 

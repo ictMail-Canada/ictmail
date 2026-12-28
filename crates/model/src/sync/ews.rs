@@ -245,7 +245,7 @@ impl EwsDirectoryResult {
             return Err("has a certificate fingerprint that can't be one");
         }
         if !matches!(self.signed_in_with.as_str(), "" | "basic" | "ntlm") {
-            return Err("has a way of signing in that MailCraft doesn't speak");
+            return Err("has a way of signing in that ictMail doesn't speak");
         }
         // The caps for calendars and contacts folders hold for one account: a run reads the
         // account's own folders, and two accounts in one mailbox each bring their own — a

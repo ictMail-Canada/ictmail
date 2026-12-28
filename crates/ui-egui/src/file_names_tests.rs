@@ -10,11 +10,11 @@ use super::names_only;
 fn a_path_is_cut_to_its_last_part() {
     for (said, shown) in [
         ("/home/ada/.config/mailcraft/mailbox.mailcraft: this mailbox file is damaged", "mailbox.mailcraft: this mailbox file is damaged"),
-        (r"C:\Users\ada\AppData\Roaming\MailCraft\mailbox.mailcraft: access is denied", "mailbox.mailcraft: access is denied"),
+        (r"C:\Users\ada\AppData\Roaming\ictMail\mailbox.mailcraft: access is denied", "mailbox.mailcraft: access is denied"),
         (r"\\server\ada$\mail.mailcraft: not found", "mail.mailcraft: not found"),
         (
-            "/Users/ada/My Mail/Old mail.mailcraft: MailCraft couldn't look at the file (denied)",
-            "Old mail.mailcraft: MailCraft couldn't look at the file (denied)",
+            "/Users/ada/My Mail/Old mail.mailcraft: ictMail couldn't look at the file (denied)",
+            "Old mail.mailcraft: ictMail couldn't look at the file (denied)",
         ),
         ("cannot create /home/ada/x/key: permission denied", "cannot create key: permission denied"),
         ("couldn't move \"/home/ada/a.eml\" to \"/home/ada/b/c.eml\"", "couldn't move \"a.eml\" to \"c.eml\""),

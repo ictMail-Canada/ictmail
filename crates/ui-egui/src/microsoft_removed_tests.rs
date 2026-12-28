@@ -531,7 +531,7 @@ fn a_work_account_can_be_signed_out_everywhere_after_a_question() {
     w.get_by_label_contains("Sign out everywhere").click();
     w.run_steps(3);
     let question = super::question(w.state()).unwrap();
-    assert!(question.text.contains("not only MailCraft") && question.text.contains("owner@contoso.example"));
+    assert!(question.text.contains("not only ictMail") && question.text.contains("owner@contoso.example"));
     assert!(asked.lock().unwrap().is_empty(), "nothing before the yes");
     w.state_mut().set_dialog(None);
     w.state_mut().end_microsoft_sessions().unwrap();

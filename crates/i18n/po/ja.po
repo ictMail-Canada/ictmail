@@ -449,7 +449,7 @@ msgstr "2 年"
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "2. Open Google's App passwords page, sign in to the account you are adding, type a name such as ictMail and press Create."
-msgstr ""
+msgstr "2. Google のアプリ パスワードのページを開き、追加するアカウントでサインインして、ictMail などの名前を入力し、[作成] を押します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -466,12 +466,12 @@ msgstr "2. [接続済みのアプリと API トークン] で [アプリ パス�
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "2. Under External connections, choose Create app password (or Generate app password), type a name such as ictMail and create it."
-msgstr ""
+msgstr "2. [外部接続] で [アプリ パスワードを作成] を選び、ictMail などの名前を入力して [パスワードを生成] を押します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 msgid "2. When they have approved ictMail, come back here and sign in again."
-msgstr ""
+msgstr "2. 管理者が ictMail を承認したら、ここに戻ってもう一度サインインしてください。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -500,7 +500,7 @@ msgstr "3 か月"
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "3. Choose Generate an app-specific password, type a name such as ictMail, then copy the password and paste it here."
-msgstr ""
+msgstr "3. [App 用パスワードを生成] を選び、ictMail などの名前を入力して、パスワードをコピーし、ここに貼り付けます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -517,7 +517,7 @@ msgstr "3. {service} が表示するパスワードをコピーして、ここ�
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "3. Pick a name such as ictMail, keep access to Mail, Contacts & Calendars, press Generate password, then copy it and paste it here."
-msgstr ""
+msgstr "3. ictMail などの名前を選び、メール、連絡先、予定表へのアクセスはそのままにして、[パスワードを生成] を押し、コピーしてここに貼り付けます。"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -731,9 +731,8 @@ msgstr "日付"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-#, fuzzy
-msgid "A desktop alert for the mail this rule acts on as it arrives, while MailCraft isn't the window in front, even when the one for new mail is off in File › Options"
-msgstr "このルールが適用されるメールが届いたとき、MailCraft が最前面のウィンドウでなくても表示されるデスクトップ通知。ファイル › オプションで新着メールの通知をオフにしていても表示されます"
+msgid "A desktop alert for the mail this rule acts on as it arrives, while ictMail isn't the window in front, even when the one for new mail is off in File › Options"
+msgstr "このルールが適用されるメールが届いたとき、ictMail が最前面のウィンドウでなくても表示されるデスクトップ通知。ファイル › オプションで新着メールの通知をオフにしていても表示されます"
 
 #. interface
 #: crates/ui-egui/src/spelling.rs
@@ -882,7 +881,7 @@ msgstr "公開鍵を持たない相手へのメッセージはそのまま送信
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "A new version is downloaded in the background, kept only when ictMail's own release signature says it is ours, and installed when you restart to update or quit."
-msgstr ""
+msgstr "新しいバージョンはバックグラウンドでダウンロードされ、ictMail 自身のリリース署名で正規のものと確認できた場合のみ保持されて、更新のために再起動または終了するときにインストールされます。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/SettingsPages.kt
@@ -917,7 +916,7 @@ msgstr "A を上に"
 #. what a command says
 #: crates/engine/src/private_keys.rs
 msgid "A part of this key is RSA (a subkey for encryption, perhaps), which ictMail doesn't use by itself: keep the key in GnuPG, whose agent ictMail signs with, and leave it out of here."
-msgstr ""
+msgstr "この鍵の一部は RSA (暗号化用のサブキーなど) で、ictMail 単体では使用しません。鍵は GnuPG に保管してください。ictMail は GnuPG のエージェントで署名します。ここには追加しないでください。"
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
@@ -1024,7 +1023,7 @@ msgstr "サーバーが、予定表や連絡先があることを示さずにパ
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 msgid "A shared mailbox's automatic replies are set by whoever manages it; ictMail sets only your own account's"
-msgstr ""
+msgstr "共有メールボックスの自動応答は管理者が設定します。ictMail で設定できるのは自分のアカウントのものだけです"
 
 #. interface
 #: crates/ui-egui/src/ribbon.rs
@@ -1047,7 +1046,7 @@ msgstr "共有メールボックス。{account}のサインインで読み取り
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "A short note with the link to that page, to paste into mail or chat. ictMail sends nothing itself."
-msgstr ""
+msgstr "そのページへのリンクを添えた短いメモ。メールやチャットに貼り付けて使います。ictMail 自体は何も送信しません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -1109,11 +1108,13 @@ msgid ""
 "About\n"
 "ictMail"
 msgstr ""
+"ictMail の\n"
+"バージョン情報"
 
 #. interface, name
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/menubar.rs
 msgid "About ictMail"
-msgstr ""
+msgstr "ictMail のバージョン情報"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -1556,7 +1557,7 @@ msgstr "予定表に追加"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "Added by a newer version of ictMail: send and receive with it there"
-msgstr ""
+msgstr "新しいバージョンの ictMail で追加されました。そちらで送受信してください"
 
 #. interface
 #: crates/ui-egui/src/address_book.rs
@@ -1882,12 +1883,12 @@ msgstr "共有メールボックスからの送信を許可"
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 msgid "Allow ictMail to keep this mailbox in step with Outlook on the page that opened in your browser…"
-msgstr ""
+msgstr "ブラウザーで開いたページで、このメールボックスを Outlook と同期することを ictMail に許可…"
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
 msgid "Allow ictMail to read shared mailboxes on the page that opened in your browser…"
-msgstr ""
+msgstr "ブラウザーで開いたページで、共有メールボックスの読み取りを ictMail に許可…"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -2096,7 +2097,7 @@ msgstr "ここには暗号化されたメールボックスが保管されてい
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 msgid "An https:// or webcal:// address. Nothing is read until you press Subscribe. The calendar is listed under Other Calendars, read-only, and brought up to date from the web every hour and when you press Send/Receive; you can choose another time in File › Info. Its address is asked for over an encrypted connection, with nothing that says who you are. A private address holds a secret: it is kept like a password, in your system's credential store when you let ictMail remember sign-ins, and otherwise until you quit."
-msgstr ""
+msgstr "https:// または webcal:// のアドレス。購読を押すまで何も読み込まれません。予定表は「その他の予定表」の下に読み取り専用で表示され、Web から 1 時間ごと、および送受信を押したときに更新されます。更新の間隔はファイル › 情報で変更できます。アドレスは、ユーザーを特定する情報を含めずに、暗号化された接続で要求されます。非公開のアドレスは秘密情報を含むため、ictMail にサインインの記憶を許可している場合はシステムの資格情報ストアに、そうでない場合は終了するまで、パスワードと同様に保管されます。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -2145,7 +2146,7 @@ msgstr[0] "これと同様のリンクが他に {n} 件あります。"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 msgid "Android closed ictMail while Microsoft's page was open, so that sign-in could not be finished. Nothing was added."
-msgstr ""
+msgstr "Microsoft のページが開いている間に Android が ictMail を終了したため、そのサインインを完了できませんでした。何も追加されていません。"
 
 #. command label, interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs
@@ -2155,9 +2156,8 @@ msgstr "アニメーション"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-#, fuzzy
-msgid "Another MailCraft tab keeps the mailbox stored in this browser, or that isn't known yet: the other mailbox isn't saved here. Once this tab may, only Replace the Stored Mailbox writes it over the stored one, for good."
-msgstr "このブラウザーに保存されたメールボックスは別の MailCraft タブが管理しているか、まだ分かりません。もう一方のメールボックスはここに保存されません。このタブで可能になったときも、保存されたメールボックスを完全に上書きするのは「保存されたメールボックスを置き換え」だけです。"
+msgid "Another ictMail tab keeps the mailbox stored in this browser, or that isn't known yet: the other mailbox isn't saved here. Once this tab may, only Replace the Stored Mailbox writes it over the stored one, for good."
+msgstr "このブラウザーに保存されたメールボックスは別の ictMail タブが管理しているか、まだ分かりません。もう一方のメールボックスはここに保存されません。このタブで可能になったときも、保存されたメールボックスを完全に上書きするのは「保存されたメールボックスを置き換え」だけです。"
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
@@ -2222,7 +2222,7 @@ msgstr "その他のメール サーバー"
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 msgid "Anything still waiting to go to the server goes first: mail in the Outbox, and flags and moves made while you were offline. If ictMail can't reach the server, the switch waits until it can."
-msgstr ""
+msgstr "サーバーへの送信待ちのものが先に送信されます。送信トレイのメール、およびオフライン中に行ったフラグの設定と移動です。ictMail がサーバーに接続できない場合、接続できるまで切り替えは待機します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
@@ -2633,7 +2633,7 @@ msgstr "アカウントのサーバーに、この会議の予定表の内容を
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
 msgid "Ask the list to stop sending you its mail. ictMail asks first and says how."
-msgstr ""
+msgstr "リストにメールの送信を停止するよう依頼します。ictMail は先に確認し、方法を表示します。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -2961,7 +2961,7 @@ msgstr "{address}の自動応答を送信中です"
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
 msgid "Automatic replies are kept on the mail server, and ictMail can set them only for accounts that sign in with Microsoft and for Exchange server accounts so far: IMAP has no standard way to set them (Sieve vacation replies may come later)"
-msgstr ""
+msgstr "自動応答はメール サーバーに保存され、ictMail で設定できるのは現時点では Microsoft でサインインするアカウントと Exchange サーバー アカウントのみです。IMAP には自動応答を設定する標準の方法がありません (Sieve の休暇応答は今後対応する可能性があります)"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -3026,12 +3026,12 @@ msgstr "自動応答: {start}から{end}まで"
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgid "Automatic replies: ictMail may change them"
-msgstr ""
+msgstr "自動応答: ictMail が変更できます"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgid "Automatic replies: ictMail needs you to sign in again to read them"
-msgstr ""
+msgstr "自動応答: 読み取るには、ictMail で再度サインインする必要があります"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -3060,7 +3060,7 @@ msgstr "自動応答: 読み取り中…"
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgid "Automatic replies: your organisation doesn't let ictMail change them"
-msgstr ""
+msgstr "自動応答: 組織が ictMail による変更を許可していません"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -3071,7 +3071,7 @@ msgstr "自動セットアップ (Autodiscover)"
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "Automatic setup can't sign in to this server. Type its address in Server settings and ictMail will sign in with NTLM."
-msgstr ""
+msgstr "自動セットアップではこのサーバーにサインインできません。サーバー設定でサーバーのアドレスを入力すると、ictMail は NTLM でサインインします。"
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs/share.rs
@@ -3255,9 +3255,8 @@ msgstr "取り込む"
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
-#, fuzzy
-msgid "Bring mail from your GNOME accounts into MailCraft."
-msgstr "GNOME アカウントから MailCraft にメールを取り込みます。"
+msgid "Bring mail from your GNOME accounts into ictMail."
+msgstr "GNOME アカウントから ictMail にメールを取り込みます。"
 
 #. interface
 #: crates/ui-egui/src/recent_attachments.rs
@@ -3679,7 +3678,7 @@ msgstr "{address}のサーバーの分類項目です。変更の許可を求め
 #. interface
 #: crates/ui-egui/src/category_sync.rs
 msgid "Categories from {address}'s server. Checking whether ictMail may change them…"
-msgstr ""
+msgstr "{address}のサーバーの分類項目です。ictMail が変更できるかどうかを確認しています…"
 
 #. interface
 #: crates/ui-egui/src/category_sync.rs
@@ -3702,7 +3701,7 @@ msgstr "{address}のサーバーの分類項目です。変更する許可があ
 #. interface
 #: crates/ui-egui/src/category_sync.rs
 msgid "Categories from {address}'s server. Read-only here until ictMail can check whether it may change them"
-msgstr ""
+msgstr "{address}のサーバーの分類項目です。ictMail が変更できるかどうかを確認できるまで、ここでは読み取り専用です"
 
 #. what a command says
 #: crates/engine/src/cmd/tasks/status.rs
@@ -3737,7 +3736,7 @@ msgstr "分類項目: Outlook と同期されています"
 #. interface
 #: crates/ui-egui/src/category_sync.rs
 msgid "Categories: read-only here (ictMail may not change them)"
-msgstr ""
+msgstr "分類項目: ここでは読み取り専用です (ictMail は変更できません)"
 
 #. interface
 #: crates/ui-egui/src/category_sync.rs
@@ -3748,7 +3747,7 @@ msgstr "分類項目: ここでは読み取り専用です ({why})"
 #. interface
 #: crates/ui-egui/src/category_sync.rs
 msgid "Categories: read-only here until ictMail can check whether it may change them"
-msgstr ""
+msgstr "分類項目: ictMail が変更できるかどうかを確認できるまで、ここでは読み取り専用です"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingToolbar.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/RowActionsSheet.kt
@@ -4055,7 +4054,7 @@ msgstr "接続する前に、両方のサーバーを確認してください。
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "Check daily for new versions of ictMail, and download and install them when you quit? Only GitHub is asked; nothing about you or your mail is sent."
-msgstr ""
+msgstr "ictMail の新しいバージョンを毎日確認し、終了時にダウンロードしてインストールしますか? 問い合わせるのは GitHub のみで、ユーザーやメールに関する情報は送信されません。"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
@@ -4468,7 +4467,7 @@ msgstr "閉じて下書きとして保存"
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "Close ictMail, install the new version and start it again. Otherwise it is installed when you quit."
-msgstr ""
+msgstr "ictMail を閉じて新しいバージョンをインストールし、再起動してください。そうしない場合は、終了時にインストールされます。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingToolbar.kt
@@ -4807,7 +4806,7 @@ msgstr "部数"
 #. name
 #: crates/engine/src/sync_driver/favorites.rs
 msgid "Copies a short message with the address of Microsoft's page where an administrator of your organisation approves ictMail, once for everybody. Nothing is sent: paste it into mail or chat yourself."
-msgstr ""
+msgstr "組織の管理者が ictMail を全員分まとめて承認する Microsoft のページのアドレスを含む、短いメッセージをコピーします。何も送信されません。メールやチャットに自分で貼り付けてください。"
 
 #. command label, interface, name, ribbon
 #: crates/engine/src/cmd/format.rs crates/ui-egui/src/calendar_view.rs crates/ui-egui/src/dialogs.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/mailbox_encryption.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs crates/ui-egui/src/view_source.rs
@@ -4912,7 +4911,7 @@ msgstr "選択したアイテムを次のフォルダーにコピー:"
 #. interface
 #: crates/ui-egui/src/chrome.rs
 msgid "Copy the version, the platform and the end of ictMail's own record, to paste into a problem report. No message, address, password or token is in it, and nothing is sent."
-msgstr ""
+msgstr "バージョン、プラットフォーム、ictMail 自身の記録の末尾をコピーして、問題の報告に貼り付けられるようにします。メッセージ、アドレス、パスワード、トークンは含まれません。何も送信されません。"
 
 #. command label, interface
 #: crates/engine/src/cmd/mail.rs crates/ui-egui/src/mail_view.rs crates/ui-egui/src/ribbon.rs
@@ -5115,7 +5114,7 @@ msgstr "サーバー上の「{folder}」に「{subject}」を置けませんで�
 #. interface
 #: crates/ui-egui/src/open_shared.rs
 msgid "Couldn't reach Microsoft to open the calendar of {address}. ictMail keeps the address and tries again by itself."
-msgstr ""
+msgstr "Microsoft に接続できず、{address}の予定表を開けませんでした。ictMail はアドレスを保持し、自動的に再試行します。"
 
 #. why a mail server couldn't be used
 #: crates/net/src/push.rs crates/net/src/sync.rs
@@ -5757,7 +5756,7 @@ msgstr "デスクトップ通知"
 #. interface
 #: crates/ui-egui/src/alerts.rs
 msgid "Desktop alerts are turned off for ictMail in System Settings."
-msgstr ""
+msgstr "システム設定で、ictMail のデスクトップ通知がオフになっています。"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
@@ -6260,7 +6259,7 @@ msgstr "ダウンロードした画像"
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 msgid "Downloaded pictures and opened attachments can't be told apart by account: File › Info › Remove ictMail's data from this computer clears them."
-msgstr ""
+msgstr "ダウンロードした画像と開いた添付ファイルは、アカウントごとに区別できません。ファイル › 情報 › このコンピューターから ictMail のデータを削除 で消去できます。"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -6457,9 +6456,8 @@ msgstr "各差出人に自動応答を 1 回送信します。メッセージは
 
 #. interface
 #: crates/ui-egui/src/senders.rs
-#, fuzzy
-msgid "Each ticked sender's newest message says how: MailCraft asks first."
-msgstr "選択した送信者の最新のメッセージに方法が書かれています。MailCraft は先に確認します。"
+msgid "Each ticked sender's newest message says how: ictMail asks first."
+msgstr "選択した送信者の最新のメッセージに方法が書かれています。ictMail は先に確認します。"
 
 #. android, interface, name
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/CalendarEditor.kt crates/ui-egui/src/menubar.rs crates/ui-egui/src/people_view.rs crates/ui-egui/src/tasks_view.rs
@@ -6965,12 +6963,12 @@ msgstr "その他はすべて通常どおり開きます。"
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Everything else is gone. ictMail quits when you close this."
-msgstr ""
+msgstr "その他はすべてなくなりました。これを閉じると ictMail は終了します。"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Everything else is gone. ictMail starts again when you close this."
-msgstr ""
+msgstr "それ以外はすべて削除されました。これを閉じると、ictMail が再起動します。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -7407,7 +7405,7 @@ msgstr "指紋:"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountDialogs.kt
 msgid "Finish on Microsoft's page in your browser. ictMail is waiting."
-msgstr ""
+msgstr "ブラウザーで Microsoft のページを開いて完了してください。ictMail が待機しています。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposeHost.kt
@@ -7424,7 +7422,7 @@ msgstr "先にサインインを完了してください (ブラウザーが待�
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 msgid "Finish signing in on Microsoft's page in your browser. ictMail is waiting."
-msgstr ""
+msgstr "ブラウザーで Microsoft のページを開いてサインインを完了してください。ictMail が待機しています。"
 
 #. interface
 #: crates/ui-egui/src/credits.rs
@@ -7657,7 +7655,7 @@ msgstr "IMAP アカウント用です。Microsoft および Exchange サーバ�
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "For a mail server your organisation runs itself. ictMail looks for the server from your address, or you can type its address in Server settings. Nothing is sent until you press Connect."
-msgstr ""
+msgstr "組織が自前で運用しているメール サーバー用です。ictMail はアドレスからサーバーを探します。サーバー設定にアドレスを直接入力することもできます。[接続] を押すまで何も送信されません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -7674,7 +7672,7 @@ msgstr "別のプロバイダーのリレーなど、独自のユーザー名と
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
 msgid "For an account that signs in with Microsoft: the folders you keep under Favorites in Outlook, in the same order. They are read from the server and never changed there. Without this, the favourites you mark in ictMail are shown."
-msgstr ""
+msgstr "Microsoft でサインインするアカウント用です。Outlook の「お気に入り」に保持しているフォルダーを、同じ順序で表示します。サーバーから読み取るだけで、サーバー側は変更されません。これを使用しない場合は、ictMail で設定したお気に入りが表示されます。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
@@ -7935,9 +7933,8 @@ msgstr "組織外からです。"
 
 #. interface
 #: crates/ui-egui/src/address_book.rs
-#, fuzzy
-msgid "From the organisation's address book of {account}, held in memory while MailCraft runs and never saved: Add to Contacts keeps a copy on this computer."
-msgstr "{account}の組織のアドレス帳から取得したものです。MailCraft の実行中だけメモリに保持され、保存はされません。[連絡先に追加] を使うと、このコンピューターにコピーが残ります。"
+msgid "From the organisation's address book of {account}, held in memory while ictMail runs and never saved: Add to Contacts keeps a copy on this computer."
+msgstr "{account}の組織のアドレス帳から取得したものです。ictMail の実行中だけメモリに保持され、保存はされません。[連絡先に追加] を使うと、このコンピューターにコピーが残ります。"
 
 #. interface
 #: crates/ui-egui/src/address_book.rs
@@ -8120,12 +8117,12 @@ msgstr "GitHub のページに入る量には限りがあります。残りは�
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 msgid "GitHub's page is open: attach the diagnostics file there, then submit. ictMail sent nothing."
-msgstr ""
+msgstr "GitHub のページが開きました。診断情報のファイルを添付して送信してください。ictMail は何も送信していません。"
 
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 msgid "GitHub's page is open: check it, then submit. ictMail sent nothing."
-msgstr ""
+msgstr "GitHub のページが開きました。内容を確認して送信してください。ictMail は何も送信していません。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -8316,7 +8313,7 @@ msgstr "暗号化されずに送信されます: {names} の公開鍵が 1 つ�
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "Going back to ictMail {version} didn't happen: this version is still the one here."
-msgstr ""
+msgstr "ictMail {version}には戻りませんでした。このバージョンがそのまま使われています。"
 
 #. interface
 #: crates/ui-egui/src/ribbon.rs
@@ -8357,12 +8354,12 @@ msgstr "Google OAuth アクセス トークンは、Google の Gmail IMAP サー
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "Google blocked access to ictMail"
-msgstr ""
+msgstr "Google が ictMail へのアクセスをブロックしました"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "Google did not authorize ictMail. Your mailbox was not changed. You can retry or choose an app password."
-msgstr ""
+msgstr "Google が ictMail を承認しませんでした。メールボックスは変更されていません。再試行するか、アプリ パスワードを選択できます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -8379,7 +8376,7 @@ msgstr "Google が、変更されていないこのアカウントを確認で�
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "Google did not return to ictMail. If you saw Error 403 or Access blocked because the app is in testing, ask the developer to add you as a test user. If your organization blocked it, ask its Workspace administrator. Otherwise, retry. Mail and settings are unchanged."
-msgstr ""
+msgstr "Google から ictMail に戻りませんでした。エラー 403 や、アプリがテスト中のためアクセスがブロックされたという表示が出た場合は、開発者にテスト ユーザーとして追加してもらってください。組織によってブロックされている場合は、Workspace の管理者にお問い合わせください。それ以外の場合は再試行してください。メールと設定は変更されていません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -8573,6 +8570,15 @@ msgid ""
 "\n"
 "Thank you"
 msgstr ""
+"お世話になっております。\n"
+"\n"
+"私の職場のアカウントで ictMail を使用したいと考えています。ictMail は、私自身のコンピューターで動作するオープンソースのメールおよび予定表プログラムです。当組織では、新しいプログラムの承認は管理者のみが行えるため、組織全体に対して一度だけ承認をお願いする必要があります。Microsoft の承認ページは次のとおりです。\n"
+"\n"
+"{link}\n"
+"\n"
+"承認後、ブラウザーに「ページにアクセスできません」と表示されることがあります。これは想定された動作です。表示されるのはお使いのコンピューター上のアドレスで、そこでは何も待ち受けておらず、承認はその時点で完了しています。\n"
+"\n"
+"よろしくお願いいたします。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -8587,6 +8593,15 @@ msgid ""
 "\n"
 "Thank you"
 msgstr ""
+"お世話になっております。\n"
+"\n"
+"私の職場のアカウントで ictMail を使用したいと考えています。ictMail は、私自身のスマートフォンで動作するオープンソースのメールおよび予定表プログラムです。当組織では、新しいプログラムの承認は管理者のみが行えるため、組織全体に対して一度だけ承認をお願いする必要があります。Microsoft の承認ページは次のとおりです。\n"
+"\n"
+"{link}\n"
+"\n"
+"承認後、ブラウザーに「ページにアクセスできません」と表示されることがあります。これは想定された動作です。表示されるのはお使いのコンピューター上のアドレスで、そこでは何も待ち受けておらず、承認はその時点で完了しています。\n"
+"\n"
+"よろしくお願いいたします。"
 
 #. command label, interface, name, ribbon, ribbon location
 #: crates/engine/src/cmd/help.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/ribbon.rs
@@ -8645,7 +8660,7 @@ msgstr "詳細を非表示"
 #. interface
 #: crates/ui-egui/src/menubar.rs
 msgid "Hide ictMail"
-msgstr ""
+msgstr "ictMail を非表示"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
@@ -8840,7 +8855,7 @@ msgstr "これらのアドレスを信頼する"
 #. command label
 #: crates/ui-egui/src/lib.rs
 msgid "I'm an Administrator: Approve ictMail for My Organisation"
-msgstr ""
+msgstr "管理者です: 組織に対して ictMail を承認"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -8875,7 +8890,7 @@ msgstr "ID プロバイダー (発行者)"
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "If Google says the app is in testing, ask the developer to add your email as a test user. If your organization blocks ictMail, ask its Workspace administrator. Those pages may not return here: cancel, then retry when access is granted or use an app password if allowed."
-msgstr ""
+msgstr "Google からアプリがテスト中と表示された場合は、開発者にメール アドレスをテスト ユーザーとして追加してもらってください。組織が ictMail をブロックしている場合は、Workspace の管理者にお問い合わせください。これらのページからここに戻らない場合があります。その場合はキャンセルし、アクセスが許可されてから再試行するか、許可されていればアプリ パスワードを使用してください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -8892,7 +8907,7 @@ msgstr "別のコンピューターがこのフォルダーを共有している
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "If ictMail is still in Google's testing mode, ask its developer to add this address to the Test users list. If your organization blocked access, ask your Google Workspace administrator. Your mailbox was not changed."
-msgstr ""
+msgstr "ictMail がまだ Google のテスト モードの場合は、開発者にこのアドレスをテスト ユーザー リストに追加してもらってください。組織がアクセスをブロックしている場合は、Google Workspace の管理者にお問い合わせください。メールボックスは変更されていません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -8998,14 +9013,13 @@ msgstr "削除すると、それらにしか含まれていないものは完全
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "If you use what is there now, the mail MailCraft keeps here from now on isn't encrypted. Encrypted content beside it is left where it is."
-msgstr "今あるものを使うと、これ以降 MailCraft がここに保管するメールは暗号化されません。隣にある暗号化された内容は元の場所に残ります。"
+msgid "If you use what is there now, the mail ictMail keeps here from now on isn't encrypted. Encrypted content beside it is left where it is."
+msgstr "今あるものを使うと、これ以降 ictMail がここに保管するメールは暗号化されません。隣にある暗号化された内容は元の場所に残ります。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
-msgid "If your organization blocks MailCraft, ask its Workspace administrator. That page may not return here: cancel, then retry when access is granted or use an app password if allowed."
-msgstr "組織が MailCraft をブロックしている場合は、Workspace の管理者にお問い合わせください。このページからここに戻らない場合があります。その場合はキャンセルし、アクセスが許可されてから再試行するか、許可されていればアプリ パスワードを使用してください。"
+msgid "If your organization blocks ictMail, ask its Workspace administrator. That page may not return here: cancel, then retry when access is granted or use an app password if allowed."
+msgstr "組織が ictMail をブロックしている場合は、Workspace の管理者にお問い合わせください。このページからここに戻らない場合があります。その場合はキャンセルし、アクセスが許可されてから再試行するか、許可されていればアプリ パスワードを使用してください。"
 
 #. command label, interface
 #: crates/ui-egui/src/lib.rs crates/ui-egui/src/spelling.rs crates/ui-egui/src/spelling_dialog.rs
@@ -9251,7 +9265,7 @@ msgstr "{what}をインポートしました。{count} 件で停止しました:
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "Imported: ictMail keeps it in the system's credential store, still protected by its passphrase."
-msgstr ""
+msgstr "インポート済み: ictMail がシステムの資格情報ストアに保管し、パスフレーズで引き続き保護されます。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -9621,9 +9635,8 @@ msgstr "開けませんでした。鍵では開けないか、破損していま
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "It doesn't protect the mailbox while you are signed in to this computer. Messages you export or save, attachments you open and MailCraft's settings aren't encrypted. An older MailCraft can't open the mailbox. Search builds its index anew at each start."
-msgstr "このコンピューターにサインインしている間は、メールボックスは保護されません。エクスポートまたは保存したメッセージ、開いた添付ファイル、MailCraft の設定は暗号化されません。古いバージョンの MailCraft ではこのメールボックスを開けません。検索の索引は起動のたびに作り直されます。"
+msgid "It doesn't protect the mailbox while you are signed in to this computer. Messages you export or save, attachments you open and ictMail's settings aren't encrypted. An older ictMail can't open the mailbox. Search builds its index anew at each start."
+msgstr "このコンピューターにサインインしている間は、メールボックスは保護されません。エクスポートまたは保存したメッセージ、開いた添付ファイル、ictMail の設定は暗号化されません。古いバージョンの ictMail ではこのメールボックスを開けません。検索の索引は起動のたびに作り直されます。"
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
@@ -9634,7 +9647,7 @@ msgstr "次回の送受信時に、アイテムを iCalendar ファイルとし�
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "It goes to the server once ictMail may change the server's rules (File › Info › Ask again); until then it runs on this computer, while ictMail is open."
-msgstr ""
+msgstr "ictMail がサーバーのルールを変更できるようになると (ファイル › 情報 › アクセス許可を求める)、サーバーに送られます。それまでは、ictMail を開いている間、このコンピューター上で実行されます。"
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -9651,13 +9664,12 @@ msgstr "更新トークンを発行しないため、サインインの有効期
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "It is an identifier, not a secret. ictMail keeps it in its settings (File › Options)."
-msgstr ""
+msgstr "これは識別子であり、秘密情報ではありません。ictMail は設定 (ファイル › オプション) に保存します。"
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
-#, fuzzy
-msgid "It is compressed with bzip2, which MailCraft can't open yet."
-msgstr "bzip2 で圧縮されています。MailCraft はまだこれを開けません。"
+msgid "It is compressed with bzip2, which ictMail can't open yet."
+msgstr "bzip2 で圧縮されています。ictMail はまだこれを開けません。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
@@ -9667,9 +9679,8 @@ msgstr "このインポートの間だけメモリに保持し、書き込まれ
 
 #. interface
 #: crates/ui-egui/src/digital_signatures.rs
-#, fuzzy
-msgid "It is held in memory until MailCraft closes, and never saved. Send Again sends a message that waits for it; an Encrypted message is opened again at once."
-msgstr "MailCraft を閉じるまでメモリに保持され、保存されることはありません。再送信は、これを待っているメッセージを送信します。暗号化されたメッセージはすぐにもう一度開かれます。"
+msgid "It is held in memory until ictMail closes, and never saved. Send Again sends a message that waits for it; an Encrypted message is opened again at once."
+msgstr "ictMail を閉じるまでメモリに保持され、保存されることはありません。再送信は、これを待っているメッセージを送信します。暗号化されたメッセージはすぐにもう一度開かれます。"
 
 #. what a command says
 #: crates/engine/src/cmd/people_merge.rs
@@ -9716,7 +9727,7 @@ msgstr "メール サーバーからも削除され、元に戻すことはで�
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "It is the same for an installed and a portable copy. ictMail quits afterwards."
-msgstr ""
+msgstr "インストール版でもポータブル版でも同じです。完了後に ictMail は終了します。"
 
 #. interface
 #: crates/ui-egui/src/digital_signatures.rs
@@ -9733,17 +9744,17 @@ msgstr "選択するまで開かれません。選択するか、開くを押し
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "It runs on this computer, while ictMail is open."
-msgstr ""
+msgstr "ictMail を開いている間、このコンピューター上で実行されます。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "It runs there whether ictMail is open or not, and shows in Outlook on the web and on your phone."
-msgstr ""
+msgstr "ictMail を開いているかどうかにかかわらずサーバー上で実行され、Outlook on the web とスマートフォンにも表示されます。"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
 msgid "It uses an algorithm ictMail doesn't know."
-msgstr ""
+msgstr "ictMail が認識できないアルゴリズムを使用しています。"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
@@ -9759,9 +9770,8 @@ msgstr "このアカウントで To Do が許可されるまで、このコン�
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
-#, fuzzy
-msgid "It was downloaded before MailCraft kept the bytes it came as: Check Again downloads them."
-msgstr "MailCraft が届いたときのバイトを保持するようになる前にダウンロードされました。再確認でダウンロードします。"
+msgid "It was downloaded before ictMail kept the bytes it came as: Check Again downloads them."
+msgstr "ictMail が届いたときのバイトを保持するようになる前にダウンロードされました。再確認でダウンロードします。"
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
@@ -10019,7 +10029,7 @@ msgstr "ダウンロードした画像をこのコンピューターに保持す
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "Keep ictMail running for mail and reminders when you close its window. Click its icon beside the clock to show it again, or choose Quit from the icon's menu. If no system tray is available, closing exits ictMail."
-msgstr ""
+msgstr "ウィンドウを閉じても、メールとアラームのために ictMail を実行したままにします。再び表示するには、時計の横にあるアイコンをクリックします。終了するには、アイコンのメニューから [終了] を選択します。システム トレイが使用できない場合は、閉じると ictMail が終了します。"
 
 #. command label, interface
 #: crates/ui-egui/src/lib.rs crates/ui-egui/src/server_sync.rs
@@ -10072,12 +10082,12 @@ msgstr "この連絡先の保存先"
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "Keep this rule on an account's server: choose which. It then runs there whether ictMail is open or not, for that account's mail"
-msgstr ""
+msgstr "このルールをアカウントのサーバーに保持します。対象のアカウントを選択してください。ictMail を開いているかどうかにかかわらず、そのアカウントのメールに対してサーバー上で実行されます"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "Keep this rule on the server of {address}: it then runs there whether ictMail is open or not, for that account's mail"
-msgstr ""
+msgstr "このルールを{address}のサーバーに保持します。ictMail を開いているかどうかにかかわらず、そのアカウントのメールに対してサーバー上で実行されます"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
@@ -10094,7 +10104,7 @@ msgstr "今後はこのウィンドウのメールボックスを代わりにこ
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 msgid "Keep waiting, and the switch goes ahead by itself once ictMail can reach the server. Or switch without them, if the server can't be reached any more (for example, your organisation has turned IMAP off):"
-msgstr ""
+msgstr "待機を続けると、ictMail がサーバーに接続できるようになった時点で自動的に切り替わります。サーバーに接続できなくなった場合 (たとえば、組織が IMAP を無効にした場合) は、それらを使わずに切り替えることもできます:"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -10146,7 +10156,7 @@ msgstr "保存先"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "Kept in the system's credential store, never in the mailbox or its settings. Without it you sign in again each time ictMail starts."
-msgstr ""
+msgstr "システムの資格情報ストアに保管され、メールボックスや設定には保存されません。これがない場合は、ictMail の起動のたびにサインインし直す必要があります。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -10703,7 +10713,7 @@ msgstr "コントリビューターによって作成:"
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "Made in another program or on the web, with parts ictMail can't show"
-msgstr ""
+msgstr "別のプログラムまたは Web で作成されたもので、ictMail で表示できない部分があります"
 
 #. android, command label, interface, name, ribbon location
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MainActivity.kt apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt crates/engine/src/cmd/compose.rs crates/engine/src/cmd/graph_send.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/send_later.rs crates/engine/src/cmd/view.rs crates/engine/src/session.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/start_view.rs
@@ -10720,7 +10730,7 @@ msgstr "このデバイスに保持するメール"
 #. interface
 #: crates/ui-egui/src/close_to_tray.rs
 msgid "Mail and reminders will keep running. To bring the window back, click ictMail's system tray icon and choose Show ictMail. On Windows, the icon may be under the arrow for hidden icons beside the clock. On macOS, use the menu-bar icon or click ictMail in the Dock. Choose Quit ictMail from the icon's menu to exit."
-msgstr ""
+msgstr "メールとアラームは引き続き動作します。ウィンドウを元に戻すには、ictMail のシステム トレイ アイコンをクリックし、[ictMail を表示] を選択してください。Windows では、アイコンが時計の横の非表示アイコンの矢印の下にある場合があります。macOS では、メニュー バーのアイコンを使うか、Dock の ictMail をクリックしてください。終了するには、アイコンのメニューから [ictMail を終了] を選択します。"
 
 #. what a command says
 #: crates/engine/src/io.rs
@@ -10904,99 +10914,8 @@ msgstr "メール、予定表、連絡先、タスクを Rust でゼロから開
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Mail, or the module that was open when MailCraft was closed: Mail, Calendar, People or Tasks."
-msgstr "メール、または MailCraft を閉じたときに開いていたモジュール (メール、予定表、連絡先、タスク)。"
-
-#. what a command says
-#: crates/engine/src/sync_driver/free_busy.rs
-#, fuzzy
-msgid "MailCraft can't ask the server that keeps this calendar when other people are busy: only your own calendar is shown."
-msgstr "MailCraft は、この予定表を保存しているサーバーに他のユーザーの空き時間情報を問い合わせできないため、自分の予定表のみが表示されます。"
-
-#. interface
-#: crates/ui-egui/src/attachment_open.rs
-#, fuzzy
-msgid "MailCraft can't open {name} because of its file type."
-msgstr "{name}は MailCraft で開けない種類のファイルです。"
-
-#. interface
-#: crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "MailCraft doesn't have the account's mail password yet: Send/Receive asks for it. Or tick the box above and type it here."
-msgstr "MailCraft はまだアカウントのメール用パスワードを持っていません。送受信で入力を求められます。または、上のチェックボックスをオンにして、ここに入力してください。"
-
-#. interface
-#: crates/ui-egui/src/microsoft_removed.rs
-#, fuzzy
-msgid "MailCraft has forgotten the sign-in of {address} on this computer. Microsoft keeps it until it expires; to end it now, remove MailCraft's access on Microsoft's page."
-msgstr "MailCraft はこのコンピューター上の {address} のサインインを消去しました。Microsoft では有効期限が切れるまで残ります。今すぐ終了するには、Microsoft のページで MailCraft のアクセスを削除してください。"
-
-#. what a command says
-#: crates/engine/src/cmd/dav_contacts_up.rs
-#, fuzzy
-msgid "MailCraft has no copy of this contact's card as its server sent it, so a change could lose something of it"
-msgstr "この連絡先のカードをサーバーが送ったままの形で保存していないため、変更すると一部が失われるおそれがあります"
-
-#. what a command says
-#: crates/engine/src/cmd/rules.rs
-#, fuzzy
-msgid "MailCraft hasn't read this rule from the server yet: change it after the next Send/Receive"
-msgstr "MailCraft はまだこのルールをサーバーから読み込んでいません: 次の送受信の後で変更してください"
-
-#. interface
-#: crates/ui-egui/src/dav_job.rs
-#, fuzzy
-msgid "MailCraft holds as much from the calendar server of {account} as it can: some calendars or events were left out."
-msgstr "MailCraft は {account}の予定表サーバーから保持できる分だけを保持しています。一部の予定表またはイベントは含まれていません。"
-
-#. interface
-#: crates/ui-egui/src/dav_contacts_job.rs
-#, fuzzy
-msgid "MailCraft holds as much from the contacts server of {account} as it can: some contacts were left out."
-msgstr "MailCraft は {account}の連絡先サーバーから保持できる分だけを保持しています。一部の連絡先は含まれていません。"
-
-#. interface
-#: crates/ui-egui/src/dav_password_ask.rs
-#, fuzzy
-msgid "MailCraft is still removing the old password for this server. Try OK again in a moment."
-msgstr "MailCraft はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 OK を押してください。"
-
-#. interface
-#: crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "MailCraft is still removing the old password for this server. Try Save again in a moment."
-msgstr "MailCraft はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 保存 を押してください。"
-
-#. interface
-#: crates/ui-egui/src/dav_password_ask.rs crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "MailCraft keeps it in memory until you close the app. It is never written to disk."
-msgstr "MailCraft は、アプリを閉じるまでメモリに保持します。ディスクには書き込まれません。"
-
-#. interface
-#: crates/ui-egui/src/lib.rs
-#, fuzzy
-msgid "MailCraft no longer keeps track of these sign-ins. They may still be in the system's credential store, in entries named MailCraft."
-msgstr "MailCraft はこれらのサインインを追跡しなくなりました。システムの資格情報ストアの MailCraft という名前の項目にまだ残っている可能性があります。"
-
-#. interface
-#: crates/ui-egui/src/security.rs
-#, fuzzy
-msgid "MailCraft no longer keeps track of this key. It may still be in the system's credential store, in an entry named MailCraft."
-msgstr "MailCraft はこの鍵を追跡しなくなりました。システムの資格情報ストアの MailCraft という名前の項目にまだ残っている可能性があります。"
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-#, fuzzy
-msgid "MailCraft's data"
-msgstr "MailCraft のデータ"
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs crates/ui-egui/src/lib.rs
-#, fuzzy
-msgid "MailCraft's data is being removed"
-msgstr "MailCraft のデータを削除しています"
+msgid "Mail, or the module that was open when ictMail was closed: Mail, Calendar, People or Tasks."
+msgstr "メール、または ictMail を閉じたときに開いていたモジュール (メール、予定表、連絡先、タスク)。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs crates/ui-egui/src/folder_properties.rs crates/ui-egui/src/nav.rs
@@ -11084,8 +11003,7 @@ msgstr "GNOME オンライン アカウントによる管理 · IMAP および S
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
-#, fuzzy
-msgid "Managed by MailCraft"
+msgid "Managed by ictMail"
 msgstr "メールクラフトによって管理されています"
 
 #. android
@@ -11438,7 +11356,7 @@ msgstr "Microsoft 365"
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "Microsoft 365 mail is added as a Microsoft account: you sign in on Microsoft's own page in your browser, and ictMail never sees your password."
-msgstr ""
+msgstr "Microsoft 365 のメールは Microsoft アカウントとして追加します。ブラウザーで Microsoft 自身のページからサインインするため、ictMail がパスワードを知ることはありません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -11478,14 +11396,13 @@ msgstr "Microsoft からこのアカウントの有効なメール認可が返�
 
 #. interface
 #: crates/ui-egui/src/smtp_permission.rs
-#, fuzzy
-msgid "Microsoft didn't allow MailCraft to send this account's mail: it waits in the Outbox"
-msgstr "Microsoft は MailCraft にこのアカウントのメールの送信を許可しませんでした: 送信トレイで待機しています"
+msgid "Microsoft didn't allow ictMail to send this account's mail: it waits in the Outbox"
+msgstr "Microsoft は ictMail にこのアカウントのメールの送信を許可しませんでした: 送信トレイで待機しています"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 msgid "Microsoft doesn't let ictMail keep this mailbox in step with Outlook"
-msgstr ""
+msgstr "Microsoft は ictMail がこのメールボックスを Outlook と同期することを許可していません"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -11598,7 +11515,7 @@ msgstr "Microsoft がサインインを受け付けなくなりました。自�
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "Microsoft only lets a registered application show its sign-in page, and this build of ictMail has no registration of its own yet."
-msgstr ""
+msgstr "Microsoft では、登録済みのアプリケーションだけがサインイン ページを表示できますが、この ictMail のビルドにはまだ独自の登録がありません。"
 
 #. interface
 #: crates/ui-egui/src/server_search.rs
@@ -12130,7 +12047,7 @@ msgstr "自分のアドレスが宛先に含まれていない"
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "My organisation has to approve ictMail first: what to do"
-msgstr ""
+msgstr "組織が先に ictMail を承認する必要があります: 対処方法"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -13388,15 +13305,13 @@ msgstr "まだどこにも保存されていません: 「開く/エクスポー
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-#, fuzzy
-msgid "Not kept in this browser yet: checking whether another MailCraft tab keeps the mailbox stored here. Nothing is saved until that is known; if it takes long, keep your work as a file with Open & Export."
-msgstr "まだこのブラウザーに保存されていません。別の MailCraft タブがここに保存されたメールボックスを管理しているか確認しています。確認できるまで何も保存しません。時間がかかる場合は「開く/エクスポート」で作業をファイルに保存してください。"
+msgid "Not kept in this browser yet: checking whether another ictMail tab keeps the mailbox stored here. Nothing is saved until that is known; if it takes long, keep your work as a file with Open & Export."
+msgstr "まだこのブラウザーに保存されていません。別の ictMail タブがここに保存されたメールボックスを管理しているか確認しています。確認できるまで何も保存しません。時間がかかる場合は「開く/エクスポート」で作業をファイルに保存してください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-#, fuzzy
-msgid "Not kept in this browser: another MailCraft tab keeps the mailbox stored here. Close that tab: this one then keeps it (or says if it changed meanwhile). Until then, keep your work as a file with Open & Export."
-msgstr "このブラウザーに保存されていません。別の MailCraft タブがここに保存されたメールボックスを管理しています。そのタブを閉じると、このタブが管理します (その間に変更されていれば、そう表示します)。それまでは「開く/エクスポート」で作業をファイルに保存してください。"
+msgid "Not kept in this browser: another ictMail tab keeps the mailbox stored here. Close that tab: this one then keeps it (or says if it changed meanwhile). Until then, keep your work as a file with Open & Export."
+msgstr "このブラウザーに保存されていません。別の ictMail タブがここに保存されたメールボックスを管理しています。そのタブを閉じると、このタブが管理します (その間に変更されていれば、そう表示します)。それまでは「開く/エクスポート」で作業をファイルに保存してください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
@@ -13406,9 +13321,8 @@ msgstr "このブラウザーに保存されていません。ここに保存さ
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-#, fuzzy
-msgid "Not kept in this browser: the mailbox stored here isn't the one in this window (another MailCraft tab saved it, or another mailbox was opened here). Reload this page to see the stored one, keep this one as a file with Open & Export, or choose Replace the Stored Mailbox (File › Info)."
-msgstr "このブラウザーに保存されていません。ここに保存されたメールボックスはこのウィンドウのものではありません (別の MailCraft タブが保存したか、ここで別のメールボックスを開きました)。保存されたものを見るにはページを再読み込みし、このメールボックスは「開く/エクスポート」でファイルに保存するか、「保存されたメールボックスを置き換え」(ファイル › 情報) を選んでください。"
+msgid "Not kept in this browser: the mailbox stored here isn't the one in this window (another ictMail tab saved it, or another mailbox was opened here). Reload this page to see the stored one, keep this one as a file with Open & Export, or choose Replace the Stored Mailbox (File › Info)."
+msgstr "このブラウザーに保存されていません。ここに保存されたメールボックスはこのウィンドウのものではありません (別の ictMail タブが保存したか、ここで別のメールボックスを開きました)。保存されたものを見るにはページを再読み込みし、このメールボックスは「開く/エクスポート」でファイルに保存するか、「保存されたメールボックスを置き換え」(ファイル › 情報) を選んでください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
@@ -13437,7 +13351,7 @@ msgstr "あとで"
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "Not now: it is installed when you quit ictMail."
-msgstr ""
+msgstr "あとで: ictMail の終了時にインストールされます。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -13573,15 +13487,13 @@ msgstr "ここではこのブラウザーのストレージに何も保存され
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-#, fuzzy
-msgid "Nothing is replaced while another MailCraft tab keeps the mailbox stored here. Close that tab first."
-msgstr "別の MailCraft タブがここに保存されたメールボックスを管理している間は、何も置き換えません。先にそのタブを閉じてください。"
+msgid "Nothing is replaced while another ictMail tab keeps the mailbox stored here. Close that tab first."
+msgstr "別の ictMail タブがここに保存されたメールボックスを管理している間は、何も置き換えません。先にそのタブを閉じてください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-#, fuzzy
-msgid "Nothing is replaced while the page checks whether another MailCraft tab keeps the mailbox stored here. Try again in a moment."
-msgstr "別の MailCraft タブがここに保存されたメールボックスを管理しているか確認している間は、何も置き換えません。少し待ってからもう一度お試しください。"
+msgid "Nothing is replaced while the page checks whether another ictMail tab keeps the mailbox stored here. Try again in a moment."
+msgstr "別の ictMail タブがここに保存されたメールボックスを管理しているか確認している間は、何も置き換えません。少し待ってからもう一度お試しください。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
@@ -13874,7 +13786,7 @@ msgstr "日付:"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "On Wayland, restart ictMail after enabling this option. A reachable X11/XWayland server and a system tray are required."
-msgstr ""
+msgstr "Wayland では、このオプションを有効にしたあとに ictMail を再起動してください。利用可能な X11/XWayland サーバーとシステム トレイが必要です。"
 
 #. what a command says
 #: crates/engine/src/cmd/remote.rs
@@ -13998,9 +13910,8 @@ msgstr "一度成功すると、次回のためにシステムの資格情報ス
 
 #. interface
 #: crates/ui-egui/src/dav_password_ask.rs crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "Once the server has taken it, MailCraft keeps it in your system's credential store, as File › Options lets it."
-msgstr "サーバーが受け入れると、MailCraft はファイル › オプションの設定に従って、システムの資格情報ストアに保存します。"
+msgid "Once the server has taken it, ictMail keeps it in your system's credential store, as File › Options lets it."
+msgstr "サーバーが受け入れると、ictMail はファイル › オプションの設定に従って、システムの資格情報ストアに保存します。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs
@@ -14246,7 +14157,7 @@ msgstr "要求したときのみ"
 #. interface
 #: crates/ui-egui/src/alerts.rs
 msgid "Only while ictMail isn't the window in front, and only for the Inboxes of your own accounts."
-msgstr ""
+msgstr "ictMail が最前面のウィンドウでないときのみ、自分のアカウントの受信トレイが対象です。"
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
@@ -14411,7 +14322,7 @@ msgstr "イベントを開く"
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Open ictMail's data folder"
-msgstr ""
+msgstr "ictMail のデータ フォルダーを開く"
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -14590,7 +14501,7 @@ msgstr "鍵で開きました。内容はメモリ内にのみ保持され、保
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 msgid "Opened with {owner}'s sign-in. It needs Full Access to the mailbox, which your organisation's administrator gives. Microsoft asks you once to let ictMail read and change shared mailboxes. What you change in it goes to it. Mail you write in it is from its address, and sending as it needs Send As or Send on Behalf permission: Microsoft asks you once more at your first send."
-msgstr ""
+msgstr "{owner}のサインインで開きました。メールボックスへのフル アクセス権が必要で、組織の管理者が付与します。ictMail に共有メールボックスの読み取りと変更を許可するよう、Microsoft から 1 回確認があります。メールボックス内で行った変更はそのメールボックスに反映されます。そこで書いたメールはそのアドレスからの送信になり、そのアドレスとして送信するには「代理で送信」または「差出人として送信」の権限が必要です。最初の送信時に、Microsoft からもう 1 回確認があります。"
 
 #. interface
 #: crates/ui-egui/src/printing.rs
@@ -14649,7 +14560,7 @@ msgstr "GitHub のページをブラウザーで開き、入力済みの状態�
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "Opens Microsoft's approval page in your browser. Sign in there with an administrator account and accept; ictMail carries on by itself."
-msgstr ""
+msgstr "Microsoft の承認ページをブラウザーで開きます。そこで管理者アカウントでサインインして承認すると、ictMail が自動的に続行します。"
 
 #. interface
 #: crates/ui-egui/src/printing.rs
@@ -14822,7 +14733,7 @@ msgstr "Outlook のお気に入り"
 #. interface
 #: crates/ui-egui/src
 msgid "Outlook's Favorites are now read through Microsoft Graph. To show ictMail's own instead, turn them off in File › Options."
-msgstr ""
+msgstr "Outlook のお気に入りは、Microsoft Graph 経由で読み取るようになりました。ictMail 独自のお気に入りを表示するには、ファイル › オプションでオフにしてください。"
 
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs
@@ -14833,7 +14744,7 @@ msgstr "Outlook のお気に入りは、ファイル › オプションでオ�
 #. interface
 #: crates/ui-egui/src/nav.rs
 msgid "Outlook's Favorites can't be shown for this account, so the ones kept in ictMail are. File › Options can ask again."
-msgstr ""
+msgstr "このアカウントでは Outlook のお気に入りを表示できないため、ictMail に保存されているものを表示しています。ファイル › オプションから再度取得できます。"
 
 #. name
 #: crates/ui-egui/src/account_setup.rs
@@ -14844,7 +14755,7 @@ msgstr "Outlook.com"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 msgid "Outlook.com, Hotmail, and Microsoft 365 work or school accounts. You sign in on Microsoft's own page in your browser, so ictMail never sees your password."
-msgstr ""
+msgstr "Outlook.com、Hotmail、Microsoft 365 の職場または学校アカウント。サインインはブラウザー上の Microsoft 自身のページで行うため、ictMail がパスワードを知ることはありません。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -14980,9 +14891,8 @@ msgstr "メールボックス ファイルの一部が破損していたため�
 
 #. interface
 #: crates/ui-egui/src/private_settings.rs
-#, fuzzy
-msgid "Part of the settings can't be read yet, so sign-ins remembered for other mailboxes may still be in the credential store. MailCraft removes them once it can read which they are."
-msgstr "設定の一部をまだ読み取れないため、ほかのメールボックス用に記憶されたサインイン情報が資格情報ストアに残っている可能性があります。どれであるかを読み取れるようになったら、MailCraft が削除します。"
+msgid "Part of the settings can't be read yet, so sign-ins remembered for other mailboxes may still be in the credential store. ictMail removes them once it can read which they are."
+msgstr "設定の一部をまだ読み取れないため、ほかのメールボックス用に記憶されたサインイン情報が資格情報ストアに残っている可能性があります。どれであるかを読み取れるようになったら、ictMail が削除します。"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
@@ -15686,7 +15596,7 @@ msgstr "クイック アクセス"
 #. interface
 #: crates/ui-egui/src/menubar.rs
 msgid "Quit ictMail"
-msgstr ""
+msgstr "ictMail の終了"
 
 #. command label
 #: crates/engine/src/cmd/followup.rs
@@ -15751,7 +15661,7 @@ msgstr "Outlook からお気に入りを今すぐ再取得する"
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 msgid "Read with {owner}'s sign-in, for as long as you keep it: the person has to have shared their calendar with you. It is kept on this computer only: it won't appear in Outlook or on your other devices. Microsoft asks you once to let ictMail read other people's calendars."
-msgstr ""
+msgstr "{owner}のサインインで、保持している間は読み取ります。相手から予定表が共有されている必要があります。このコンピューター上のみに保存され、Outlook や他のデバイスには表示されません。他の人の予定表の読み取りを ictMail に許可するよう、Microsoft から 1 回確認があります。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Navigation.kt
@@ -16151,18 +16061,6 @@ msgstr "インポートした重複の削除"
 msgid "Remove Link"
 msgstr "リンクの削除"
 
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-#, fuzzy
-msgid "Remove MailCraft's Data"
-msgstr "MailCraft のデータの削除"
-
-#. interface
-#: crates/ui-egui/src/data_removal.rs
-#, fuzzy
-msgid "Remove MailCraft's data from this browser…"
-msgstr "このブラウザーから MailCraft のデータを削除…"
-
 #. command label
 #: crates/engine/src/cmd/offline.rs
 #, fuzzy
@@ -16302,17 +16200,22 @@ msgstr "信頼できる差出人または受信拒否リストから削除"
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Remove ictMail's Data"
-msgstr ""
+msgstr "ictMail のデータの削除"
 
 #. command label
 #: crates/ui-egui/src/lib.rs
 msgid "Remove ictMail's Data from This Computer"
-msgstr ""
+msgstr "このコンピューター上の ictMail のデータの削除"
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs
+msgid "Remove ictMail's data from this browser…"
+msgstr "このブラウザーから ictMail のデータを削除…"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Remove ictMail's data from this computer…"
-msgstr ""
+msgstr "このコンピューター上の ictMail のデータの削除…"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
@@ -16389,7 +16292,7 @@ msgstr "この例外を削除"
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "Remove your {format} key for {who} from this computer? It is deleted from the system's credential store, and ictMail can't sign with it any more. Keep a copy of the file if you may need it again."
-msgstr ""
+msgstr "このコンピューターから{who}の{format}鍵を削除しますか? 鍵はシステムの資格情報ストアから削除され、ictMail では署名できなくなります。再び必要になる可能性がある場合は、ファイルのコピーを保管しておいてください。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
@@ -16406,7 +16309,7 @@ msgstr "このスマートフォンに保存されているメール、予定表
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Removing ictMail's data isn't available here"
-msgstr ""
+msgstr "ここでは ictMail のデータを削除できません"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -16979,12 +16882,12 @@ msgstr "ルールを今すぐ実行"
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "Run by ictMail as mail arrives, while it is open"
-msgstr ""
+msgstr "ictMail が開いている間、メールの受信時に ictMail が実行"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "Run by the server as mail arrives, whether ictMail is open or not"
-msgstr ""
+msgstr "ictMail が開いているかどうかにかかわらず、メールの受信時にサーバーが実行"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -17210,9 +17113,8 @@ msgstr "iCalendar として保存…"
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "Save doesn't keep what was found on {hosts}: MailCraft didn't ask you about it. Type its address to use it."
-msgstr "{hosts} で見つかったものは保存されません。MailCraft はそれについて確認していません。使うにはそのアドレスを入力してください。"
+msgid "Save doesn't keep what was found on {hosts}: ictMail didn't ask you about it. Type its address to use it."
+msgstr "{hosts} で見つかったものは保存されません。ictMail はそれについて確認していません。使うにはそのアドレスを入力してください。"
 
 #. interface
 #: crates/ui-egui/src/compose.rs
@@ -17339,9 +17241,8 @@ msgstr "切り替える前にメールボックスのコピーを保存してい
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "Saving sends nothing itself. MailCraft then reads the servers on its own."
-msgstr "保存するだけでは何も送信されません。その後、MailCraft が自動でサーバーを読み取ります。"
+msgid "Saving sends nothing itself. ictMail then reads the servers on its own."
+msgstr "保存するだけでは何も送信されません。その後、ictMail が自動でサーバーを読み取ります。"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -17394,7 +17295,7 @@ msgstr "問題の内容を記述してください。[レポートを送信] を
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 msgid "Say what went wrong. ictMail sends nothing by itself: you check the report and send it."
-msgstr ""
+msgstr "問題の内容を記述してください。ictMail が自動で送信することはありません。レポートを確認してから送信してください。"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -17429,7 +17330,7 @@ msgstr "エージェントに依頼した内容である場合にのみ「はい
 #. name
 #: crates/engine/src/sync_driver/favorites.rs
 msgid "Says what you and your organisation's administrator can do, and lets an administrator approve ictMail on Microsoft's page from here."
-msgstr ""
+msgstr "ユーザーと組織の管理者にできることを表示します。管理者はここから Microsoft のページで ictMail を承認できます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -18208,7 +18109,7 @@ msgstr "送信しています…"
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 msgid "Sends the report to the ictMail team, as this window shows it."
-msgstr ""
+msgstr "このウィンドウに表示されている内容のまま、ictMail チームにレポートを送信します。"
 
 #. name
 #: crates/ui-egui/src/forms.rs
@@ -18261,7 +18162,7 @@ msgstr "宛先"
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 msgid "Sent to the ictMail team privately. If it's a real problem we may make it public on GitHub, with what you wrote and the diagnostics, so we can track it. Leave out anything private."
-msgstr ""
+msgstr "ictMail チームに非公開で送信しました。実際の問題であれば、追跡のために、記入内容と診断情報とともに GitHub で公開する場合があります。個人的な内容は含めないでください。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -18748,7 +18649,7 @@ msgstr "宛先を一部だけ表示"
 #. interface
 #: crates/ui-egui/src/menubar.rs
 msgid "Show ictMail"
-msgstr ""
+msgstr "ictMail の表示"
 
 #. command label
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -18969,7 +18870,7 @@ msgstr "メールボックスと設定が保存されている{path}をファイ
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Shows {path}, which holds the mailbox open now, in your file manager. ictMail's settings are in a folder of their own."
-msgstr ""
+msgstr "現在開いているメールボックスが保存されている{path}をファイル マネージャーで表示します。ictMail の設定は別のフォルダーに保存されています。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -19049,9 +18950,8 @@ msgstr "先に再サインインしてください"
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
-#, fuzzy
-msgid "Sign in again to create a separate account in MailCraft."
-msgstr "再度サインインして、MailCraft に別のアカウントを作成します。"
+msgid "Sign in again to create a separate account in ictMail."
+msgstr "再度サインインして、ictMail に別のアカウントを作成します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -19086,27 +18986,27 @@ msgstr "ブラウザーで開いたページでサインインしてください
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "Sign in once more to let ictMail read and change your mail, send, and show your calendar and contacts through Microsoft."
-msgstr ""
+msgstr "ictMail が Microsoft 経由でメールの読み取りと変更、送信、予定表と連絡先の表示を行えるよう、もう一度サインインしてください。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "Sign in once more to let ictMail send through Microsoft and show your calendar and contacts. Mail works without it."
-msgstr ""
+msgstr "ictMail が Microsoft 経由で送信し、予定表と連絡先を表示できるよう、もう一度サインインしてください。メールはそのまま使えます。"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
 msgid "Sign in once more, so that ictMail may read the categories and the working hours your mailbox has. Your calendar works as it is."
-msgstr ""
+msgstr "ictMail がメールボックスの分類項目と稼働時間を読み取れるよう、もう一度サインインしてください。予定表はそのまま使えます。"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
 msgid "Sign in once more, so that ictMail may show and change your calendar"
-msgstr ""
+msgstr "ictMail が予定表を表示・変更できるよう、もう一度サインインしてください"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "Sign in securely with Google in your browser. Your Google password is never entered in ictMail."
-msgstr ""
+msgstr "ブラウザーで Google に安全にサインインします。Google のパスワードを ictMail に入力することはありません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -19153,7 +19053,7 @@ msgstr "Microsoft でサインイン"
 #. interface
 #: crates/ui-egui/src/favorites_sync.rs crates/ui-egui/src/nav.rs
 msgid "Sign in with Microsoft once more to let ictMail read the folders you keep under Favorites in Outlook. They are only read, never changed, and everything else stays as it is."
-msgstr ""
+msgstr "ictMail が Outlook のお気に入りに入れているフォルダーを読み取れるよう、Microsoft でもう一度サインインしてください。読み取るだけで変更はなく、それ以外はそのままです。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -19277,7 +19177,7 @@ msgstr "サインイン名"
 #. interface
 #: crates/ui-egui/src/lib.rs
 msgid "Signed in, but Microsoft still won't let ictMail read the mail of {account}. Try Send/Receive again later."
-msgstr ""
+msgstr "サインインしましたが、Microsoft は ictMail による{account}のメールの読み取りを引き続き許可していません。後でもう一度送受信を試してください。"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -19510,12 +19410,12 @@ msgstr "一部のメッセージをドラッグで書き出せませんでした
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Some of it is still there, as listed above. ictMail quits when you close this."
-msgstr ""
+msgstr "一部は上記のとおりまだ残っています。これを閉じると ictMail が終了します。"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Some of it is still there, as listed above. ictMail starts again when you close this."
-msgstr ""
+msgstr "上に示したとおり、一部がまだ残っています。これを閉じると、ictMail が再起動します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ComposerScreen.kt
@@ -19549,9 +19449,8 @@ msgstr "このメッセージの画像の一部は、暗号化された接続で
 
 #. interface
 #: crates/ui-egui/src/private_settings.rs
-#, fuzzy
-msgid "Some of your settings (such as remembered senders and recent files) can't be read: their key isn't in this computer's credential store. MailCraft keeps them, and they come back when the key does."
-msgstr "設定の一部 (記憶した差出人や最近使ったファイルなど) を読み取れません。その鍵がこのコンピューターの資格情報ストアにないためです。MailCraft は設定を保持しており、鍵が戻れば設定も元に戻ります。"
+msgid "Some of your settings (such as remembered senders and recent files) can't be read: their key isn't in this computer's credential store. ictMail keeps them, and they come back when the key does."
+msgstr "設定の一部 (記憶した差出人や最近使ったファイルなど) を読み取れません。その鍵がこのコンピューターの資格情報ストアにないためです。ictMail は設定を保持しており、鍵が戻れば設定も元に戻ります。"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -20172,14 +20071,13 @@ msgstr "検証済みの記録を取り消す"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-#, fuzzy
-msgid "Take everything MailCraft keeps here with you when you are done with a shared computer."
-msgstr "共有のコンピューターを使い終わったら、MailCraft がここに保存しているものをすべて削除して、何も残さないようにしてください。"
+msgid "Take everything ictMail keeps here with you when you are done with a shared computer."
+msgstr "共有のコンピューターを使い終わったら、ictMail がここに保存しているものをすべて削除して、何も残さないようにしてください。"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "Take everything ictMail keeps here with you when you are done: for a shared or work computer, or before deleting a portable copy."
-msgstr ""
+msgstr "作業が終わったら、ictMail がここに保存しているすべてのデータを持ち出せます: 共有コンピューターや職場のコンピューターの場合や、ポータブル コピーを削除する前に便利です。"
 
 #. interface
 #: crates/ui-egui/src/reading/invitation.rs
@@ -20298,7 +20196,7 @@ msgstr "Teams 会議"
 #. interface
 #: crates/ui-egui/src/chrome.rs
 msgid "Tell ictMail's makers what went wrong, on GitHub or by email. You check the report and send it yourself."
-msgstr ""
+msgstr "ictMail の開発者に、GitHub またはメールで問題を知らせます。レポートは確認してからご自身で送信します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -20381,7 +20279,7 @@ msgstr "検索する文字列"
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 msgid "Thank you. The ictMail team has it under this reference."
-msgstr ""
+msgstr "ありがとうございます。ictMail チームがこの整理番号で受け付けました。"
 
 #. interface
 #: crates/ui-egui/src/signatures.rs
@@ -20659,9 +20557,8 @@ msgstr "GNOME アカウントが変更されました。もう一度やり直し
 
 #. why a mail server couldn't be used
 #: apps/mailcraft/src/gnome_accounts.rs
-#, fuzzy
-msgid "The GNOME account connection changed. Remove it from MailCraft and link it again to keep mail from different servers separate."
-msgstr "GNOME アカウントの接続が変更されました。これを MailCraft から削除し、再度リンクして、異なるサーバーからのメールを分離します。"
+msgid "The GNOME account connection changed. Remove it from ictMail and link it again to keep mail from different servers separate."
+msgstr "GNOME アカウントの接続が変更されました。これを ictMail から削除し、再度リンクして、異なるサーバーからのメールを分離します。"
 
 #. why a mail server couldn't be used
 #: apps/mailcraft/src/gnome_accounts.rs
@@ -20719,9 +20616,8 @@ msgstr "アカウントは存在しません"
 
 #. interface
 #: crates/ui-egui/src/google_revoke.rs
-#, fuzzy
-msgid "The account is removed, but its sign-in could not be revoked at Google. In your Google Account, remove MailCraft under Third-party connections."
-msgstr "アカウントは削除されましたが、Google でのログインを取り消せませんでした。Google アカウントの「サードパーティの接続」で MailCraft を削除してください。"
+msgid "The account is removed, but its sign-in could not be revoked at Google. In your Google Account, remove ictMail under Third-party connections."
+msgstr "アカウントは削除されましたが、Google でのログインを取り消せませんでした。Google アカウントの「サードパーティの接続」で ictMail を削除してください。"
 
 #. why a mail server couldn't be used
 #: apps/mailcraft/src/gnome_accounts.rs
@@ -20732,7 +20628,7 @@ msgstr "アカウントには注意が必要です。 GNOME オンライン ア�
 #. interface
 #: crates/ui-egui/src/approval.rs
 msgid "The account that signed in on Microsoft's page is not an administrator of your organisation, so it could not approve ictMail. Copy the message for an administrator instead."
-msgstr ""
+msgstr "Microsoft のページでサインインしたアカウントは組織の管理者ではないため、ictMail を承認できませんでした。代わりに、管理者向けのメッセージをコピーしてください。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar_opened.rs
@@ -21050,9 +20946,8 @@ msgstr "予定表サーバーにはパスワードが必要です。"
 
 #. interface
 #: crates/ui-egui/src/dav_job.rs
-#, fuzzy
-msgid "The calendar server of {account} answered with errors, so some events may be out of date. MailCraft will try again later."
-msgstr "{account}の予定表サーバーからエラーが返されたため、一部のイベントが最新でない可能性があります。MailCraft は後で再試行します。"
+msgid "The calendar server of {account} answered with errors, so some events may be out of date. ictMail will try again later."
+msgstr "{account}の予定表サーバーからエラーが返されたため、一部のイベントが最新でない可能性があります。ictMail は後で再試行します。"
 
 #. interface
 #: crates/ui-egui/src/dav_job.rs
@@ -21062,9 +20957,8 @@ msgstr "{account}の予定表サーバーの証明書が信頼されていない
 
 #. interface
 #: crates/ui-egui/src/dav_job.rs
-#, fuzzy
-msgid "The calendar server of {account} wouldn't sign in. MailCraft will try again later, or when the password changes."
-msgstr "{account}の予定表サーバーにサインインできませんでした。MailCraft は後で、またはパスワードが変更された時に再試行します。"
+msgid "The calendar server of {account} wouldn't sign in. ictMail will try again later, or when the password changes."
+msgstr "{account}の予定表サーバーにサインインできませんでした。ictMail は後で、またはパスワードが変更された時に再試行します。"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -21274,9 +21168,8 @@ msgstr "連絡先フォルダー「{name}」は読み取り専用です。この
 
 #. interface
 #: crates/ui-egui/src/dav_contacts_job.rs
-#, fuzzy
-msgid "The contacts server of {account} answered with errors, so some contacts may be out of date. MailCraft will try again later."
-msgstr "{account}の連絡先サーバーからエラーが返されたため、一部の連絡先が最新でない可能性があります。MailCraft は後で再試行します。"
+msgid "The contacts server of {account} answered with errors, so some contacts may be out of date. ictMail will try again later."
+msgstr "{account}の連絡先サーバーからエラーが返されたため、一部の連絡先が最新でない可能性があります。ictMail は後で再試行します。"
 
 #. interface
 #: crates/ui-egui/src/dav_contacts_job.rs
@@ -21286,9 +21179,8 @@ msgstr "{account}の連絡先サーバーの証明書が信頼されていない
 
 #. interface
 #: crates/ui-egui/src/dav_contacts_job.rs
-#, fuzzy
-msgid "The contacts server of {account} wouldn't sign in. MailCraft will try again later, or when the password changes."
-msgstr "{account}の連絡先サーバーにサインインできませんでした。MailCraft は後で、またはパスワードが変更された時に再試行します。"
+msgid "The contacts server of {account} wouldn't sign in. ictMail will try again later, or when the password changes."
+msgstr "{account}の連絡先サーバーにサインインできませんでした。ictMail は後で、またはパスワードが変更された時に再試行します。"
 
 #. interface
 #: crates/ui-egui/src/merge_contacts.rs
@@ -21354,7 +21246,7 @@ msgstr "診断情報が保存されなかったため、GitHub のページは�
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "The domain {domain} names a server for Exchange's automatic setup (Autodiscover), so this looks like an Exchange server account. Type your password and press Connect: ictMail looks for the server and checks the account. Nothing is sent until then."
-msgstr ""
+msgstr "{domain}のドメインにより、Exchange の自動セットアップ (Autodiscover) 用のサーバーが指定されているため、Exchange サーバーのアカウントと思われます。パスワードを入力して「接続」を押してください。ictMail がサーバーを探してアカウントを確認します。それまでは何も送信されません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -21642,7 +21534,7 @@ msgstr "差出人の一覧がいっぱいです。ファイル › オプショ�
 #. what a command says
 #: crates/mobile/src/core.rs
 msgid "The list of sign-ins kept on this phone was damaged, so some older sign-ins may still be kept on it. The phone's own settings for ictMail let you clear what it keeps."
-msgstr ""
+msgstr "このスマートフォンに保存されているサインインの一覧が破損したため、古いサインインが残っている可能性があります。スマートフォン本体の設定にある ictMail の項目で、保存内容を消去できます。"
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -21682,9 +21574,8 @@ msgstr "この後、このアカウントのメールが Microsoft からもう�
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "The mail, attachments, calendars and contacts MailCraft keeps on this computer are encrypted, with a key kept in the system's credential store. Whoever gets at the disk or a copy of the files can't read them without it."
-msgstr "MailCraft がこのコンピューターに保存しているメール、添付ファイル、予定表、連絡先は、システムの資格情報ストアに保管された鍵で暗号化されます。ディスクやファイルのコピーを手に入れた人も、その鍵がなければ読み取れません。"
+msgid "The mail, attachments, calendars and contacts ictMail keeps on this computer are encrypted, with a key kept in the system's credential store. Whoever gets at the disk or a copy of the files can't read them without it."
+msgstr "ictMail がこのコンピューターに保存しているメール、添付ファイル、予定表、連絡先は、システムの資格情報ストアに保管された鍵で暗号化されます。ディスクやファイルのコピーを手に入れた人も、その鍵がなければ読み取れません。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -21899,12 +21790,12 @@ msgstr "このメッセージには送信元に関する記載がありません
 #. interface
 #: crates/ui-egui/src/send_later.rs
 msgid "The message waits in your Outbox, where you can change or cancel it. ictMail sends it at that time; if ictMail isn't running then, it goes the next time it runs."
-msgstr ""
+msgstr "メッセージは送信トレイで待機しており、変更または取り消しができます。ictMail はその時刻に送信します。その時刻に ictMail が起動していない場合は、次に起動したときに送信されます。"
 
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
 msgid "The message was downloaded before ictMail kept the bytes it came as. Check Again downloads them."
-msgstr ""
+msgstr "メッセージは、ictMail が受信時のバイト列を保存する前にダウンロードされました。「再確認」を押すとダウンロードし直します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/NoticeActions.kt
@@ -22016,9 +21907,8 @@ msgstr "メモが長すぎるため、ここでは編集できません。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "The number of unread messages in the Inboxes of your own accounts, on MailCraft's icon in the Dock. Shared mailboxes, mail on this computer, Junk and other folders aren't counted. macOS's notification settings for MailCraft can hide it too."
-msgstr "自分のアカウントの受信トレイにある未読メッセージの数を、Dock の MailCraft アイコンに表示します。共有メールボックス、このコンピューター上のメール、迷惑メール、その他のフォルダーは数えません。macOS の MailCraft の通知設定によって非表示になることもあります。"
+msgid "The number of unread messages in the Inboxes of your own accounts, on ictMail's icon in the Dock. Shared mailboxes, mail on this computer, Junk and other folders aren't counted. macOS's notification settings for ictMail can hide it too."
+msgstr "自分のアカウントの受信トレイにある未読メッセージの数を、Dock の ictMail アイコンに表示します。共有メールボックス、このコンピューター上のメール、迷惑メール、その他のフォルダーは数えません。macOS の ictMail の通知設定によって非表示になることもあります。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -22028,9 +21918,8 @@ msgstr "ファイル › オプションにあるもの"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
-#, fuzzy
-msgid "The one registered for MailCraft"
-msgstr "MailCraft 用に登録したもの"
+msgid "The one registered for ictMail"
+msgstr "ictMail 用に登録したもの"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -22167,7 +22056,7 @@ msgstr "プリンターがジョブを受け付けませんでした。電源が
 #. what a command says
 #: crates/engine/src/private_keys.rs
 msgid "The private key in this file isn't encrypted, so ictMail doesn't keep it: export it again with its key encrypted (AES), protected by a passphrase."
-msgstr ""
+msgstr "このファイル内の秘密鍵は暗号化されていないため、ictMail は保存しません。鍵を暗号化 (AES) し、パスフレーズで保護してから、もう一度エクスポートしてください。"
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
@@ -22262,7 +22151,7 @@ msgstr "レポート サービスは現在動作していません。しばら�
 #. interface
 #: crates/ui-egui/src/report_problem.rs
 msgid "The report service's answer wasn't one ictMail understands, so the report may have arrived. Try again later, or open it on GitHub."
-msgstr ""
+msgstr "レポート サービスの応答を ictMail が解釈できなかったため、レポートが届いている可能性があります。しばらくしてからもう一度お試しいただくか、GitHub で開いてください。"
 
 #. what a command says
 #: crates/engine/src/cmd/account.rs
@@ -22304,7 +22193,7 @@ msgstr "同じページで連絡先の変更の許可も求めます。ここで
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 msgid "The same page asks to read and send from the shared mailboxes you have access to and to read the calendars shared with you, so that ictMail doesn't have to ask again."
-msgstr ""
+msgstr "同じページで、アクセスできる共有メールボックスの読み取りと送信、および自分に共有された予定表の読み取りを求めます。これにより、ictMail が再度確認する必要はなくなります。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
@@ -22428,9 +22317,8 @@ msgstr "定期的なアイテムには終了日が必要です"
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "The server answered some requests with errors. MailCraft asks again later."
-msgstr "サーバーが一部の要求にエラーで応答しました。MailCraft は後でもう一度確認します。"
+msgid "The server answered some requests with errors. ictMail asks again later."
+msgstr "サーバーが一部の要求にエラーで応答しました。ictMail は後でもう一度確認します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -22446,15 +22334,13 @@ msgstr "サーバーから応答がありましたが、Exchange サーバーの
 
 #. interface
 #: crates/ui-egui/src/forms.rs
-#, fuzzy
-msgid "The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while MailCraft is open."
-msgstr "サーバーはこの変更を保持できません: {why}。チェックを外すと、ルールをサーバーから外し、MailCraft が開いている間このコンピューターで実行します。"
+msgid "The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while ictMail is open."
+msgstr "サーバーはこの変更を保持できません: {why}。チェックを外すと、ルールをサーバーから外し、ictMail が開いている間このコンピューターで実行します。"
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
-#, fuzzy
-msgid "The server couldn't be reached. MailCraft tries again later."
-msgstr "サーバーに接続できませんでした。MailCraft は後で再試行します。"
+msgid "The server couldn't be reached. ictMail tries again later."
+msgstr "サーバーに接続できませんでした。ictMail は後で再試行します。"
 
 #. what a command says
 #: crates/mobile/src/fetch.rs
@@ -22600,7 +22486,7 @@ msgstr "サーバーからアドレス帳が送られてきませんでした"
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "The server sent the setup somewhere that isn't encrypted, which ictMail never follows. Type the server's address in Server settings."
-msgstr ""
+msgstr "サーバーが暗号化されていない場所へセットアップ情報を転送しました。ictMail はこれに従いません。サーバー設定でサーバーのアドレスを入力してください。"
 
 #. interface
 #: crates/ui-egui/src/ews_setup.rs
@@ -22634,9 +22520,8 @@ msgstr "サーバーがサインインを拒否しました。パスワードを
 
 #. interface
 #: crates/ui-egui/src/dav_find.rs
-#, fuzzy
-msgid "The server wants a way of signing in that MailCraft can't do yet."
-msgstr "サーバーが、MailCraft がまだ対応していないサインイン方法を求めています。"
+msgid "The server wants a way of signing in that ictMail can't do yet."
+msgstr "サーバーが、ictMail がまだ対応していないサインイン方法を求めています。"
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
@@ -22689,12 +22574,12 @@ msgstr "サーバーの証明書が変更されました"
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "The server's certificate has expired, so ictMail won't connect to it. Ask your administrator to renew it."
-msgstr ""
+msgstr "サーバーの証明書の有効期限が切れているため、ictMail は接続しません。管理者に更新を依頼してください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "The server's certificate is for another server's name, so ictMail won't connect to it. Check the address in Server settings."
-msgstr ""
+msgstr "サーバーの証明書が別のサーバー名用のため、ictMail は接続しません。サーバー設定でアドレスを確認してください。"
 
 #. interface
 #: crates/ui-egui/src/dav_settings.rs
@@ -22705,7 +22590,7 @@ msgstr "サーバーの証明書が信頼されていないため、何も送信
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "The server's certificate isn't valid yet, so ictMail won't connect to it. Check this computer's date and time, or ask your administrator."
-msgstr ""
+msgstr "サーバーの証明書がまだ有効ではないため、ictMail は接続しません。このコンピューターの日付と時刻を確認するか、管理者に問い合わせてください。"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -22989,7 +22874,7 @@ msgstr "開始と終了には時刻が必要です"
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 msgid "The switch of {account} to Microsoft Graph waits until ictMail can reach the server."
-msgstr ""
+msgstr "{account}の Microsoft Graph への切り替えは、ictMail がサーバーに接続できるまで待機します。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
@@ -23005,9 +22890,8 @@ msgstr "システムの資格情報ストア"
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "The system's credential store couldn't keep the key and give it back, so the mailbox wasn't encrypted: without it MailCraft couldn't open the mailbox at the next start."
-msgstr "システムの資格情報ストアが鍵を保管して返すことができなかったため、メールボックスは暗号化されませんでした。鍵がないと、MailCraft は次回の起動時にメールボックスを開けなくなります。"
+msgid "The system's credential store couldn't keep the key and give it back, so the mailbox wasn't encrypted: without it ictMail couldn't open the mailbox at the next start."
+msgstr "システムの資格情報ストアが鍵を保管して返すことができなかったため、メールボックスは暗号化されませんでした。鍵がないと、ictMail は次回の起動時にメールボックスを開けなくなります。"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -23023,9 +22907,8 @@ msgstr "システムの資格情報ストアがロックされているか、ロ
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-#, fuzzy
-msgid "The system's credential store keeps it for next time when you let MailCraft remember sign-ins. It is never written to the mailbox."
-msgstr "MailCraft にサインイン情報の記憶を許可すると、システムの資格情報ストアが次回のために保存します。メールボックスに書き込まれることはありません。"
+msgid "The system's credential store keeps it for next time when you let ictMail remember sign-ins. It is never written to the mailbox."
+msgstr "ictMail にサインイン情報の記憶を許可すると、システムの資格情報ストアが次回のために保存します。メールボックスに書き込まれることはありません。"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -23042,7 +22925,7 @@ msgstr "タスクを読み取れませんでした。"
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
 msgid "The test appointment (\"ictMail connection check\", a year from today) could not be deleted: please delete it in the calendar. Nothing else was read or changed."
-msgstr ""
+msgstr "テスト用の予定 (「ictMail connection check」、今日から1年後) を削除できませんでした。予定表で削除してください。それ以外のものは読み取りも変更もしていません。"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -23216,7 +23099,7 @@ msgstr[0] "暗号化されていないファイルも {n} 件ありました。�
 #. interface
 #: crates/ui-egui/src/reading/signature.rs
 msgid "There's more in this Digital signature than ictMail checks for one message."
-msgstr ""
+msgstr "この電子署名には、1 通のメッセージについて ictMail が確認する以上の内容が含まれています。"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
@@ -23256,15 +23139,13 @@ msgstr "次のものがまだ残っています。使用中か、読み取れな
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "These are still there, because they couldn't be removed or hold something that couldn't be read or isn't MailCraft's. Remove them yourself once you don't need them:"
-msgstr "次のものがまだ残っています。削除できなかったか、読み取れないものや MailCraft のものではないものが含まれているためです。不要になったら、ご自身で削除してください:"
+msgid "These are still there, because they couldn't be removed or hold something that couldn't be read or isn't ictMail's. Remove them yourself once you don't need them:"
+msgstr "次のものがまだ残っています。削除できなかったか、読み取れないものや ictMail のものではないものが含まれているためです。不要になったら、ご自身で削除してください:"
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "These are still there: they couldn't be removed, hold something that couldn't be read or isn't MailCraft's, or may belong to another mailbox. They may hold mail that isn't encrypted. Remove them yourself once you don't need them:"
-msgstr "次のものがまだ残っています。削除できなかったか、読み取れないものや MailCraft のものではないものが含まれているか、別のメールボックスのものである可能性があります。暗号化されていないメールが含まれている可能性があります。不要になったら、ご自身で削除してください:"
+msgid "These are still there: they couldn't be removed, hold something that couldn't be read or isn't ictMail's, or may belong to another mailbox. They may hold mail that isn't encrypted. Remove them yourself once you don't need them:"
+msgstr "次のものがまだ残っています。削除できなかったか、読み取れないものや ictMail のものではないものが含まれているか、別のメールボックスのものである可能性があります。暗号化されていないメールが含まれている可能性があります。不要になったら、ご自身で削除してください:"
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs/share.rs
@@ -23304,9 +23185,8 @@ msgstr "メールボックスの隣にある次のファイルとフォルダー
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "These folders of the mailbox were moved aside. If mail is missing its text or attachments, close MailCraft and give the folder its old name again, without “.aside-” and what follows it. Delete them yourself once nothing is missing:"
-msgstr "メールボックスのこれらのフォルダーは別の場所によけられました。メールの本文や添付ファイルが欠けている場合は、MailCraft を閉じ、「.aside-」とそれに続く部分を除いた元の名前にフォルダーを戻してください。何も欠けていないことを確認したら、ご自身で削除してください:"
+msgid "These folders of the mailbox were moved aside. If mail is missing its text or attachments, close ictMail and give the folder its old name again, without “.aside-” and what follows it. Delete them yourself once nothing is missing:"
+msgstr "メールボックスのこれらのフォルダーは別の場所によけられました。メールの本文や添付ファイルが欠けている場合は、ictMail を閉じ、「.aside-」とそれに続く部分を除いた元の名前にフォルダーを戻してください。何も欠けていないことを確認したら、ご自身で削除してください:"
 
 #. interface
 #: crates/ui-egui/src/encryption.rs
@@ -23334,9 +23214,8 @@ msgstr "この設定はそのままでは使えません。アドレス (https:/
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
-#, fuzzy
-msgid "These settings will no longer be {provider}'s: MailCraft will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
-msgstr "これらの設定は {provider} のものではなくなります。MailCraft はこのアカウントを、上の値を初期値として独自の ID プロバイダーを使うアカウントとして扱い、再度サインインが必要になります。"
+msgid "These settings will no longer be {provider}'s: ictMail will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
+msgstr "これらの設定は {provider} のものではなくなります。ictMail はこのアカウントを、上の値を初期値として独自の ID プロバイダーを使うアカウントとして扱い、再度サインインが必要になります。"
 
 #. interface
 #: crates/ui-egui/src/task_sync.rs
@@ -23419,7 +23298,7 @@ msgstr "このアカウントは Google サインインを使用していませ�
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
 msgid "This account doesn't send mail from ictMail, so it can't unsubscribe by mail."
-msgstr ""
+msgstr "このアカウントは ictMail からメールを送信しないため、メールで配信停止できません。"
 
 #. interface
 #: crates/ui-egui/src/approval.rs crates/ui-egui/src/calendar_sync.rs crates/ui-egui/src/favorites_sync.rs crates/ui-egui/src/lib.rs
@@ -23441,15 +23320,13 @@ msgstr "このアカウントには Microsoft のサインインがありませ�
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-#, fuzzy
-msgid "This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from MailCraft leaves it in GNOME."
-msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。そこで接続を変更するか、サインインを修復します。 MailCraft から削除すると、GNOME に残ります。"
+msgid "This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from ictMail leaves it in GNOME."
+msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。そこで接続を変更するか、サインインを修復します。 ictMail から削除すると、GNOME に残ります。"
 
 #. why a mail server couldn't be used
 #: crates/net/src/sync.rs
-#, fuzzy
-msgid "This account is managed by GNOME Online Accounts. Use a GOA-capable MailCraft desktop on Linux."
-msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。 Linux 上で GOA 対応の MailCraft デスクトップを使用します。"
+msgid "This account is managed by GNOME Online Accounts. Use a GOA-capable ictMail desktop on Linux."
+msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。 Linux 上で GOA 対応の ictMail デスクトップを使用します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -23489,9 +23366,8 @@ msgstr "このアカウントは、共有メールボックスの予定表「{na
 
 #. interface
 #: crates/ui-egui/src/gnome_accounts.rs
-#, fuzzy
-msgid "This account needs separate setup in this version of MailCraft."
-msgstr "このアカウントは、このバージョンの MailCraft では別のセットアップが必要です。"
+msgid "This account needs separate setup in this version of ictMail."
+msgstr "このアカウントは、このバージョンの ictMail では別のセットアップが必要です。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -23501,14 +23377,13 @@ msgstr "このアカウントはアプリ パスワードを使用しなくな�
 
 #. why a mail server couldn't be used
 #: crates/net/src/send.rs
-#, fuzzy
-msgid "This account signs in to its outgoing server, but the server offers no sign-in MailCraft supports."
-msgstr "このアカウントは送信サーバーにサインインしますが、サーバーは MailCraft が対応するサインイン方法を提供していません。"
+msgid "This account signs in to its outgoing server, but the server offers no sign-in ictMail supports."
+msgstr "このアカウントは送信サーバーにサインインしますが、サーバーは ictMail が対応するサインイン方法を提供していません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "This account was added by a newer version of ictMail. This version keeps it as it is and doesn't send or receive with it: use the newer version for that, and to change its settings."
-msgstr ""
+msgstr "このアカウントは新しいバージョンの ictMail で追加されました。このバージョンでは現状のまま保持し、送受信は行いません。送受信と設定の変更には新しいバージョンを使用してください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -23525,7 +23400,7 @@ msgstr "このアカウントは Google サインインが開いている間に�
 #. what a command says
 #: crates/engine/src/cmd/folder.rs
 msgid "This account's Favorites come from Outlook and are changed there (File › Options can show the ones kept in ictMail instead)"
-msgstr ""
+msgstr "このアカウントのお気に入りは Outlook から取得され、Outlook で変更します (ファイル › オプションで、ictMail に保存されているものを代わりに表示することもできます)"
 
 #. interface
 #: crates/ui-egui/src/calendar_sync.rs
@@ -23553,9 +23428,8 @@ msgstr "この予定のカレンダー サーバー上のドキュメントが�
 
 #. what a command says
 #: crates/engine/src/cmd/remote.rs
-#, fuzzy
-msgid "This appointment's document on the calendar server holds more than MailCraft shows of it (more days, people, or more than one appointment), so it can't be changed or deleted from here: do that on the server."
-msgstr "カレンダー サーバー上のこの予定のドキュメントには、MailCraft が表示している以上の内容 (ほかの日、参加者、または複数の予定) が含まれています。そのため、ここからは変更も削除もできません。サーバーで行ってください。"
+msgid "This appointment's document on the calendar server holds more than ictMail shows of it (more days, people, or more than one appointment), so it can't be changed or deleted from here: do that on the server."
+msgstr "カレンダー サーバー上のこの予定のドキュメントには、ictMail が表示している以上の内容 (ほかの日、参加者、または複数の予定) が含まれています。そのため、ここからは変更も削除もできません。サーバーで行ってください。"
 
 #. interface
 #: crates/ui-egui/src/attachment_preview.rs
@@ -23715,9 +23589,8 @@ msgstr "この予定表はまだアカウントに接続されていません。
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-#, fuzzy
-msgid "This can't be stopped. When it is done, MailCraft says what couldn't be removed, if anything, and quits."
-msgstr "中止できません。完了すると、MailCraft は削除できなかったものがあればそれを知らせ、終了します。"
+msgid "This can't be stopped. When it is done, ictMail says what couldn't be removed, if anything, and quits."
+msgstr "中止できません。完了すると、ictMail は削除できなかったものがあればそれを知らせ、終了します。"
 
 #. what a command says
 #: crates/engine/src/cmd/category.rs
@@ -23728,7 +23601,7 @@ msgstr "この分類項目は、サーバーで管理されている予定表の
 #. what a command says
 #: crates/engine/src/private_keys.rs
 msgid "This certificate's key is of a kind ictMail doesn't use: only ECDSA on P-256 or P-384 is imported here."
-msgstr ""
+msgstr "この証明書の鍵は ictMail が使用しない種類です。ここでインポートできるのは P-256 または P-384 の ECDSA のみです。"
 
 #. interface
 #: crates/ui-egui/src/people_view.rs
@@ -23773,15 +23646,14 @@ msgid "This contacts folder can only be read, so this contact can't be edited or
 msgstr "この連絡先フォルダーは読み取り専用のため、この連絡先をここで編集または削除することはできません。お気に入りはこのコンピューター上に保存されます。"
 
 #. interface
-#: crates/ui-egui/src/attachment_open.rs
-#, fuzzy
-msgid "This copy of MailCraft runs in a Flatpak sandbox, where it can't make sure that a file of this kind opens with the right program. Save it with Save As and open it yourself."
-msgstr "この MailCraft は Flatpak サンドボックス内で実行されているため、この種のファイルが正しいプログラムで開かれることを保証できません。名前を付けて保存で保存してから、ご自身で開いてください。"
-
-#. interface
 #: crates/ui-egui/src/updates.rs
 msgid "This copy of ictMail doesn't update itself."
-msgstr ""
+msgstr "この ictMail は自動更新されません。"
+
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+msgid "This copy of ictMail runs in a Flatpak sandbox, where it can't make sure that a file of this kind opens with the right program. Save it with Save As and open it yourself."
+msgstr "この ictMail は Flatpak サンドボックス内で実行されているため、この種のファイルが正しいプログラムで開かれることを保証できません。名前を付けて保存で保存してから、ご自身で開いてください。"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
@@ -23950,12 +23822,12 @@ msgstr "これは {day}の回のみについてです。"
 #. what a command says
 #: crates/engine/src/private_keys.rs
 msgid "This is an RSA certificate, which ictMail doesn't use by itself on this system: put it on a smartcard or token (PKCS#11), where ictMail finds it."
-msgstr ""
+msgstr "これは RSA 証明書で、ictMail はこのシステムでは単独で使用しません。スマート カードまたはトークン (PKCS#11) に格納してください。ictMail がそこから見つけます。"
 
 #. what a command says
 #: crates/engine/src/private_keys.rs
 msgid "This is an RSA key, which ictMail doesn't use by itself: keep it in GnuPG, whose agent ictMail signs with, and leave it out of here."
-msgstr ""
+msgstr "これは RSA 鍵で、ictMail は単独では使用しません。ictMail が署名に使う GnuPG の agent で管理し、ここには入れないでください。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar/invitation.rs
@@ -24020,7 +23892,7 @@ msgstr "この鍵では電子署名を作成できません。署名が許可さ
 #. what a command says
 #: crates/engine/src/private_keys.rs
 msgid "This key has no passphrase, so ictMail doesn't keep it. Add one in GnuPG (gpg --edit-key <key>, then passwd) and import it again."
-msgstr ""
+msgstr "この鍵にはパスフレーズがないため、ictMail は保存しません。GnuPG で追加し (gpg --edit-key <key> を実行して passwd)、もう一度インポートしてください。"
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
@@ -24031,7 +23903,7 @@ msgstr "この回復キーを使うと、システムの資格情報ストアで
 #. what a command says
 #: crates/engine/src/private_keys.rs
 msgid "This key signs with an algorithm ictMail doesn't use: only Ed25519 and ECDSA keys are imported here."
-msgstr ""
+msgstr "この鍵は ictMail が使用しないアルゴリズムで署名します。ここでインポートできるのは Ed25519 と ECDSA の鍵のみです。"
 
 #. what a command says
 #: crates/mobile/src/sync.rs
@@ -24217,7 +24089,7 @@ msgstr "このメッセージには差出人に関する警告があります。
 #: crates/ui-egui/src/send_warnings.rs
 msgid "This message has more recipients than ictMail checks: only the first one was looked at."
 msgid_plural "This message has more recipients than ictMail checks: only the first {n} were looked at."
-msgstr[0] ""
+msgstr[0] "このメッセージの宛先は ictMail が確認できる数を超えているため、最初の {n} 件のみを確認しました。"
 
 #. interface
 #: crates/ui-egui/src/reading/view.rs
@@ -24251,9 +24123,8 @@ msgstr "このメッセージは送信時刻になっており、次の送受信
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
-#, fuzzy
-msgid "This message is encrypted in a way MailCraft can't open yet."
-msgstr "このメッセージは、MailCraft がまだ開けない方式で暗号化されています。"
+msgid "This message is encrypted in a way ictMail can't open yet."
+msgstr "このメッセージは、ictMail がまだ開けない方式で暗号化されています。"
 
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
@@ -24282,7 +24153,7 @@ msgstr "このメッセージはまだこのコンピューターにありませ
 #. interface
 #: crates/ui-egui/src/reading/warnings.rs
 msgid "This message lays itself out in more ways than ictMail could check, so a link in one of them may go somewhere other than its text says."
-msgstr ""
+msgstr "このメッセージのレイアウトは ictMail が確認できる範囲を超えているため、リンクが表示されているテキストとは別の場所に移動する可能性があります。"
 
 #. interface
 #: crates/ui-egui/src/reading/warnings.rs
@@ -24420,14 +24291,13 @@ msgstr "この画像はダウンロードされましたが、表示できませ
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-#, fuzzy
-msgid "This removes everything MailCraft keeps in this browser: the mailbox with its mail, contacts, calendar and tasks, and the settings. Changes that aren't saved are lost, and MailCraft starts again with nothing."
-msgstr "MailCraft がこのブラウザーに保存しているものをすべて削除します。メール、連絡先、予定表、タスクを含むメールボックスと、設定が対象です。保存されていない変更は失われ、MailCraft は何もない状態で再起動します。"
+msgid "This removes everything ictMail keeps in this browser: the mailbox with its mail, contacts, calendar and tasks, and the settings. Changes that aren't saved are lost, and ictMail starts again with nothing."
+msgstr "ictMail がこのブラウザーに保存しているものをすべて削除します。メール、連絡先、予定表、タスクを含むメールボックスと、設定が対象です。保存されていない変更は失われ、ictMail は何もない状態で再起動します。"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "This removes everything ictMail keeps on this computer: every account's mail, attachments, contacts, calendar and settings, the sign-ins remembered in the system's credential store, downloaded pictures, opened attachments and logs."
-msgstr ""
+msgstr "ictMail がこのコンピューターに保存しているすべてを削除します。全アカウントのメール、添付ファイル、連絡先、予定表、設定、システムの資格情報ストアに記憶されたサインイン、ダウンロードした画像、開いた添付ファイル、ログが対象です。"
 
 #. what a command says
 #: crates/engine/src/cmd/auto_replies.rs
@@ -24444,7 +24314,7 @@ msgstr "このレポートは長すぎて送信できません。書いた内容
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "This rule can't be kept on the server: {why}. It runs on this computer, while ictMail is open."
-msgstr ""
+msgstr "このルールはサーバーに保存できません: {why}。ictMail が開いている間、このコンピューター上で実行されます。"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs
@@ -24472,19 +24342,18 @@ msgstr "この署名には画像または独自のレイアウトがあります
 
 #. interface
 #: crates/ui-egui/src/microsoft_removed.rs
-#, fuzzy
-msgid "This signs {address} out of Microsoft everywhere: every program, phone and browser that uses this account, not only MailCraft, has to sign in again. Microsoft has no way to end MailCraft's sign-in alone."
-msgstr "{address} を Microsoft のすべての場所からサインアウトします。MailCraft だけでなく、このアカウントを使用するすべてのプログラム、電話、ブラウザーで、もう一度サインインが必要になります。Microsoft には、MailCraft のサインインだけを終了する方法がありません。"
+msgid "This signs {address} out of Microsoft everywhere: every program, phone and browser that uses this account, not only ictMail, has to sign in again. Microsoft has no way to end ictMail's sign-in alone."
+msgstr "{address} を Microsoft のすべての場所からサインアウトします。ictMail だけでなく、このアカウントを使用するすべてのプログラム、電話、ブラウザーで、もう一度サインインが必要になります。Microsoft には、ictMail のサインインだけを終了する方法がありません。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 msgid "This sync needs about {needed}. This phone has {free} free, and ictMail keeps some room for the phone to go on working. Sync anyway?"
-msgstr ""
+msgstr "この同期には約{needed}が必要です。このスマートフォンの空き容量は{free}で、ictMail はスマートフォンが動作し続けるための余裕を残します。それでも同期しますか?"
 
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "This system has no place ictMail knows for S/MIME certificates with a private key."
-msgstr ""
+msgstr "このシステムには、秘密鍵付きの S/MIME 証明書について ictMail が把握している保存場所がありません。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/TaskDraft.kt
@@ -24495,7 +24364,7 @@ msgstr "このタスクを読み取れませんでした。"
 #. interface
 #: crates/ui-egui/src/address_book.rs
 msgid "This version of ictMail can't search an address list"
-msgstr ""
+msgstr "このバージョンの ictMail はアドレス一覧を検索できません"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
@@ -24674,6 +24543,9 @@ msgid ""
 "\n"
 "Until you allow it, your automatic replies aren't changed."
 msgstr ""
+"{address}の自動応答を Outlook と同期するため、ictMail にはメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"\n"
+"許可するまで、自動応答は変更されません。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
@@ -24682,6 +24554,9 @@ msgid ""
 "\n"
 "Until you allow it, rules stay on this computer and nothing of them is sent to Microsoft, your automatic replies aren't changed, and the categories of this mailbox can't be changed here."
 msgstr ""
+"{address}のルール、自動応答、分類項目を Outlook と同期するため、ictMail にはメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"\n"
+"許可するまで、ルールはこのコンピューターに保存されたままで Microsoft には送信されず、自動応答は変更されず、このメールボックスの分類項目はここでは変更できません。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
@@ -24690,6 +24565,9 @@ msgid ""
 "\n"
 "Until you allow it, tasks stay on this computer and nothing of them is sent to Microsoft, and your automatic replies aren't changed."
 msgstr ""
+"{address}のタスクと自動応答を Outlook と同期するため、ictMail には To Do リストとメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"\n"
+"許可するまで、タスクはこのコンピューターに保存されたままで Microsoft には送信されず、自動応答は変更されません。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
@@ -24698,6 +24576,9 @@ msgid ""
 "\n"
 "Until you allow it, tasks stay on this computer and nothing of them is sent to Microsoft."
 msgstr ""
+"{address}のタスクを Microsoft To Do と同期するため、ictMail には To Do リストとタスクの読み取りと変更の許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"\n"
+"許可するまで、タスクはこのコンピューターに保存されたままで、Microsoft には送信されません。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
@@ -24706,6 +24587,9 @@ msgid ""
 "\n"
 "Until you allow it, tasks and rules stay on this computer and nothing of them is sent to Microsoft, your automatic replies aren't changed, and the categories of this mailbox can't be changed here."
 msgstr ""
+"{address}のタスク、ルール、自動応答、分類項目を Outlook と同期するため、ictMail には To Do リストとメールボックスの設定を変更する許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開きます。\n"
+"\n"
+"許可するまで、タスクとルールはこのコンピューターに保存されたままで Microsoft には送信されず、自動応答は変更されず、このメールボックスの分類項目はここでは変更できません。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/MailListModel.kt
@@ -24715,9 +24599,8 @@ msgstr "自分宛て"
 
 #. interface
 #: crates/ui-egui/src/attachment_open.rs
-#, fuzzy
-msgid "To open an attachment, MailCraft first asks the desktop what kind of file it is, and neither gio (from GLib) nor kmimetypefinder (from KDE) is installed. Install one of them, or save the attachment with Save As."
-msgstr "添付ファイルを開くには、MailCraft がまずデスクトップ環境にファイルの種類を問い合わせる必要がありますが、gio (GLib に付属) も kmimetypefinder (KDE に付属) もインストールされていません。どちらかをインストールするか、名前を付けて保存で添付ファイルを保存してください。"
+msgid "To open an attachment, ictMail first asks the desktop what kind of file it is, and neither gio (from GLib) nor kmimetypefinder (from KDE) is installed. Install one of them, or save the attachment with Save As."
+msgstr "添付ファイルを開くには、ictMail がまずデスクトップ環境にファイルの種類を問い合わせる必要がありますが、gio (GLib に付属) も kmimetypefinder (KDE に付属) もインストールされていません。どちらかをインストールするか、名前を付けて保存で添付ファイルを保存してください。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
@@ -24726,16 +24609,18 @@ msgid ""
 "\n"
 "Until you allow it, nothing of those mailboxes and calendars is read, mail and meeting answers from a shared mailbox wait on this computer, and nothing is sent from your own address in their place."
 msgstr ""
+"{address}で開く共有メールボックスの読み取りと送信、および自分に共有された予定表の表示には、ictMail の許可が必要です。確認のため、ブラウザーで Microsoft のページが 1 回開き、ictMail が使うもののうちまだ許可していないものすべてについて尋ねます。\n"
+"\n"
+"許可するまで、これらのメールボックスと予定表は読み取られず、共有メールボックスからのメールや会議への返答はこのコンピューターで待機し、代わりに自分のアドレスから送信されることもありません。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
-#, fuzzy
 msgid ""
-"To send the mail of {address}, MailCraft needs your permission to send it through Outlook.com's mail server, which is the way Microsoft delivers it. Microsoft's page opens in your browser to ask you, once.\n"
+"To send the mail of {address}, ictMail needs your permission to send it through Outlook.com's mail server, which is the way Microsoft delivers it. Microsoft's page opens in your browser to ask you, once.\n"
 "\n"
 "Until you allow it, your mail waits in the Outbox and nothing of it is sent."
 msgstr ""
-"{address} のメールを送信するには、Microsoft が配信に使う Outlook.com のメールサーバー経由で送信する許可が MailCraft に必要です。Microsoft のページがブラウザーで開き、一度だけ確認します。\n"
+"{address} のメールを送信するには、Microsoft が配信に使う Outlook.com のメールサーバー経由で送信する許可が ictMail に必要です。Microsoft のページがブラウザーで開き、一度だけ確認します。\n"
 "\n"
 "許可するまで、メールは送信トレイで待機し、何も送信されません。"
 
@@ -25029,12 +24914,12 @@ msgstr "実行したい操作を入力してください"
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "Type your address. ictMail finds your mail servers and how you sign in."
-msgstr ""
+msgstr "アドレスを入力してください。ictMail がメール サーバーとサインイン方法を見つけます。"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "Type your e-mail address and ictMail finds the rest: Microsoft 365, Outlook.com, Google and other providers, or a mailbox on this device only"
-msgstr ""
+msgstr "メール アドレスを入力すると、残りは ictMail が見つけます: Microsoft 365、Outlook.com、Google などのプロバイダー、またはこのデバイス上のみのメールボックス"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -25086,9 +24971,8 @@ msgstr "展開されています"
 
 #. interface
 #: crates/ui-egui/src/security.rs
-#, fuzzy
-msgid "Unlock the store and try again, or let MailCraft stop keeping track of the key: it may then still be there."
-msgstr "ストアのロックを解除してもう一度試すか、MailCraft によるこの鍵の追跡をやめてください。その場合、鍵はまだ残っている可能性があります。"
+msgid "Unlock the store and try again, or let ictMail stop keeping track of the key: it may then still be there."
+msgstr "ストアのロックを解除してもう一度試すか、ictMail によるこの鍵の追跡をやめてください。その場合、鍵はまだ残っている可能性があります。"
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -25419,7 +25303,7 @@ msgstr "システム設定を使用"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "Use system setting follows Animation effects in Windows' settings. Where ictMail can't read the system's setting yet, animations play until you choose Never play."
-msgstr ""
+msgstr "「システム設定を使用」は、Windows の設定の「アニメーション効果」に従います。ictMail がシステムの設定をまだ読み取れない場合は、「再生しない」を選ぶまでアニメーションが再生されます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -25610,7 +25494,7 @@ msgstr "先に別のメッセージが開かれるのを待っています…"
 #. interface
 #: crates/ui-egui/src/backstage.rs
 msgid "Waiting for ictMail's Google registration"
-msgstr ""
+msgstr "ictMail の Google への登録を待っています"
 
 #. interface
 #: crates/ui-egui/src/approval.rs
@@ -25711,7 +25595,7 @@ msgstr "メールの受信時に行われる処理"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 msgid "What ictMail sends, and to whom"
-msgstr ""
+msgstr "ictMail が送信する内容と送信先"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
@@ -25745,9 +25629,8 @@ msgstr "構成要素"
 
 #. interface
 #: crates/ui-egui/src/reading/encrypted.rs
-#, fuzzy
-msgid "What it opens to is larger than MailCraft keeps open at once."
-msgstr "開いた内容が、MailCraft が一度に開いたままにできるサイズを超えています。"
+msgid "What it opens to is larger than ictMail keeps open at once."
+msgstr "開いた内容が、ictMail が一度に開いたままにできるサイズを超えています。"
 
 #. interface
 #: crates/ui-egui/src/sync_panel.rs
@@ -25764,7 +25647,7 @@ msgstr "招待した相手に何を求めるかは、開催者が決めます。
 #. command label
 #: crates/ui-egui/src/lib.rs
 msgid "What to Do When Your Organisation Has to Approve ictMail"
-msgstr ""
+msgstr "組織による ictMail の承認が必要な場合の対処"
 
 #. android, interface, name
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt crates/engine/src/sync_driver/favorites.rs crates/ui-egui/src/account_setup/help.rs
@@ -25798,9 +25681,8 @@ msgstr "閉じたときに開いていた画面"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
-#, fuzzy
-msgid "What was remembered may still be in the system's credential store, in entries named MailCraft."
-msgstr "記憶された内容が、システムの資格情報ストアの MailCraft という名前の項目にまだ残っている可能性があります。"
+msgid "What was remembered may still be in the system's credential store, in entries named ictMail."
+msgstr "記憶された内容が、システムの資格情報ストアの ictMail という名前の項目にまだ残っている可能性があります。"
 
 #. interface
 #: crates/ui-egui/src/graph_fetch.rs
@@ -25872,9 +25754,8 @@ msgstr "日時"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "When MailCraft starts, show"
-msgstr "MailCraft の起動時に表示する画面"
+msgid "When ictMail starts, show"
+msgstr "ictMail の起動時に表示する画面"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/ReadingPrefs.kt
@@ -25884,9 +25765,8 @@ msgstr "開いたとき"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
-#, fuzzy
-msgid "When this account's sign-in lacks the permission, MailCraft asks for it. Turn off to stop being asked; File › Info › Ask again still asks."
-msgstr "このアカウントのサインインに権限がない場合、MailCraft が許可を求めます。オフにすると確認されなくなります。ファイル › 情報 › アクセス許可を求める では引き続き確認されます。"
+msgid "When this account's sign-in lacks the permission, ictMail asks for it. Turn off to stop being asked; File › Info › Ask again still asks."
+msgstr "このアカウントのサインインに権限がない場合、ictMail が許可を求めます。オフにすると確認されなくなります。ファイル › 情報 › アクセス許可を求める では引き続き確認されます。"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
@@ -25927,7 +25807,7 @@ msgstr "{account} の予定表と連絡先の保存場所"
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "Where the card says the key is: ictMail doesn't fetch it."
-msgstr ""
+msgstr "カードに鍵の場所が記載されていても、ictMail は鍵を取得しません。"
 
 #. interface
 #: crates/ui-egui/src/merge_contacts.rs
@@ -25950,7 +25830,7 @@ msgstr "オンラインで開催するかどうかは、開催者が決めます
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "Which keys your GnuPG trusts fully, last read: {when}. It is read again when ictMail comes back to the front, and by Refresh."
-msgstr ""
+msgstr "GnuPG が完全に信頼する鍵 (最終読み取り: {when})。ictMail が前面に戻ったときと、「再読み込み」で再度読み取ります。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -25991,24 +25871,22 @@ msgstr "Windows の証明書ストア"
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "Windows keeps the certificate and its private key in your certificate store, and asks you before ictMail uses it."
-msgstr ""
+msgstr "Windows は証明書と秘密鍵を証明書ストアに保管し、ictMail が使用する前に確認を求めます。"
 
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
-#, fuzzy
-msgid "With this off, nothing about pictures from the web is written to this computer's disk. They are held in memory only while MailCraft runs, and dropped when the window is hidden or you clear pictures. A picture is then downloaded again when it is next needed, so its server may see more openings. Pictures already kept stay until you clear them."
-msgstr "オフにすると、Web の画像はこのコンピューターのディスクに一切書き込まれません。MailCraft の実行中だけメモリに保持され、ウィンドウが非表示になるか画像を消去すると破棄されます。その後、画像は次に必要になったときに再ダウンロードされるため、そのサーバーにはより多くの開封が見える場合があります。すでに保存された画像は、消去するまで残ります。"
+msgid "With this off, nothing about pictures from the web is written to this computer's disk. They are held in memory only while ictMail runs, and dropped when the window is hidden or you clear pictures. A picture is then downloaded again when it is next needed, so its server may see more openings. Pictures already kept stay until you clear them."
+msgstr "オフにすると、Web の画像はこのコンピューターのディスクに一切書き込まれません。ictMail の実行中だけメモリに保持され、ウィンドウが非表示になるか画像を消去すると破棄されます。その後、画像は次に必要になったときに再ダウンロードされるため、そのサーバーにはより多くの開封が見える場合があります。すでに保存された画像は、消去するまで残ります。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
-#, fuzzy
-msgid "Without it MailCraft starts with an empty mailbox that is kept nowhere, and leaves the encrypted one as it is."
-msgstr "鍵がない場合、MailCraft はどこにも保存されない空のメールボックスで起動し、暗号化されたメールボックスはそのまま残します。"
+msgid "Without it ictMail starts with an empty mailbox that is kept nowhere, and leaves the encrypted one as it is."
+msgstr "鍵がない場合、ictMail はどこにも保存されない空のメールボックスで起動し、暗号化されたメールボックスはそのまま残します。"
 
 #. interface
 #: crates/ui-egui/src/calendar_view.rs
 msgid "Without this, the calendar uses the working hours your Microsoft 365 mailbox has, once ictMail may read them. The ones above are used until then."
-msgstr ""
+msgstr "この設定がない場合、予定表では、ictMail が読み取りを許可され次第、Microsoft 365 のメールボックスの稼働時間が使用されます。それまでは上記の設定が使用されます。"
 
 #. ribbon
 #: crates/ui-egui/src/ribbon.rs
@@ -26339,7 +26217,7 @@ msgstr "この鍵を検証済みとしてマークしました。"
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 msgid "You may be asked to sign in with Microsoft again, to let ictMail read and change your mail there."
-msgstr ""
+msgstr "Microsoft のメールの読み取りと変更を ictMail に許可するため、Microsoft への再サインインを求められる場合があります。"
 
 #. interface
 #: crates/ui-egui/src/meeting_dialogs.rs
@@ -26440,7 +26318,7 @@ msgstr "ドメインの DNS に問い合わせできませんでした。ネッ�
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "Your domain's DNS names no server for automatic setup. ictMail still tries the usual places for your address."
-msgstr ""
+msgstr "ドメインの DNS に、自動セットアップ用のサーバーが指定されていません。ictMail は、アドレスに対して通常使われる場所を引き続き試します。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
@@ -26469,7 +26347,7 @@ msgstr "ID プロバイダーのサインイン ページをブラウザーで�
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "Your keychain keeps the certificate and its private key, and macOS asks you before ictMail uses it."
-msgstr ""
+msgstr "キーチェーンに証明書と秘密鍵が保管されており、ictMail が使用する前に macOS が確認を求めます。"
 
 #. what a command says
 #: crates/mobile/src/sync.rs
@@ -26498,7 +26376,7 @@ msgstr "メール サーバーがこのメッセージの送信元を確認し�
 #. interface
 #: crates/ui-egui/src/reading/remote.rs
 msgid "Your mail server didn't confirm that this message came from {sender}, so ictMail won't remember them: a sender's address can be faked."
-msgstr ""
+msgstr "メール サーバーでこのメッセージが{sender}から届いたことを確認できなかったため、ictMail は差出人を記憶しません。差出人のアドレスは偽装される場合があります。"
 
 #. what a command says
 #: crates/engine/src/cmd/unsubscribe.rs
@@ -26557,53 +26435,47 @@ msgstr "組織で、このアカウントに Exchange Web Services が許可さ�
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgid "Your organisation doesn't let ictMail change your automatic replies. Ask your administrator."
-msgstr ""
+msgstr "組織で、ictMail による自動応答の変更が許可されていません。管理者に問い合わせてください。"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 msgid "Your organisation doesn't let ictMail keep this mailbox in step with Outlook"
-msgstr ""
+msgstr "組織で、ictMail がこのメールボックスを Outlook と同期することが許可されていません"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs crates/ui-egui/src/shared_permission.rs
 msgid "Your organisation doesn't let ictMail read shared mailboxes and the calendars shared with you"
-msgstr ""
+msgstr "組織で、ictMail が共有メールボックスと共有された予定表を読み取ることが許可されていません"
 
 #. interface
 #: crates/ui-egui/src/approval.rs
 msgid "Your organisation has approved ictMail"
-msgstr ""
+msgstr "組織が ictMail を承認しました"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "Your organisation has approved ictMail. Now sign in with your own account."
-msgstr ""
+msgstr "組織が ictMail を承認しました。自分のアカウントでサインインしてください。"
 
 #. what a command says
-#: crates/mobile/src/sign_in.rs
-#, fuzzy
-msgid "Your organisation has to approve MailCraft before you can sign in. Ask an administrator."
-msgstr "サインインするには、組織による MailCraft の承認が必要です。管理者に問い合わせてください。"
-
-#. what a command says
-#: crates/mobile/src/sync_api.rs
+#: crates/mobile/src/sign_in.rs crates/mobile/src/sync_api.rs
 msgid "Your organisation has to approve ictMail before you can sign in. Ask an administrator."
-msgstr ""
+msgstr "サインインするには、組織による ictMail の承認が必要です。管理者に問い合わせてください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "Your organisation has to approve ictMail first"
-msgstr ""
+msgstr "先に組織による ictMail の承認が必要です"
 
 #. interface
 #: crates/ui-egui/src/nav.rs
 msgid "Your organisation keeps this permission for its administrators to give. Once one of them has approved it, choose it again here. Until then the Favorites kept in ictMail are shown."
-msgstr ""
+msgstr "このアクセス許可は、組織の管理者が付与するものです。管理者が承認したら、ここでもう一度選択してください。それまでは、ictMail に保存されているお気に入りが表示されます。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "Your organisation lets only an administrator approve a new program, and none has approved ictMail yet. Nothing is wrong with your account or your password."
-msgstr ""
+msgstr "組織では、新しいプログラムの承認は管理者だけが行えます。まだ ictMail を承認した管理者はいません。アカウントやパスワードに問題はありません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -26620,7 +26492,7 @@ msgstr "先に管理者の承認が必要です。管理者に問い合わせて
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 msgid "Your organisation needs to approve ictMail"
-msgstr ""
+msgstr "組織による ictMail の承認が必要です"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
@@ -26631,12 +26503,12 @@ msgstr "その場合、組織では新しいプログラムの承認は管理者
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 msgid "Your organisation's administrator has to approve ictMail keeping this mailbox in step with Outlook once: File › Info"
-msgstr ""
+msgstr "ictMail がこのメールボックスを Outlook と同期するには、組織の管理者による承認が 1 回必要です: ファイル › 情報"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 msgid "Your organisation's administrator has to approve ictMail reading shared mailboxes and calendars once: File › Info"
-msgstr ""
+msgstr "ictMail が共有メールボックスと予定表を読み取るには、組織の管理者による承認が 1 回必要です: ファイル › 情報"
 
 #. interface
 #: crates/ui-egui/src
@@ -26647,12 +26519,12 @@ msgstr "組織の管理者による承認が 1 回必要です"
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 msgid "Your organisation's rules (Conditional Access) don't allow ictMail to sign you in on this phone. This is your organisation's policy, not a fault in ictMail or in your phone. Ask the people who run your organisation's mail whether sign-in from this kind of app can be allowed."
-msgstr ""
+msgstr "組織のルール (条件付きアクセス) により、このスマートフォンでの ictMail によるサインインは許可されていません。これは組織のポリシーであり、ictMail やスマートフォンの不具合ではありません。この種のアプリからのサインインを許可できるか、組織のメールを管理している担当者に問い合わせてください。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 msgid "Your organisation's rules don't allow this for your account. This is your organisation's policy, not a fault in ictMail."
-msgstr ""
+msgstr "組織のルールにより、このアカウントではこの操作は許可されていません。これは組織のポリシーであり、ictMail の不具合ではありません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/senders.rs
@@ -26663,7 +26535,7 @@ msgstr "その他のアドレス (エイリアス)"
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "Your own certificates and keys are used by ictMail's desktop program: here Digital signatures are checked, and nothing is signed or decrypted."
-msgstr ""
+msgstr "自分の証明書と鍵は ictMail のデスクトップ プログラムで使用されます。ここではデジタル署名の検証のみを行い、署名や復号は行いません。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/oauth_settings.rs
@@ -26697,9 +26569,8 @@ msgstr "Z が上"
 
 #. what a command says
 #: crates/engine/src/cmd/zimbra_mail.rs
-#, fuzzy
-msgid "Zimbra accounts are being tested: start MailCraft with MAILCRAFT_ZIMBRA=1 to try them"
-msgstr "Zimbra アカウントはテスト中です。試すには MAILCRAFT_ZIMBRA=1 を指定して MailCraft を起動してください"
+msgid "Zimbra accounts are being tested: start ictMail with MAILCRAFT_ZIMBRA=1 to try them"
+msgstr "Zimbra アカウントはテスト中です。試すには MAILCRAFT_ZIMBRA=1 を指定して ictMail を起動してください"
 
 #. what a command says
 #: crates/engine/src/cmd/zimbra_mail.rs
@@ -26721,9 +26592,8 @@ msgstr "Zimbra {host} · まだ同期されていません。この部分はま�
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
-#, fuzzy
-msgid "Zimbra {host} · not kept in step: Zimbra accounts are switched off (start MailCraft with MAILCRAFT_ZIMBRA=1 to try them)"
-msgstr "Zimbra {host} · 同期されていません。Zimbra アカウントはオフになっています (試すには MAILCRAFT_ZIMBRA=1 を指定して MailCraft を起動してください)"
+msgid "Zimbra {host} · not kept in step: Zimbra accounts are switched off (start ictMail with MAILCRAFT_ZIMBRA=1 to try them)"
+msgstr "Zimbra {host} · 同期されていません。Zimbra アカウントはオフになっています (試すには MAILCRAFT_ZIMBRA=1 を指定して ictMail を起動してください)"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -26848,7 +26718,7 @@ msgstr "JMAP アカウントのサーバーとアドレスは、メールが取�
 #. what a command says
 #: crates/engine/src/cmd/senders.rs
 msgid "a Microsoft or Exchange account sends from other addresses only as its server allows, which ictMail doesn't ask for yet"
-msgstr ""
+msgstr "Microsoft または Exchange のアカウントでは、サーバーが許可する場合に限り他のアドレスから送信できますが、ictMail はまだその許可を問い合わせていません"
 
 #. why a mail server couldn't be used
 #: crates/net/src/sync.rs
@@ -26876,9 +26746,8 @@ msgstr "分類項目には名前が必要です"
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "a cloud drive put away a copy of the mailbox that MailCraft kept beside it; nothing was changed: have the drive download the files beside the mailbox, and try again"
-msgstr "MailCraft がメールボックスの隣に保管していたコピーを、クラウド ドライブが退避しました。何も変更されていません。メールボックスの隣にあるファイルをクラウド ドライブにダウンロードさせてから、もう一度お試しください"
+msgid "a cloud drive put away a copy of the mailbox that ictMail kept beside it; nothing was changed: have the drive download the files beside the mailbox, and try again"
+msgstr "ictMail がメールボックスの隣に保管していたコピーを、クラウド ドライブが退避しました。何も変更されていません。メールボックスの隣にあるファイルをクラウド ドライブにダウンロードさせてから、もう一度お試しください"
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
@@ -27321,9 +27190,8 @@ msgstr "1 つのアカウントに設定できる差出人アドレスは最大 
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "an encrypted mailbox was kept here, but the mailbox file isn't encrypted, or is gone; it may have been replaced, or a change of its encryption may not have finished: open it in MailCraft's window to say what to do"
-msgstr "ここには暗号化されたメールボックスが保管されていましたが、メールボックス ファイルは暗号化されていないか、存在しません。置き換えられたか、暗号化の変更が終わっていない可能性があります。MailCraft のウィンドウで開いて、どうするかを指定してください"
+msgid "an encrypted mailbox was kept here, but the mailbox file isn't encrypted, or is gone; it may have been replaced, or a change of its encryption may not have finished: open it in ictMail's window to say what to do"
+msgstr "ここには暗号化されたメールボックスが保管されていましたが、メールボックス ファイルは暗号化されていないか、存在しません。置き換えられたか、暗号化の変更が終わっていない可能性があります。ictMail のウィンドウで開いて、どうするかを指定してください"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs
@@ -27588,9 +27456,8 @@ msgstr "サインインするにはユーザー名を入力してください"
 
 #. what a command says
 #: crates/model/src/oauth.rs
-#, fuzzy
-msgid "enter the client id registered for MailCraft at your identity provider"
-msgstr "ID プロバイダーで MailCraft 用に登録したクライアント ID を入力してください"
+msgid "enter the client id registered for ictMail at your identity provider"
+msgstr "ID プロバイダーで ictMail 用に登録したクライアント ID を入力してください"
 
 #. why a mail server couldn't be used
 #: crates/net/src/oauth/discovery.rs
@@ -27795,258 +27662,328 @@ msgstr "icloud.com、me.com、mac.com"
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 msgid "ictMail can now keep {account} in step with Microsoft through Microsoft Graph, the way Outlook on the web does, instead of IMAP. Your folders, flags, categories and drafts then match what you see in Outlook, and your mail keeps coming even where your organisation has turned IMAP off."
-msgstr ""
+msgstr "ictMail は、IMAP の代わりに、Outlook on the web と同じように Microsoft Graph 経由で{account}を Microsoft と同期できるようになりました。フォルダー、フラグ、分類項目、下書きが Outlook での表示と一致し、組織が IMAP を無効にしている場合でもメールを受信できます。"
+
+#. what a command says
+#: crates/engine/src/sync_driver/free_busy.rs
+msgid "ictMail can't ask the server that keeps this calendar when other people are busy: only your own calendar is shown."
+msgstr "ictMail は、この予定表を保存しているサーバーに他のユーザーの空き時間情報を問い合わせできないため、自分の予定表のみが表示されます。"
 
 #. name
 #: crates/engine/src/cmd/rules.rs
 msgid "ictMail can't keep this account's rules on its server"
-msgstr ""
+msgstr "ictMail はこのアカウントのルールをサーバーに保持できません"
+
+#. interface
+#: crates/ui-egui/src/attachment_open.rs
+msgid "ictMail can't open {name} because of its file type."
+msgstr "{name}は ictMail で開けない種類のファイルです。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "ictMail can't sign in to this server this way yet (it wants Kerberos). Ask your administrator whether it can take a user name and password over an encrypted connection."
-msgstr ""
+msgstr "ictMail は、この方法ではこのサーバーにまだサインインできません (Kerberos が必要です)。暗号化された接続でユーザー名とパスワードを使用できるか、管理者に確認してください。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 msgid "ictMail carries the software below. The Rust libraries of its core are listed with their versions in the source repository."
-msgstr ""
+msgstr "ictMail には、以下のソフトウェアが含まれています。コアの Rust ライブラリとそのバージョンは、ソース リポジトリに記載されています。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 msgid "ictMail couldn't open a browser for Microsoft's page."
-msgstr ""
+msgstr "ictMail は Microsoft のページを開くブラウザーを起動できませんでした。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 msgid "ictMail couldn't open a browser for Microsoft's page. Install or enable a browser, then try again."
-msgstr ""
+msgstr "ictMail は Microsoft のページを開くブラウザーを起動できませんでした。ブラウザーをインストールまたは有効にしてから、もう一度お試しください。"
 
 #. interface
 #: crates/ui-egui/src/approval.rs
 msgid "ictMail couldn't open your browser for Microsoft's approval page. Copy the message instead: the link in it opens the same page."
-msgstr ""
+msgstr "ictMail は Microsoft の承認ページを開くブラウザーを起動できませんでした。代わりにメッセージをコピーしてください。メッセージ内のリンクから同じページを開けます。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 msgid "ictMail couldn't save your latest changes yet. It will try again; if the app closes first they may be lost."
-msgstr ""
+msgstr "ictMail は最新の変更をまだ保存できていません。再試行します。その前にアプリが閉じると、変更が失われる可能性があります。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AccountScreens.kt
 msgid "ictMail couldn't set aside the saved mailbox it couldn't read, so changes aren't saved this time. Free up space and restart the app."
-msgstr ""
+msgstr "ictMail は、読み取れなかった保存済みのメールボックスを退避できなかったため、今回は変更が保存されません。空き容量を確保してアプリを再起動してください。"
 
 #. what a command says
 #: crates/model/src/mailbox.rs
 msgid "ictMail doesn't delete a JMAP account's folders yet: the next Send/Receive would bring them back"
-msgstr ""
+msgstr "ictMail は、JMAP アカウントのフォルダーの削除にまだ対応していません。次回の送受信で元に戻ってしまいます"
+
+#. interface
+#: crates/ui-egui/src/dav_settings.rs
+msgid "ictMail doesn't have the account's mail password yet: Send/Receive asks for it. Or tick the box above and type it here."
+msgstr "ictMail はまだアカウントのメール用パスワードを持っていません。送受信で入力を求められます。または、上のチェックボックスをオンにして、ここに入力してください。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "ictMail doesn't know the settings for this address. The servers below are only a guess made from its domain: check them with your provider or administrator before you connect."
-msgstr ""
+msgstr "ictMail はこのアドレスの設定を把握していません。以下のサーバーはドメインからの推測にすぎません。接続する前に、プロバイダーまたは管理者に確認してください。"
 
 #. what a command says
 #: crates/model/src/mailbox.rs
 msgid "ictMail doesn't rename or move a JMAP account's folders yet: its server wouldn't be told"
-msgstr ""
+msgstr "ictMail は、JMAP アカウントのフォルダーの名前変更や移動にまだ対応していません。サーバーに通知されません"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "ictMail doesn't support POP yet. Use your provider's IMAP server instead (usually imap.<your domain>, port 993)."
-msgstr ""
+msgstr "ictMail はまだ POP に対応していません。代わりにプロバイダーの IMAP サーバーを使用してください (通常は imap.<ドメイン名>、ポート 993)。"
+
+#. interface
+#: crates/ui-egui/src/microsoft_removed.rs
+msgid "ictMail has forgotten the sign-in of {address} on this computer. Microsoft keeps it until it expires; to end it now, remove ictMail's access on Microsoft's page."
+msgstr "ictMail はこのコンピューター上の {address} のサインインを消去しました。Microsoft では有効期限が切れるまで残ります。今すぐ終了するには、Microsoft のページで ictMail のアクセスを削除してください。"
+
+#. what a command says
+#: crates/engine/src/cmd/dav_contacts_up.rs
+msgid "ictMail has no copy of this contact's card as its server sent it, so a change could lose something of it"
+msgstr "この連絡先のカードをサーバーが送ったままの形で保存していないため、変更すると一部が失われるおそれがあります"
+
+#. what a command says
+#: crates/engine/src/cmd/rules.rs
+msgid "ictMail hasn't read this rule from the server yet: change it after the next Send/Receive"
+msgstr "ictMail はまだこのルールをサーバーから読み込んでいません: 次の送受信の後で変更してください"
+
+#. interface
+#: crates/ui-egui/src/dav_job.rs
+msgid "ictMail holds as much from the calendar server of {account} as it can: some calendars or events were left out."
+msgstr "ictMail は {account}の予定表サーバーから保持できる分だけを保持しています。一部の予定表またはイベントは含まれていません。"
+
+#. interface
+#: crates/ui-egui/src/dav_contacts_job.rs
+msgid "ictMail holds as much from the contacts server of {account} as it can: some contacts were left out."
+msgstr "ictMail は {account}の連絡先サーバーから保持できる分だけを保持しています。一部の連絡先は含まれていません。"
 
 #. interface
 #: crates/ui-egui/src/software.rs
 msgid "ictMail is drawing without the graphics card, which uses a lot of processor time. Installing or updating the graphics driver usually fixes this."
-msgstr ""
+msgstr "ictMail はグラフィックス カードを使わずに描画しているため、プロセッサの負荷が高くなっています。グラフィックス ドライバーをインストールまたは更新すると、通常は解決します。"
 
 #. interface
 #: crates/ui-egui/src/ribbon.rs
 msgid "ictMail is open source (MIT or Apache-2.0). Every button here runs a command that scripts and agents can run too: see Search Commands."
-msgstr ""
+msgstr "ictMail はオープンソース (MIT または Apache-2.0) です。ここにあるボタンはすべて、スクリプトやエージェントからも実行できるコマンドを実行します。コマンド検索をご覧ください。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/AboutPages.kt
 msgid "ictMail is open source, under the MIT and Apache 2.0 licences."
-msgstr ""
+msgstr "ictMail はオープンソースで、MIT ライセンスと Apache 2.0 ライセンスの下で公開されています。"
+
+#. interface
+#: crates/ui-egui/src/dav_password_ask.rs
+msgid "ictMail is still removing the old password for this server. Try OK again in a moment."
+msgstr "ictMail はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 OK を押してください。"
+
+#. interface
+#: crates/ui-egui/src/dav_settings.rs
+msgid "ictMail is still removing the old password for this server. Try Save again in a moment."
+msgstr "ictMail はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 保存 を押してください。"
 
 #. interface
 #: crates/ui-egui/src/credits.rs
 msgid "ictMail is tested on real mail, by people who use it every day and tell us what goes wrong. Thank you."
-msgstr ""
+msgstr "ictMail は、毎日使っている人たちが実際のメールでテストし、問題を知らせてくれています。ありがとうございます。"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "ictMail is up to date ({version})."
-msgstr ""
+msgstr "ictMail は最新の状態です ({version})。"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs crates/ui-egui/src/shared_permission.rs
 msgid "ictMail isn't allowed to read other people's calendars yet."
-msgstr ""
+msgstr "ictMail は、他の人の予定表を読み取ることをまだ許可されていません。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "ictMail keeps at most {n} keys imported here, and has that many: remove one you don't use, then import this one."
-msgstr ""
+msgstr "ictMail がここにインポートして保持できる鍵は最大 {n} 個で、すでにその数に達しています。使用していない鍵を削除してから、この鍵をインポートしてください。"
 
 #. interface
-#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dialogs.rs
+#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/dav_password_ask.rs crates/ui-egui/src/dav_settings.rs crates/ui-egui/src/dialogs.rs
 msgid "ictMail keeps it in memory until you close the app. It is never written to disk."
-msgstr ""
+msgstr "ictMail は、アプリを閉じるまでメモリに保持します。ディスクには書き込まれません。"
 
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "ictMail keeps the file, still protected by its passphrase, in the system's credential store. Only an ECDSA certificate (P-256 or P-384) is kept this way: an RSA one belongs on a smartcard or token (PKCS#11)."
-msgstr ""
+msgstr "ictMail は、パスフレーズで保護されたままのファイルをシステムの資格情報ストアに保管します。この方法で保管できるのは ECDSA 証明書 (P-256 または P-384) のみです。RSA の証明書は、スマートカードまたはトークン (PKCS#11) に保管してください。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
 msgid "ictMail keeps this account's rules on this computer: the rule runs while ictMail is open."
-msgstr ""
+msgstr "ictMail はこのアカウントのルールをこのコンピューターに保持します。ルールは ictMail を開いている間に実行されます。"
 
 #. what a command says
 #: crates/model/src/mailbox.rs crates/model/src/mailbox_bulk.rs
 msgid "ictMail moves a JMAP account's mail only between the folders its server has: the next Send/Receive would bring it back"
-msgstr ""
+msgstr "ictMail は、JMAP アカウントのメールをサーバーにあるフォルダー間でのみ移動します。次回の送受信で元に戻ってしまいます"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgid "ictMail needs you to sign in again to read your automatic replies: Microsoft's page opens in your browser. Mail and your calendar work as they are meanwhile."
-msgstr ""
+msgstr "自動応答を読み取るには、ictMail で再度サインインする必要があります。ブラウザーで Microsoft のページが開きます。その間も、メールと予定表は通常どおり使用できます。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgid "ictMail needs your permission to change your automatic replies first: File › Info › Ask again."
-msgstr ""
+msgstr "先に、自動応答を変更する権限を ictMail に許可する必要があります: ファイル › 情報 › アクセス許可を求める。"
 
 #. interface
 #: crates/ui-egui/src/account_setup/help.rs
 msgid "ictMail needs your system browser to sign in. You can also use a Google app password."
-msgstr ""
+msgstr "サインインには、システムのブラウザーが必要です。Google のアプリ パスワードを使用することもできます。"
+
+#. interface
+#: crates/ui-egui/src/lib.rs
+msgid "ictMail no longer keeps track of these sign-ins. They may still be in the system's credential store, in entries named ictMail."
+msgstr "ictMail はこれらのサインインを追跡しなくなりました。システムの資格情報ストアの ictMail という名前の項目にまだ残っている可能性があります。"
+
+#. interface
+#: crates/ui-egui/src/security.rs
+msgid "ictMail no longer keeps track of this key. It may still be in the system's credential store, in an entry named ictMail."
+msgstr "ictMail はこの鍵を追跡しなくなりました。システムの資格情報ストアの ictMail という名前の項目にまだ残っている可能性があります。"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "ictMail now installs its updates itself. Turn this off in File › About."
-msgstr ""
+msgstr "ictMail は更新プログラムを自動でインストールするようになりました。オフにするには、ファイル › バージョン情報 を開いてください。"
 
 #. name
 #: crates/engine/src/cmd/rules.rs
 msgid "ictMail reaches this account's rules on the server once it switches to Microsoft Graph"
-msgstr ""
+msgstr "Microsoft Graph に切り替えると、ictMail はこのアカウントのサーバー上のルールにアクセスできるようになります"
 
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "ictMail reads the key without its passphrase and keeps the file, still protected by it, in the system's credential store. The key must have a passphrase and sign with Ed25519 or ECDSA; ictMail asks for the passphrase when you sign."
-msgstr ""
+msgstr "ictMail はパスフレーズなしで鍵を読み取り、パスフレーズで保護されたままのファイルをシステムの資格情報ストアに保管します。鍵にはパスフレーズが必要で、Ed25519 または ECDSA で署名する必要があります。署名するときに、ictMail がパスフレーズを求めます。"
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
 msgid "ictMail sends {host} the address this list gave for unsubscribing, which may identify you to it, and nothing else: no cookies, no sign-in. Like any connection, it also shows your internet address."
-msgstr ""
+msgstr "ictMail は、このリストが配信停止用に示したアドレスのみを{host}に送信します。これにより、利用者が特定される可能性があります。Cookie やサインイン情報は送信しません。通常の接続と同様に、インターネット上のアドレスも相手に伝わります。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
 msgid "ictMail starts with an empty mailbox and leaves the file as it is."
-msgstr ""
+msgstr "ictMail は空のメールボックスで起動し、ファイルはそのまま残します。"
 
 #. interface
 #: crates/ui-egui/src/opening.rs
 msgid "ictMail stopped reading it before it was done."
-msgstr ""
+msgstr "ictMail は、完了前に読み取りを停止しました。"
 
 #. what a command says
 #: crates/engine/src/import_pst.rs
 msgid "ictMail stopped reading the .pst file before it was done: what came in is kept"
-msgstr ""
+msgstr "ictMail は、完了前に .pst ファイルの読み取りを停止しました。取り込み済みのものは保持されます"
 
 #. interface
 #: crates/ui-egui/src/account_setup/exchange.rs
 msgid "ictMail tries the usual places for your address."
-msgstr ""
+msgstr "ictMail は、アドレスに対して一般的な場所を試します。"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
 msgid "ictMail was started with {n} thing that isn't a mail link or a file it opens: it was left alone"
 msgid_plural "ictMail was started with {n} things that aren't mail links or files it opens: they were left alone"
-msgstr[0] ""
+msgstr[0] "メールのリンクでも、開けるファイルでもないものが{n} 個指定されて ictMail が起動しました。それらは無視されました"
 
 #. interface
 #: crates/ui-egui/src/server_sync.rs
 msgid "ictMail wasn't allowed to keep this mailbox in step with Outlook: {error}"
-msgstr ""
+msgstr "ictMail は、このメールボックスを Outlook と同期することを許可されませんでした: {error}"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 msgid "ictMail will have no account afterwards: File › Add Account sets one up again."
-msgstr ""
+msgstr "この後、ictMail にはアカウントがなくなります。ファイル › アカウントの追加 で再び設定できます。"
 
 #. interface
 #: crates/ui-egui/src/close_to_tray.rs
 msgid "ictMail will keep running"
-msgstr ""
+msgstr "ictMail は引き続き実行されます"
 
 #. interface
 #: crates/ui-egui/src/dialogs.rs
 msgid "ictMail will make one appointment called \"ictMail connection check\" in the calendar of {account}, a year from today. It reads it back, changes its time twice (the second time said in this computer's time zone), reads it back each time, and deletes it again. Nothing else in your calendar is read or changed, nobody is invited or written to, and no reminder is set. Afterwards you see what the server answered at each step, and whether what was sent is what the server has."
-msgstr ""
+msgstr "ictMail は、{account}の予定表に、今日から 1 年後の日付で「ictMail connection check」という予定を 1 件作成します。その予定を読み戻し、時刻を 2 回変更し (2 回目はこのコンピューターのタイム ゾーンで指定)、そのたびに読み戻してから、削除します。予定表のそれ以外の内容は読み取りも変更もされず、誰かを招待したり連絡したりすることも、アラームを設定することもありません。完了後に、各手順でのサーバーの応答と、送信した内容がサーバーにあるものと一致しているかどうかが表示されます。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 msgid "ictMail will read and change the shared mailboxes you have access to. Microsoft's page opens in your browser to ask you."
-msgstr ""
+msgstr "ictMail は、アクセス権のある共有メールボックスの読み取りと変更を行います。確認のため、ブラウザーで Microsoft のページが開きます。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 msgid "ictMail will read and change your Microsoft To Do lists and tasks. Microsoft's page opens in your browser to ask you. Until you say yes, your tasks stay on this phone."
-msgstr ""
+msgstr "ictMail は、Microsoft To Do のリストとタスクの読み取りと変更を行います。確認のため、ブラウザーで Microsoft のページが開きます。承諾するまで、タスクはこのスマートフォンに残ります。"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
 msgid "ictMail will send mail from a shared mailbox, as it or on its behalf. Microsoft's page opens in your browser to ask you."
-msgstr ""
+msgstr "ictMail は、共有メールボックスから、そのメールボックスとして、またはその代理としてメールを送信します。確認のため、ブラウザーで Microsoft のページが開きます。"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "ictMail {version} didn't start."
-msgstr ""
+msgstr "ictMail {version}を起動できませんでした。"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "ictMail {version} is available"
-msgstr ""
+msgstr "ictMail {version}を利用できます"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "ictMail {version} is available and fixes a security problem"
-msgstr ""
+msgstr "ictMail {version}を利用できます。セキュリティ上の問題が修正されています"
 
 #. interface
 #: crates/ui-egui/src/updates.rs
 msgid "ictMail {version} wasn't installed: this version is still the one here."
-msgstr ""
+msgstr "ictMail {version}はインストールされませんでした。現在のバージョンのままです。"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
 msgid "ictMail's Google Desktop registration is not yet configured for this build."
-msgstr ""
+msgstr "このビルドでは、ictMail の Google デスクトップ登録がまだ構成されていません。"
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs
+msgid "ictMail's data"
+msgstr "ictMail のデータ"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "ictMail's data has been removed already"
-msgstr ""
+msgstr "ictMail のデータはすでに削除されています"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
 msgid "ictMail's data has been removed: nothing is sent or received"
-msgstr ""
+msgstr "ictMail のデータを削除しました。送受信は行われません"
+
+#. interface
+#: crates/ui-egui/src/data_removal.rs crates/ui-egui/src/lib.rs
+msgid "ictMail's data is being removed"
+msgstr "ictMail のデータを削除しています"
 
 #. interface
 #: crates/ui-egui/src/security.rs
 msgid "ictMail's search for your keys stopped without an answer. Try again."
-msgstr ""
+msgstr "ictMail による鍵の検索が、応答のないまま停止しました。もう一度お試しください。"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -28117,7 +28054,7 @@ msgstr "は消去対象のフォルダーの外にあります。そのままに
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "is part of a mailbox you opened from outside ictMail's own folder: it is yours and was not touched"
-msgstr ""
+msgstr "は ictMail 自身のフォルダーの外から開いたメールボックスの一部です。ユーザーのものなので、手を加えていません"
 
 #. why a command can't run
 #: crates/engine/src/gmail.rs
@@ -28128,7 +28065,7 @@ msgstr "このビルドでは無効になっています"
 #. interface
 #: crates/ui-egui/src/data_removal.rs
 msgid "isn't a folder ictMail keeps its data in: left alone"
-msgstr ""
+msgstr "は ictMail がデータを保存するフォルダーではありません。そのままにしました"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
@@ -29292,9 +29229,8 @@ msgstr "共有メールボックスは、Microsoft Graph で同期されてい�
 
 #. what a command says
 #: crates/model/src/mailbox.rs
-#, fuzzy
-msgid "shared mailboxes require a separate Microsoft sign-in in MailCraft"
-msgstr "共有メールボックスには、MailCraft での個別の Microsoft サインインが必要です"
+msgid "shared mailboxes require a separate Microsoft sign-in in ictMail"
+msgstr "共有メールボックスには、ictMail での個別の Microsoft サインインが必要です"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -29352,9 +29288,8 @@ msgstr "someone@example.org または @example.org"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-#, fuzzy
-msgid "something MailCraft kept there may still be there: unlock it if it is locked, look for entries named MailCraft and delete them, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
-msgstr "MailCraft が保存したものがまだ残っている可能性があります。ロックされている場合は解除し、MailCraft という名前の項目を探して削除してください。ただし、名前に「mailbox-key」を含むものは、削除できなかったとこの一覧に示されていない限り残してください。メールボックスがまだ必要としている可能性があります"
+msgid "something ictMail kept there may still be there: unlock it if it is locked, look for entries named ictMail and delete them, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
+msgstr "ictMail が保存したものがまだ残っている可能性があります。ロックされている場合は解除し、ictMail という名前の項目を探して削除してください。ただし、名前に「mailbox-key」を含むものは、削除できなかったとこの一覧に示されていない限り残してください。メールボックスがまだ必要としている可能性があります"
 
 #. interface
 #: crates/ui-egui/src/forms.rs
@@ -29412,9 +29347,8 @@ msgstr "時刻が近すぎます。現在から 1 分以上先の時刻を選ぶ
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "that isn't a recovery key as MailCraft writes them: look for a mistyped letter or digit"
-msgstr "MailCraft が作成する回復キーの形式ではありません。文字や数字の入力ミスがないか確認してください"
+msgid "that isn't a recovery key as ictMail writes them: look for a mistyped letter or digit"
+msgstr "ictMail が作成する回復キーの形式ではありません。文字や数字の入力ミスがないか確認してください"
 
 #. what a command says
 #: crates/model/src/mailbox.rs
@@ -29443,7 +29377,7 @@ msgstr "この .pst ファイルのパスワードではありません。何も
 #. interface
 #: crates/ui-egui/src
 msgid "that mailbox is open in another ictMail window; close it there first"
-msgstr ""
+msgstr "そのメールボックスは別の ictMail ウィンドウで開かれています。先にそちらで閉じてください"
 
 #. what a command says
 #: crates/engine/src/cmd/graph_send.rs
@@ -29825,9 +29759,8 @@ msgstr "ダウンロードが完了する前に停止しました"
 
 #. interface
 #: crates/ui-egui/src/encryption.rs
-#, fuzzy
-msgid "the draft is kept Encrypted on this computer, and can't be reopened to edit until MailCraft can decrypt"
-msgstr "下書きはこのコンピューター上に暗号化して保存されており、MailCraft が復号できるようになるまで編集のために開き直せません"
+msgid "the draft is kept Encrypted on this computer, and can't be reopened to edit until ictMail can decrypt"
+msgstr "下書きはこのコンピューター上に暗号化して保存されており、ictMail が復号できるようになるまで編集のために開き直せません"
 
 #. interface
 #: crates/ui-egui/src/encryption.rs
@@ -29838,7 +29771,7 @@ msgstr "下書きはこのコンピューター上だけに、書いたままの
 #. why a mail server couldn't be used
 #: crates/proto/src/line.rs
 msgid "the encrypted connection was damaged on the way (this is usually antivirus or firewall software that scans mail connections: turn off its mail or SSL scanning for ictMail, or ask the mail provider)"
-msgstr ""
+msgstr "暗号化された接続が途中で壊れました (多くの場合、メールの接続をスキャンするウイルス対策ソフトやファイアウォールが原因です。ictMail についてはそのメールまたは SSL のスキャンをオフにするか、メール プロバイダーに問い合わせてください)"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/zones.rs crates/engine/src/print_views.rs
@@ -30088,9 +30021,8 @@ msgstr "ID プロバイダーの構成情報によると、このプロバイダ
 
 #. why a mail server couldn't be used
 #: crates/net/src/oauth/discovery.rs
-#, fuzzy
-msgid "the identity provider's description says it doesn't take the protected sign-in (PKCE with S256) MailCraft uses"
-msgstr "ID プロバイダーの構成情報によると、このプロバイダーは MailCraft が使う保護されたサインイン (PKCE と S256) に対応していません"
+msgid "the identity provider's description says it doesn't take the protected sign-in (PKCE with S256) ictMail uses"
+msgstr "ID プロバイダーの構成情報によると、このプロバイダーは ictMail が使う保護されたサインイン (PKCE と S256) に対応していません"
 
 #. what a command says
 #: crates/engine/src/import_pst.rs
@@ -30148,9 +30080,8 @@ msgstr "一覧にはすべてのアカウントのフォルダーが表示され
 
 #. why a mail server couldn't be used
 #: crates/proto/src/oauthbearer.rs
-#, fuzzy
-msgid "the mail server says the sign-in doesn't allow MailCraft to use the mail: sign in again, and allow all it asks for"
-msgstr "メール サーバーによると、このサインインでは MailCraft がメールを使用できません。もう一度サインインし、求められるすべてを許可してください"
+msgid "the mail server says the sign-in doesn't allow ictMail to use the mail: sign in again, and allow all it asks for"
+msgstr "メール サーバーによると、このサインインでは ictMail がメールを使用できません。もう一度サインインし、求められるすべてを許可してください"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/oauthbearer.rs
@@ -30166,9 +30097,8 @@ msgstr "先にメールボックスを保存できなかったため、開いた
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "the mailbox file was replaced by another one meanwhile (a cloud drive or a backup may have put an earlier one back), so the files beside it that weren't gone yet were kept. Close MailCraft, make sure that the mailbox file you want is in place, and start again: File › Info lists what is left"
-msgstr "その間にメールボックス ファイルが別のものに置き換えられたため (クラウド ドライブやバックアップが以前のものを戻した可能性があります)、まだ削除されていなかった隣のファイルは残されました。MailCraft を閉じ、使いたいメールボックス ファイルが正しい場所にあることを確認してから、もう一度起動してください。残っているものは [ファイル] › [情報] に表示されます"
+msgid "the mailbox file was replaced by another one meanwhile (a cloud drive or a backup may have put an earlier one back), so the files beside it that weren't gone yet were kept. Close ictMail, make sure that the mailbox file you want is in place, and start again: File › Info lists what is left"
+msgstr "その間にメールボックス ファイルが別のものに置き換えられたため (クラウド ドライブやバックアップが以前のものを戻した可能性があります)、まだ削除されていなかった隣のファイルは残されました。ictMail を閉じ、使いたいメールボックス ファイルが正しい場所にあることを確認してから、もう一度起動してください。残っているものは [ファイル] › [情報] に表示されます"
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
@@ -30184,9 +30114,8 @@ msgstr "メールボックスにフォルダーがありません"
 
 #. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
-#, fuzzy
-msgid "the mailbox is open in another MailCraft: close it there, and try again"
-msgstr "メールボックスは別の MailCraft で開かれています。そちらで閉じてから、もう一度お試しください"
+msgid "the mailbox is open in another ictMail: close it there, and try again"
+msgstr "メールボックスは別の ictMail で開かれています。そちらで閉じてから、もう一度お試しください"
 
 #. what a command says
 #: crates/engine/src/session.rs
@@ -30292,9 +30221,8 @@ msgstr "名前を検索できませんでした"
 
 #. interface
 #: crates/ui-egui/src/data_removal.rs
-#, fuzzy
-msgid "the names of some sign-ins and private keys kept there couldn't be read, so they may still be there: look for entries named MailCraft, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
-msgstr "そこに保管されている一部のサインイン情報と秘密鍵の名前を読み取れなかったため、まだ残っている可能性があります。MailCraft という名前の項目を探してください。ただし、名前に「mailbox-key」を含むものは、削除できなかったとこの一覧に示されていない限り残してください。メールボックスがまだ必要としている可能性があります"
+msgid "the names of some sign-ins and private keys kept there couldn't be read, so they may still be there: look for entries named ictMail, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
+msgstr "そこに保管されている一部のサインイン情報と秘密鍵の名前を読み取れなかったため、まだ残っている可能性があります。ictMail という名前の項目を探してください。ただし、名前に「mailbox-key」を含むものは、削除できなかったとこの一覧に示されていない限り残してください。メールボックスがまだ必要としている可能性があります"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
@@ -30497,7 +30425,7 @@ msgstr "サーバーが、送信されていないパスワードを受け付け
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
 msgid "the server and ictMail found no encryption in common; often the server offers only older encryption (CBC suites) that ictMail doesn't use, and its administrator can turn on the AES-GCM suites"
-msgstr ""
+msgstr "サーバーと ictMail に共通の暗号化方式がありませんでした。サーバーが ictMail の使わない古い暗号化 (CBC スイート) しか提供していないことがよくあります。サーバーの管理者が AES-GCM スイートを有効にできます"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/imap/idle.rs crates/proto/src/imap/mod.rs crates/proto/src/imap/status.rs
@@ -30730,7 +30658,7 @@ msgstr "サーバーにはアクセス トークンでサインインする方�
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
 msgid "the server offers only older encryption (CBC suites) that ictMail doesn't use; its administrator can turn on the AES-GCM suites"
-msgstr ""
+msgstr "サーバーが ictMail の使わない古い暗号化 (CBC スイート) しか提供していません。サーバーの管理者が AES-GCM スイートを有効にできます"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
@@ -30807,12 +30735,12 @@ msgstr "サーバーが 1 つのコマンドに対して大きすぎる応答を
 #. why a mail server couldn't be used
 #: crates/proto/src/imap/mod.rs
 msgid "the server sent {claimed} bytes in one piece, more than the {mb} MB ictMail accepts"
-msgstr ""
+msgstr "サーバーが{claimed} バイトを 1 つのまとまりで送ってきました。ictMail が受け付ける {mb} MB を超えています"
 
 #. why a mail server couldn't be used
 #: crates/proto/src/line.rs
 msgid "the server sent {n} bytes in one piece, more than ictMail accepts"
-msgstr ""
+msgstr "サーバーが{n} バイトを 1 つのまとまりで送ってきました。ictMail が受け付ける量を超えています"
 
 #. why a mail server couldn't be used
 #: crates/net/src/transport.rs
@@ -31242,9 +31170,8 @@ msgstr "このアカウントのサインインは GNOME オンライン アカ�
 
 #. name
 #: crates/model/src/sync.rs
-#, fuzzy
-msgid "this address is a Microsoft 365 group's, and MailCraft can't open a group's mailbox yet"
-msgstr "このアドレスは Microsoft 365 グループのもので、MailCraft はまだグループのメールボックスを開けません"
+msgid "this address is a Microsoft 365 group's, and ictMail can't open a group's mailbox yet"
+msgstr "このアドレスは Microsoft 365 グループのもので、ictMail はまだグループのメールボックスを開けません"
 
 #. interface
 #: crates/ui-egui/src/reading/unsubscribe.rs
@@ -31296,9 +31223,8 @@ msgstr "このダウンロードは{name}ではなく別のアカウントのも
 
 #. what a command says
 #: crates/engine/src/cmd/compose.rs
-#, fuzzy
-msgid "this draft is kept Encrypted to your own key, and opening a draft kept Encrypted to edit isn't possible in this version of MailCraft yet: what you wrote is safe here, and it can still be deleted"
-msgstr "この下書きはあなた自身の鍵で暗号化して保存されています。暗号化して保存された下書きを編集のために開くことは、このバージョンの MailCraft ではまだできません。書いた内容はここで安全に保たれており、下書きは削除できます"
+msgid "this draft is kept Encrypted to your own key, and opening a draft kept Encrypted to edit isn't possible in this version of ictMail yet: what you wrote is safe here, and it can still be deleted"
+msgstr "この下書きはあなた自身の鍵で暗号化して保存されています。暗号化して保存された下書きを編集のために開くことは、このバージョンの ictMail ではまだできません。書いた内容はここで安全に保たれており、下書きは削除できます"
 
 #. what a command says
 #: crates/engine/src/cmd/compose.rs
@@ -31416,9 +31342,8 @@ msgstr "このメッセージはダウンロードされていません。オン
 
 #. what a command says
 #: crates/engine/src/cmd/compose.rs crates/engine/src/cmd/graph_send.rs
-#, fuzzy
-msgid "this message was Encrypted when it was sent, and can't be sent again from here until MailCraft can decrypt"
-msgstr "このメッセージは送信時に暗号化されていたため、MailCraft が復号できるようになるまで、ここから再送信できません"
+msgid "this message was Encrypted when it was sent, and can't be sent again from here until ictMail can decrypt"
+msgstr "このメッセージは送信時に暗号化されていたため、ictMail が復号できるようになるまで、ここから再送信できません"
 
 #. what a command says
 #: crates/engine/src/cmd/dav_sync.rs
@@ -31428,9 +31353,8 @@ msgstr "この読み取りは、予定表サーバーの以前の設定で行わ
 
 #. what a command says
 #: crates/engine/src/cmd/rules.rs
-#, fuzzy
-msgid "this rule has parts the server knows but MailCraft doesn't: it can be switched on or off, moved or deleted only"
-msgstr "このルールにはサーバーが認識しているが MailCraft が認識していない部分があります。オン/オフの切り替え、移動、削除のみ可能です"
+msgid "this rule has parts the server knows but ictMail doesn't: it can be switched on or off, moved or deleted only"
+msgstr "このルールにはサーバーが認識しているが ictMail が認識していない部分があります。オン/オフの切り替え、移動、削除のみ可能です"
 
 #. what a command says
 #: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar/selection.rs
@@ -31608,19 +31532,19 @@ msgstr "Microsoft がサインインを受け付けなくなりました。"
 #: crates/ui-egui/src/auto_replies.rs
 msgctxt "why automatic replies weren't changed"
 msgid "ictMail needs your permission first (File › Info › Ask again)."
-msgstr ""
+msgstr "先に ictMail に許可が必要です (ファイル › 情報 › アクセス許可を求める)。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgctxt "why automatic replies weren't changed"
 msgid "ictMail wasn't allowed to change them."
-msgstr ""
+msgstr "ictMail は変更を許可されていませんでした。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgctxt "why automatic replies weren't changed"
 msgid "sign in again to let ictMail read them (File › Info)."
-msgstr ""
+msgstr "ictMail が読み取れるよう、もう一度サインインしてください (ファイル › 情報)。"
 
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
@@ -31633,7 +31557,7 @@ msgstr "オフラインで作業しています。"
 #: crates/ui-egui/src/auto_replies.rs
 msgctxt "why automatic replies weren't changed"
 msgid "your organisation doesn't let ictMail change them."
-msgstr ""
+msgstr "組織の設定により、ictMail は変更できません。"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
@@ -31646,13 +31570,13 @@ msgstr "このデスクトップでは通知サービスが応答しません。
 #: crates/ui-egui/src/alerts.rs
 msgctxt "why desktop alerts can't be shown"
 msgid "this copy doesn't run from the ictMail app."
-msgstr ""
+msgstr "このコピーは ictMail アプリから実行されていません。"
 
 #. interface
 #: crates/ui-egui/src/alerts.rs
 msgctxt "why desktop alerts can't be shown"
 msgid "this copy of ictMail wasn't installed with its installer (.msi), so Windows doesn't know it."
-msgstr ""
+msgstr "この ictMail はインストーラー (.msi) でインストールされていないため、Windows に認識されていません。"
 
 #. interface
 #: crates/ui-egui/src/send_later.rs
@@ -31747,7 +31671,7 @@ msgstr "{account}を Microsoft Graph に切り替えられませんでした: {w
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
 msgid "{account} is switching to Microsoft Graph, but ictMail can't reach its IMAP server to send what is waiting there first."
-msgstr ""
+msgstr "{account}を Microsoft Graph に切り替えようとしていますが、ictMail が IMAP サーバーに接続できないため、そこで待機中のものを先に送信できません。"
 
 #. interface
 #: crates/ui-egui/src/graph_switch.rs
@@ -31812,14 +31736,13 @@ msgstr "{address}を開けませんでした: {error}"
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
-#, fuzzy
-msgid "{address} is a Microsoft 365 group, not a shared mailbox. MailCraft can't open a group's mailbox yet."
-msgstr "{address} は Microsoft 365 グループで、共有メールボックスではありません。MailCraft はまだグループのメールボックスを開けません。"
+msgid "{address} is a Microsoft 365 group, not a shared mailbox. ictMail can't open a group's mailbox yet."
+msgstr "{address} は Microsoft 365 グループで、共有メールボックスではありません。ictMail はまだグループのメールボックスを開けません。"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
 msgid "{address} is a Microsoft 365 group. Its calendar opens once your organisation's administrator allows ictMail to read groups (Group.Read.All); ictMail keeps the address until then."
-msgstr ""
+msgstr "{address} は Microsoft 365 グループです。組織の管理者が ictMail にグループの読み取り (Group.Read.All) を許可すると予定表が開きます。それまで ictMail はアドレスを保持します。"
 
 #. interface
 #: crates/ui-egui/src/open_shared.rs
@@ -32100,7 +32023,7 @@ msgstr "{line} · 前回の実行で読み取れませんでした: {folders}"
 #. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgid "{line} · ictMail may change them"
-msgstr ""
+msgstr "{line} · ictMail が変更する場合があります"
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -32358,7 +32281,7 @@ msgstr "{name}は Zimbra アカウントではありません"
 #. what a command says
 #: crates/engine/src/cmd/file.rs
 msgid "{name} isn't a ictMail mailbox"
-msgstr ""
+msgstr "{name}は ictMail のメールボックスではありません"
 
 #. what a command says
 #: crates/engine/src/cmd/file.rs
@@ -32531,7 +32454,7 @@ msgstr "{name}: メッセージ ファイルではありません"
 #. what a command says
 #: crates/engine/src/io.rs
 msgid "{name}: not a message, calendar or contact file ictMail reads"
-msgstr ""
+msgstr "{name}: メッセージ、予定表、連絡先のうち ictMail が読み取れるファイルではありません"
 
 #. android
 #: apps/mailcraft-android/app/src/main/kotlin/work/mailcraft/android/Accounts.kt
@@ -33464,7 +33387,7 @@ msgstr[0] "{scope}での結果 {n} 件"
 #: crates/ui-egui/src/forms.rs
 msgid "{n} rule deleted here is still on the server until ictMail may change the server's rules (File › Info › Ask again)."
 msgid_plural "{n} rules deleted here are still on the server until ictMail may change the server's rules (File › Info › Ask again)."
-msgstr[0] ""
+msgstr[0] "ictMail がサーバーのルールを変更できるようになる (ファイル › 情報 › アクセス許可を求める) まで、ここで削除したルール {n} 件はサーバーに残ります。"
 
 #. what a command says
 #: crates/engine/src/cmd/gone_folders.rs
@@ -33729,7 +33652,7 @@ msgstr "{said}。{left}{more}"
 #. interface
 #: crates/ui-egui/src/lib.rs
 msgid "{saving} · ictMail closes when it is done"
-msgstr ""
+msgstr "{saving} · 完了すると ictMail が閉じます"
 
 #. interface
 #: crates/ui-egui/src/lib.rs
@@ -33832,7 +33755,7 @@ msgstr "{what} ({already})"
 #. what a command says
 #: crates/engine/src/cmd/account.rs
 msgid "{who} was added by a newer version of ictMail, {then}"
-msgstr ""
+msgstr "{who}は、より新しいバージョンの ictMail によって追加されました。{then}"
 
 #. interface
 #: crates/ui-egui/src/import_pst.rs
@@ -33843,7 +33766,7 @@ msgstr "{why} 取り込まれたものは残ります。残りは、もう一度
 #. interface
 #: crates/ui-egui/src/lib.rs
 msgid "{why}, so sign-ins aren't remembered: ictMail asks again each time it starts."
-msgstr ""
+msgstr "{why}。そのため、サインインは記憶されません。ictMail は起動のたびにもう一度確認します。"
 
 #. interface
 #: crates/ui-egui/src/shared_mailboxes.rs
@@ -33953,6 +33876,415 @@ msgstr "−バイナリ"
 #, fuzzy
 msgid "−Lines"
 msgstr "−行"
+
+#, fuzzy
+#~ msgid "A desktop alert for the mail this rule acts on as it arrives, while MailCraft isn't the window in front, even when the one for new mail is off in File › Options"
+#~ msgstr "このルールが適用されるメールが届いたとき、MailCraft が最前面のウィンドウでなくても表示されるデスクトップ通知。ファイル › オプションで新着メールの通知をオフにしていても表示されます"
+
+#, fuzzy
+#~ msgid "Another MailCraft tab keeps the mailbox stored in this browser, or that isn't known yet: the other mailbox isn't saved here. Once this tab may, only Replace the Stored Mailbox writes it over the stored one, for good."
+#~ msgstr "このブラウザーに保存されたメールボックスは別の MailCraft タブが管理しているか、まだ分かりません。もう一方のメールボックスはここに保存されません。このタブで可能になったときも、保存されたメールボックスを完全に上書きするのは「保存されたメールボックスを置き換え」だけです。"
+
+#, fuzzy
+#~ msgid "Bring mail from your GNOME accounts into MailCraft."
+#~ msgstr "GNOME アカウントから MailCraft にメールを取り込みます。"
+
+#, fuzzy
+#~ msgid "Each ticked sender's newest message says how: MailCraft asks first."
+#~ msgstr "選択した送信者の最新のメッセージに方法が書かれています。MailCraft は先に確認します。"
+
+#, fuzzy
+#~ msgid "From the organisation's address book of {account}, held in memory while MailCraft runs and never saved: Add to Contacts keeps a copy on this computer."
+#~ msgstr "{account}の組織のアドレス帳から取得したものです。MailCraft の実行中だけメモリに保持され、保存はされません。[連絡先に追加] を使うと、このコンピューターにコピーが残ります。"
+
+#, fuzzy
+#~ msgid "If you use what is there now, the mail MailCraft keeps here from now on isn't encrypted. Encrypted content beside it is left where it is."
+#~ msgstr "今あるものを使うと、これ以降 MailCraft がここに保管するメールは暗号化されません。隣にある暗号化された内容は元の場所に残ります。"
+
+#~ msgid "If your organization blocks MailCraft, ask its Workspace administrator. That page may not return here: cancel, then retry when access is granted or use an app password if allowed."
+#~ msgstr "組織が MailCraft をブロックしている場合は、Workspace の管理者にお問い合わせください。このページからここに戻らない場合があります。その場合はキャンセルし、アクセスが許可されてから再試行するか、許可されていればアプリ パスワードを使用してください。"
+
+#, fuzzy
+#~ msgid "It doesn't protect the mailbox while you are signed in to this computer. Messages you export or save, attachments you open and MailCraft's settings aren't encrypted. An older MailCraft can't open the mailbox. Search builds its index anew at each start."
+#~ msgstr "このコンピューターにサインインしている間は、メールボックスは保護されません。エクスポートまたは保存したメッセージ、開いた添付ファイル、MailCraft の設定は暗号化されません。古いバージョンの MailCraft ではこのメールボックスを開けません。検索の索引は起動のたびに作り直されます。"
+
+#, fuzzy
+#~ msgid "It is compressed with bzip2, which MailCraft can't open yet."
+#~ msgstr "bzip2 で圧縮されています。MailCraft はまだこれを開けません。"
+
+#, fuzzy
+#~ msgid "It is held in memory until MailCraft closes, and never saved. Send Again sends a message that waits for it; an Encrypted message is opened again at once."
+#~ msgstr "MailCraft を閉じるまでメモリに保持され、保存されることはありません。再送信は、これを待っているメッセージを送信します。暗号化されたメッセージはすぐにもう一度開かれます。"
+
+#, fuzzy
+#~ msgid "It was downloaded before MailCraft kept the bytes it came as: Check Again downloads them."
+#~ msgstr "MailCraft が届いたときのバイトを保持するようになる前にダウンロードされました。再確認でダウンロードします。"
+
+#, fuzzy
+#~ msgid "Mail, or the module that was open when MailCraft was closed: Mail, Calendar, People or Tasks."
+#~ msgstr "メール、または MailCraft を閉じたときに開いていたモジュール (メール、予定表、連絡先、タスク)。"
+
+#, fuzzy
+#~ msgid "MailCraft can't ask the server that keeps this calendar when other people are busy: only your own calendar is shown."
+#~ msgstr "MailCraft は、この予定表を保存しているサーバーに他のユーザーの空き時間情報を問い合わせできないため、自分の予定表のみが表示されます。"
+
+#, fuzzy
+#~ msgid "MailCraft can't open {name} because of its file type."
+#~ msgstr "{name}は MailCraft で開けない種類のファイルです。"
+
+#, fuzzy
+#~ msgid "MailCraft doesn't have the account's mail password yet: Send/Receive asks for it. Or tick the box above and type it here."
+#~ msgstr "MailCraft はまだアカウントのメール用パスワードを持っていません。送受信で入力を求められます。または、上のチェックボックスをオンにして、ここに入力してください。"
+
+#, fuzzy
+#~ msgid "MailCraft has forgotten the sign-in of {address} on this computer. Microsoft keeps it until it expires; to end it now, remove MailCraft's access on Microsoft's page."
+#~ msgstr "MailCraft はこのコンピューター上の {address} のサインインを消去しました。Microsoft では有効期限が切れるまで残ります。今すぐ終了するには、Microsoft のページで MailCraft のアクセスを削除してください。"
+
+#, fuzzy
+#~ msgid "MailCraft has no copy of this contact's card as its server sent it, so a change could lose something of it"
+#~ msgstr "この連絡先のカードをサーバーが送ったままの形で保存していないため、変更すると一部が失われるおそれがあります"
+
+#, fuzzy
+#~ msgid "MailCraft hasn't read this rule from the server yet: change it after the next Send/Receive"
+#~ msgstr "MailCraft はまだこのルールをサーバーから読み込んでいません: 次の送受信の後で変更してください"
+
+#, fuzzy
+#~ msgid "MailCraft holds as much from the calendar server of {account} as it can: some calendars or events were left out."
+#~ msgstr "MailCraft は {account}の予定表サーバーから保持できる分だけを保持しています。一部の予定表またはイベントは含まれていません。"
+
+#, fuzzy
+#~ msgid "MailCraft holds as much from the contacts server of {account} as it can: some contacts were left out."
+#~ msgstr "MailCraft は {account}の連絡先サーバーから保持できる分だけを保持しています。一部の連絡先は含まれていません。"
+
+#, fuzzy
+#~ msgid "MailCraft is still removing the old password for this server. Try OK again in a moment."
+#~ msgstr "MailCraft はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 OK を押してください。"
+
+#, fuzzy
+#~ msgid "MailCraft is still removing the old password for this server. Try Save again in a moment."
+#~ msgstr "MailCraft はこのサーバーの古いパスワードをまだ削除しています。しばらくしてからもう一度 保存 を押してください。"
+
+#, fuzzy
+#~ msgid "MailCraft keeps it in memory until you close the app. It is never written to disk."
+#~ msgstr "MailCraft は、アプリを閉じるまでメモリに保持します。ディスクには書き込まれません。"
+
+#, fuzzy
+#~ msgid "MailCraft no longer keeps track of these sign-ins. They may still be in the system's credential store, in entries named MailCraft."
+#~ msgstr "MailCraft はこれらのサインインを追跡しなくなりました。システムの資格情報ストアの MailCraft という名前の項目にまだ残っている可能性があります。"
+
+#, fuzzy
+#~ msgid "MailCraft no longer keeps track of this key. It may still be in the system's credential store, in an entry named MailCraft."
+#~ msgstr "MailCraft はこの鍵を追跡しなくなりました。システムの資格情報ストアの MailCraft という名前の項目にまだ残っている可能性があります。"
+
+#, fuzzy
+#~ msgid "MailCraft's data"
+#~ msgstr "MailCraft のデータ"
+
+#, fuzzy
+#~ msgid "MailCraft's data is being removed"
+#~ msgstr "MailCraft のデータを削除しています"
+
+#, fuzzy
+#~ msgid "Managed by MailCraft"
+#~ msgstr "メールクラフトによって管理されています"
+
+#, fuzzy
+#~ msgid "Microsoft didn't allow MailCraft to send this account's mail: it waits in the Outbox"
+#~ msgstr "Microsoft は MailCraft にこのアカウントのメールの送信を許可しませんでした: 送信トレイで待機しています"
+
+#, fuzzy
+#~ msgid "Not kept in this browser yet: checking whether another MailCraft tab keeps the mailbox stored here. Nothing is saved until that is known; if it takes long, keep your work as a file with Open & Export."
+#~ msgstr "まだこのブラウザーに保存されていません。別の MailCraft タブがここに保存されたメールボックスを管理しているか確認しています。確認できるまで何も保存しません。時間がかかる場合は「開く/エクスポート」で作業をファイルに保存してください。"
+
+#, fuzzy
+#~ msgid "Not kept in this browser: another MailCraft tab keeps the mailbox stored here. Close that tab: this one then keeps it (or says if it changed meanwhile). Until then, keep your work as a file with Open & Export."
+#~ msgstr "このブラウザーに保存されていません。別の MailCraft タブがここに保存されたメールボックスを管理しています。そのタブを閉じると、このタブが管理します (その間に変更されていれば、そう表示します)。それまでは「開く/エクスポート」で作業をファイルに保存してください。"
+
+#, fuzzy
+#~ msgid "Not kept in this browser: the mailbox stored here isn't the one in this window (another MailCraft tab saved it, or another mailbox was opened here). Reload this page to see the stored one, keep this one as a file with Open & Export, or choose Replace the Stored Mailbox (File › Info)."
+#~ msgstr "このブラウザーに保存されていません。ここに保存されたメールボックスはこのウィンドウのものではありません (別の MailCraft タブが保存したか、ここで別のメールボックスを開きました)。保存されたものを見るにはページを再読み込みし、このメールボックスは「開く/エクスポート」でファイルに保存するか、「保存されたメールボックスを置き換え」(ファイル › 情報) を選んでください。"
+
+#, fuzzy
+#~ msgid "Nothing is replaced while another MailCraft tab keeps the mailbox stored here. Close that tab first."
+#~ msgstr "別の MailCraft タブがここに保存されたメールボックスを管理している間は、何も置き換えません。先にそのタブを閉じてください。"
+
+#, fuzzy
+#~ msgid "Nothing is replaced while the page checks whether another MailCraft tab keeps the mailbox stored here. Try again in a moment."
+#~ msgstr "別の MailCraft タブがここに保存されたメールボックスを管理しているか確認している間は、何も置き換えません。少し待ってからもう一度お試しください。"
+
+#, fuzzy
+#~ msgid "Once the server has taken it, MailCraft keeps it in your system's credential store, as File › Options lets it."
+#~ msgstr "サーバーが受け入れると、MailCraft はファイル › オプションの設定に従って、システムの資格情報ストアに保存します。"
+
+#, fuzzy
+#~ msgid "Part of the settings can't be read yet, so sign-ins remembered for other mailboxes may still be in the credential store. MailCraft removes them once it can read which they are."
+#~ msgstr "設定の一部をまだ読み取れないため、ほかのメールボックス用に記憶されたサインイン情報が資格情報ストアに残っている可能性があります。どれであるかを読み取れるようになったら、MailCraft が削除します。"
+
+#, fuzzy
+#~ msgid "Remove MailCraft's Data"
+#~ msgstr "MailCraft のデータの削除"
+
+#, fuzzy
+#~ msgid "Remove MailCraft's data from this browser…"
+#~ msgstr "このブラウザーから MailCraft のデータを削除…"
+
+#, fuzzy
+#~ msgid "Save doesn't keep what was found on {hosts}: MailCraft didn't ask you about it. Type its address to use it."
+#~ msgstr "{hosts} で見つかったものは保存されません。MailCraft はそれについて確認していません。使うにはそのアドレスを入力してください。"
+
+#, fuzzy
+#~ msgid "Saving sends nothing itself. MailCraft then reads the servers on its own."
+#~ msgstr "保存するだけでは何も送信されません。その後、MailCraft が自動でサーバーを読み取ります。"
+
+#, fuzzy
+#~ msgid "Sign in again to create a separate account in MailCraft."
+#~ msgstr "再度サインインして、MailCraft に別のアカウントを作成します。"
+
+#, fuzzy
+#~ msgid "Some of your settings (such as remembered senders and recent files) can't be read: their key isn't in this computer's credential store. MailCraft keeps them, and they come back when the key does."
+#~ msgstr "設定の一部 (記憶した差出人や最近使ったファイルなど) を読み取れません。その鍵がこのコンピューターの資格情報ストアにないためです。MailCraft は設定を保持しており、鍵が戻れば設定も元に戻ります。"
+
+#, fuzzy
+#~ msgid "Take everything MailCraft keeps here with you when you are done with a shared computer."
+#~ msgstr "共有のコンピューターを使い終わったら、MailCraft がここに保存しているものをすべて削除して、何も残さないようにしてください。"
+
+#, fuzzy
+#~ msgid "The GNOME account connection changed. Remove it from MailCraft and link it again to keep mail from different servers separate."
+#~ msgstr "GNOME アカウントの接続が変更されました。これを MailCraft から削除し、再度リンクして、異なるサーバーからのメールを分離します。"
+
+#, fuzzy
+#~ msgid "The account is removed, but its sign-in could not be revoked at Google. In your Google Account, remove MailCraft under Third-party connections."
+#~ msgstr "アカウントは削除されましたが、Google でのログインを取り消せませんでした。Google アカウントの「サードパーティの接続」で MailCraft を削除してください。"
+
+#, fuzzy
+#~ msgid "The calendar server of {account} answered with errors, so some events may be out of date. MailCraft will try again later."
+#~ msgstr "{account}の予定表サーバーからエラーが返されたため、一部のイベントが最新でない可能性があります。MailCraft は後で再試行します。"
+
+#, fuzzy
+#~ msgid "The calendar server of {account} wouldn't sign in. MailCraft will try again later, or when the password changes."
+#~ msgstr "{account}の予定表サーバーにサインインできませんでした。MailCraft は後で、またはパスワードが変更された時に再試行します。"
+
+#, fuzzy
+#~ msgid "The contacts server of {account} answered with errors, so some contacts may be out of date. MailCraft will try again later."
+#~ msgstr "{account}の連絡先サーバーからエラーが返されたため、一部の連絡先が最新でない可能性があります。MailCraft は後で再試行します。"
+
+#, fuzzy
+#~ msgid "The contacts server of {account} wouldn't sign in. MailCraft will try again later, or when the password changes."
+#~ msgstr "{account}の連絡先サーバーにサインインできませんでした。MailCraft は後で、またはパスワードが変更された時に再試行します。"
+
+#, fuzzy
+#~ msgid "The mail, attachments, calendars and contacts MailCraft keeps on this computer are encrypted, with a key kept in the system's credential store. Whoever gets at the disk or a copy of the files can't read them without it."
+#~ msgstr "MailCraft がこのコンピューターに保存しているメール、添付ファイル、予定表、連絡先は、システムの資格情報ストアに保管された鍵で暗号化されます。ディスクやファイルのコピーを手に入れた人も、その鍵がなければ読み取れません。"
+
+#, fuzzy
+#~ msgid "The number of unread messages in the Inboxes of your own accounts, on MailCraft's icon in the Dock. Shared mailboxes, mail on this computer, Junk and other folders aren't counted. macOS's notification settings for MailCraft can hide it too."
+#~ msgstr "自分のアカウントの受信トレイにある未読メッセージの数を、Dock の MailCraft アイコンに表示します。共有メールボックス、このコンピューター上のメール、迷惑メール、その他のフォルダーは数えません。macOS の MailCraft の通知設定によって非表示になることもあります。"
+
+#, fuzzy
+#~ msgid "The one registered for MailCraft"
+#~ msgstr "MailCraft 用に登録したもの"
+
+#, fuzzy
+#~ msgid "The server answered some requests with errors. MailCraft asks again later."
+#~ msgstr "サーバーが一部の要求にエラーで応答しました。MailCraft は後でもう一度確認します。"
+
+#, fuzzy
+#~ msgid "The server can't keep this change: {why}. Untick the box to take the rule off the server and run it on this computer, while MailCraft is open."
+#~ msgstr "サーバーはこの変更を保持できません: {why}。チェックを外すと、ルールをサーバーから外し、MailCraft が開いている間このコンピューターで実行します。"
+
+#, fuzzy
+#~ msgid "The server couldn't be reached. MailCraft tries again later."
+#~ msgstr "サーバーに接続できませんでした。MailCraft は後で再試行します。"
+
+#, fuzzy
+#~ msgid "The server wants a way of signing in that MailCraft can't do yet."
+#~ msgstr "サーバーが、MailCraft がまだ対応していないサインイン方法を求めています。"
+
+#, fuzzy
+#~ msgid "The system's credential store couldn't keep the key and give it back, so the mailbox wasn't encrypted: without it MailCraft couldn't open the mailbox at the next start."
+#~ msgstr "システムの資格情報ストアが鍵を保管して返すことができなかったため、メールボックスは暗号化されませんでした。鍵がないと、MailCraft は次回の起動時にメールボックスを開けなくなります。"
+
+#, fuzzy
+#~ msgid "The system's credential store keeps it for next time when you let MailCraft remember sign-ins. It is never written to the mailbox."
+#~ msgstr "MailCraft にサインイン情報の記憶を許可すると、システムの資格情報ストアが次回のために保存します。メールボックスに書き込まれることはありません。"
+
+#, fuzzy
+#~ msgid "These are still there, because they couldn't be removed or hold something that couldn't be read or isn't MailCraft's. Remove them yourself once you don't need them:"
+#~ msgstr "次のものがまだ残っています。削除できなかったか、読み取れないものや MailCraft のものではないものが含まれているためです。不要になったら、ご自身で削除してください:"
+
+#, fuzzy
+#~ msgid "These are still there: they couldn't be removed, hold something that couldn't be read or isn't MailCraft's, or may belong to another mailbox. They may hold mail that isn't encrypted. Remove them yourself once you don't need them:"
+#~ msgstr "次のものがまだ残っています。削除できなかったか、読み取れないものや MailCraft のものではないものが含まれているか、別のメールボックスのものである可能性があります。暗号化されていないメールが含まれている可能性があります。不要になったら、ご自身で削除してください:"
+
+#, fuzzy
+#~ msgid "These folders of the mailbox were moved aside. If mail is missing its text or attachments, close MailCraft and give the folder its old name again, without “.aside-” and what follows it. Delete them yourself once nothing is missing:"
+#~ msgstr "メールボックスのこれらのフォルダーは別の場所によけられました。メールの本文や添付ファイルが欠けている場合は、MailCraft を閉じ、「.aside-」とそれに続く部分を除いた元の名前にフォルダーを戻してください。何も欠けていないことを確認したら、ご自身で削除してください:"
+
+#, fuzzy
+#~ msgid "These settings will no longer be {provider}'s: MailCraft will treat this account as one with your own identity provider, starting from the values above, and you'll sign in again."
+#~ msgstr "これらの設定は {provider} のものではなくなります。MailCraft はこのアカウントを、上の値を初期値として独自の ID プロバイダーを使うアカウントとして扱い、再度サインインが必要になります。"
+
+#, fuzzy
+#~ msgid "This account is managed by GNOME Online Accounts. Change its connection or repair its sign-in there. Removing it from MailCraft leaves it in GNOME."
+#~ msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。そこで接続を変更するか、サインインを修復します。 MailCraft から削除すると、GNOME に残ります。"
+
+#, fuzzy
+#~ msgid "This account is managed by GNOME Online Accounts. Use a GOA-capable MailCraft desktop on Linux."
+#~ msgstr "このアカウントは GNOME オンライン アカウントによって管理されます。 Linux 上で GOA 対応の MailCraft デスクトップを使用します。"
+
+#, fuzzy
+#~ msgid "This account needs separate setup in this version of MailCraft."
+#~ msgstr "このアカウントは、このバージョンの MailCraft では別のセットアップが必要です。"
+
+#, fuzzy
+#~ msgid "This account signs in to its outgoing server, but the server offers no sign-in MailCraft supports."
+#~ msgstr "このアカウントは送信サーバーにサインインしますが、サーバーは MailCraft が対応するサインイン方法を提供していません。"
+
+#, fuzzy
+#~ msgid "This appointment's document on the calendar server holds more than MailCraft shows of it (more days, people, or more than one appointment), so it can't be changed or deleted from here: do that on the server."
+#~ msgstr "カレンダー サーバー上のこの予定のドキュメントには、MailCraft が表示している以上の内容 (ほかの日、参加者、または複数の予定) が含まれています。そのため、ここからは変更も削除もできません。サーバーで行ってください。"
+
+#, fuzzy
+#~ msgid "This can't be stopped. When it is done, MailCraft says what couldn't be removed, if anything, and quits."
+#~ msgstr "中止できません。完了すると、MailCraft は削除できなかったものがあればそれを知らせ、終了します。"
+
+#, fuzzy
+#~ msgid "This copy of MailCraft runs in a Flatpak sandbox, where it can't make sure that a file of this kind opens with the right program. Save it with Save As and open it yourself."
+#~ msgstr "この MailCraft は Flatpak サンドボックス内で実行されているため、この種のファイルが正しいプログラムで開かれることを保証できません。名前を付けて保存で保存してから、ご自身で開いてください。"
+
+#, fuzzy
+#~ msgid "This message is encrypted in a way MailCraft can't open yet."
+#~ msgstr "このメッセージは、MailCraft がまだ開けない方式で暗号化されています。"
+
+#, fuzzy
+#~ msgid "This removes everything MailCraft keeps in this browser: the mailbox with its mail, contacts, calendar and tasks, and the settings. Changes that aren't saved are lost, and MailCraft starts again with nothing."
+#~ msgstr "MailCraft がこのブラウザーに保存しているものをすべて削除します。メール、連絡先、予定表、タスクを含むメールボックスと、設定が対象です。保存されていない変更は失われ、MailCraft は何もない状態で再起動します。"
+
+#, fuzzy
+#~ msgid "This signs {address} out of Microsoft everywhere: every program, phone and browser that uses this account, not only MailCraft, has to sign in again. Microsoft has no way to end MailCraft's sign-in alone."
+#~ msgstr "{address} を Microsoft のすべての場所からサインアウトします。MailCraft だけでなく、このアカウントを使用するすべてのプログラム、電話、ブラウザーで、もう一度サインインが必要になります。Microsoft には、MailCraft のサインインだけを終了する方法がありません。"
+
+#, fuzzy
+#~ msgid "To open an attachment, MailCraft first asks the desktop what kind of file it is, and neither gio (from GLib) nor kmimetypefinder (from KDE) is installed. Install one of them, or save the attachment with Save As."
+#~ msgstr "添付ファイルを開くには、MailCraft がまずデスクトップ環境にファイルの種類を問い合わせる必要がありますが、gio (GLib に付属) も kmimetypefinder (KDE に付属) もインストールされていません。どちらかをインストールするか、名前を付けて保存で添付ファイルを保存してください。"
+
+#, fuzzy
+#~ msgid ""
+#~ "To send the mail of {address}, MailCraft needs your permission to send it through Outlook.com's mail server, which is the way Microsoft delivers it. Microsoft's page opens in your browser to ask you, once.\n"
+#~ "\n"
+#~ "Until you allow it, your mail waits in the Outbox and nothing of it is sent."
+#~ msgstr ""
+#~ "{address} のメールを送信するには、Microsoft が配信に使う Outlook.com のメールサーバー経由で送信する許可が MailCraft に必要です。Microsoft のページがブラウザーで開き、一度だけ確認します。\n"
+#~ "\n"
+#~ "許可するまで、メールは送信トレイで待機し、何も送信されません。"
+
+#, fuzzy
+#~ msgid "Unlock the store and try again, or let MailCraft stop keeping track of the key: it may then still be there."
+#~ msgstr "ストアのロックを解除してもう一度試すか、MailCraft によるこの鍵の追跡をやめてください。その場合、鍵はまだ残っている可能性があります。"
+
+#, fuzzy
+#~ msgid "What it opens to is larger than MailCraft keeps open at once."
+#~ msgstr "開いた内容が、MailCraft が一度に開いたままにできるサイズを超えています。"
+
+#, fuzzy
+#~ msgid "What was remembered may still be in the system's credential store, in entries named MailCraft."
+#~ msgstr "記憶された内容が、システムの資格情報ストアの MailCraft という名前の項目にまだ残っている可能性があります。"
+
+#, fuzzy
+#~ msgid "When MailCraft starts, show"
+#~ msgstr "MailCraft の起動時に表示する画面"
+
+#, fuzzy
+#~ msgid "When this account's sign-in lacks the permission, MailCraft asks for it. Turn off to stop being asked; File › Info › Ask again still asks."
+#~ msgstr "このアカウントのサインインに権限がない場合、MailCraft が許可を求めます。オフにすると確認されなくなります。ファイル › 情報 › アクセス許可を求める では引き続き確認されます。"
+
+#, fuzzy
+#~ msgid "With this off, nothing about pictures from the web is written to this computer's disk. They are held in memory only while MailCraft runs, and dropped when the window is hidden or you clear pictures. A picture is then downloaded again when it is next needed, so its server may see more openings. Pictures already kept stay until you clear them."
+#~ msgstr "オフにすると、Web の画像はこのコンピューターのディスクに一切書き込まれません。MailCraft の実行中だけメモリに保持され、ウィンドウが非表示になるか画像を消去すると破棄されます。その後、画像は次に必要になったときに再ダウンロードされるため、そのサーバーにはより多くの開封が見える場合があります。すでに保存された画像は、消去するまで残ります。"
+
+#, fuzzy
+#~ msgid "Without it MailCraft starts with an empty mailbox that is kept nowhere, and leaves the encrypted one as it is."
+#~ msgstr "鍵がない場合、MailCraft はどこにも保存されない空のメールボックスで起動し、暗号化されたメールボックスはそのまま残します。"
+
+#, fuzzy
+#~ msgid "Your organisation has to approve MailCraft before you can sign in. Ask an administrator."
+#~ msgstr "サインインするには、組織による MailCraft の承認が必要です。管理者に問い合わせてください。"
+
+#, fuzzy
+#~ msgid "Zimbra accounts are being tested: start MailCraft with MAILCRAFT_ZIMBRA=1 to try them"
+#~ msgstr "Zimbra アカウントはテスト中です。試すには MAILCRAFT_ZIMBRA=1 を指定して MailCraft を起動してください"
+
+#, fuzzy
+#~ msgid "Zimbra {host} · not kept in step: Zimbra accounts are switched off (start MailCraft with MAILCRAFT_ZIMBRA=1 to try them)"
+#~ msgstr "Zimbra {host} · 同期されていません。Zimbra アカウントはオフになっています (試すには MAILCRAFT_ZIMBRA=1 を指定して MailCraft を起動してください)"
+
+#, fuzzy
+#~ msgid "a cloud drive put away a copy of the mailbox that MailCraft kept beside it; nothing was changed: have the drive download the files beside the mailbox, and try again"
+#~ msgstr "MailCraft がメールボックスの隣に保管していたコピーを、クラウド ドライブが退避しました。何も変更されていません。メールボックスの隣にあるファイルをクラウド ドライブにダウンロードさせてから、もう一度お試しください"
+
+#, fuzzy
+#~ msgid "an encrypted mailbox was kept here, but the mailbox file isn't encrypted, or is gone; it may have been replaced, or a change of its encryption may not have finished: open it in MailCraft's window to say what to do"
+#~ msgstr "ここには暗号化されたメールボックスが保管されていましたが、メールボックス ファイルは暗号化されていないか、存在しません。置き換えられたか、暗号化の変更が終わっていない可能性があります。MailCraft のウィンドウで開いて、どうするかを指定してください"
+
+#, fuzzy
+#~ msgid "enter the client id registered for MailCraft at your identity provider"
+#~ msgstr "ID プロバイダーで MailCraft 用に登録したクライアント ID を入力してください"
+
+#, fuzzy
+#~ msgid "shared mailboxes require a separate Microsoft sign-in in MailCraft"
+#~ msgstr "共有メールボックスには、MailCraft での個別の Microsoft サインインが必要です"
+
+#, fuzzy
+#~ msgid "something MailCraft kept there may still be there: unlock it if it is locked, look for entries named MailCraft and delete them, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
+#~ msgstr "MailCraft が保存したものがまだ残っている可能性があります。ロックされている場合は解除し、MailCraft という名前の項目を探して削除してください。ただし、名前に「mailbox-key」を含むものは、削除できなかったとこの一覧に示されていない限り残してください。メールボックスがまだ必要としている可能性があります"
+
+#, fuzzy
+#~ msgid "that isn't a recovery key as MailCraft writes them: look for a mistyped letter or digit"
+#~ msgstr "MailCraft が作成する回復キーの形式ではありません。文字や数字の入力ミスがないか確認してください"
+
+#, fuzzy
+#~ msgid "the draft is kept Encrypted on this computer, and can't be reopened to edit until MailCraft can decrypt"
+#~ msgstr "下書きはこのコンピューター上に暗号化して保存されており、MailCraft が復号できるようになるまで編集のために開き直せません"
+
+#, fuzzy
+#~ msgid "the identity provider's description says it doesn't take the protected sign-in (PKCE with S256) MailCraft uses"
+#~ msgstr "ID プロバイダーの構成情報によると、このプロバイダーは MailCraft が使う保護されたサインイン (PKCE と S256) に対応していません"
+
+#, fuzzy
+#~ msgid "the mail server says the sign-in doesn't allow MailCraft to use the mail: sign in again, and allow all it asks for"
+#~ msgstr "メール サーバーによると、このサインインでは MailCraft がメールを使用できません。もう一度サインインし、求められるすべてを許可してください"
+
+#, fuzzy
+#~ msgid "the mailbox file was replaced by another one meanwhile (a cloud drive or a backup may have put an earlier one back), so the files beside it that weren't gone yet were kept. Close MailCraft, make sure that the mailbox file you want is in place, and start again: File › Info lists what is left"
+#~ msgstr "その間にメールボックス ファイルが別のものに置き換えられたため (クラウド ドライブやバックアップが以前のものを戻した可能性があります)、まだ削除されていなかった隣のファイルは残されました。MailCraft を閉じ、使いたいメールボックス ファイルが正しい場所にあることを確認してから、もう一度起動してください。残っているものは [ファイル] › [情報] に表示されます"
+
+#, fuzzy
+#~ msgid "the mailbox is open in another MailCraft: close it there, and try again"
+#~ msgstr "メールボックスは別の MailCraft で開かれています。そちらで閉じてから、もう一度お試しください"
+
+#, fuzzy
+#~ msgid "the names of some sign-ins and private keys kept there couldn't be read, so they may still be there: look for entries named MailCraft, but keep those with “mailbox-key” in the name, unless this list says that they could not be removed: a mailbox may still need them"
+#~ msgstr "そこに保管されている一部のサインイン情報と秘密鍵の名前を読み取れなかったため、まだ残っている可能性があります。MailCraft という名前の項目を探してください。ただし、名前に「mailbox-key」を含むものは、削除できなかったとこの一覧に示されていない限り残してください。メールボックスがまだ必要としている可能性があります"
+
+#, fuzzy
+#~ msgid "this address is a Microsoft 365 group's, and MailCraft can't open a group's mailbox yet"
+#~ msgstr "このアドレスは Microsoft 365 グループのもので、MailCraft はまだグループのメールボックスを開けません"
+
+#, fuzzy
+#~ msgid "this draft is kept Encrypted to your own key, and opening a draft kept Encrypted to edit isn't possible in this version of MailCraft yet: what you wrote is safe here, and it can still be deleted"
+#~ msgstr "この下書きはあなた自身の鍵で暗号化して保存されています。暗号化して保存された下書きを編集のために開くことは、このバージョンの MailCraft ではまだできません。書いた内容はここで安全に保たれており、下書きは削除できます"
+
+#, fuzzy
+#~ msgid "this message was Encrypted when it was sent, and can't be sent again from here until MailCraft can decrypt"
+#~ msgstr "このメッセージは送信時に暗号化されていたため、MailCraft が復号できるようになるまで、ここから再送信できません"
+
+#, fuzzy
+#~ msgid "this rule has parts the server knows but MailCraft doesn't: it can be switched on or off, moved or deleted only"
+#~ msgstr "このルールにはサーバーが認識しているが MailCraft が認識していない部分があります。オン/オフの切り替え、移動、削除のみ可能です"
+
+#, fuzzy
+#~ msgid "{address} is a Microsoft 365 group, not a shared mailbox. MailCraft can't open a group's mailbox yet."
+#~ msgstr "{address} は Microsoft 365 グループで、共有メールボックスではありません。MailCraft はまだグループのメールボックスを開けません。"
 
 #, fuzzy
 #~ msgid "2. Open Google's App passwords page, sign in to the account you are adding, type a name such as MailCraft and press Create."

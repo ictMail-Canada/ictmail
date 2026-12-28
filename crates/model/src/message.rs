@@ -7,7 +7,7 @@ use std::sync::Arc;
 use mailcraft_time::Timestamp;
 use serde::{Deserialize, Serialize};
 
-use crate::headers::HeaderBlock;
+use crate::headers::{HeaderBlock, OWN_PREFIX, OWN_PREFIX_ICT};
 use crate::sync::{MovingOut, RemoteFlags, ServerMessage};
 use crate::{Address, Id};
 
@@ -250,6 +250,9 @@ pub fn text_hash(text: &str) -> u64 {
 
 /// The header `mailcraft-net` gives a message too large to download, with its size on the server.
 pub const NOT_DOWNLOADED: &str = "X-ictMail-Not-Downloaded";
+/// [NOT_DOWNLOADED]'s name before the ictMail rename: one a file from before kept is as much a
+/// stranger's as the new name is, so neither is believed.
+pub const NOT_DOWNLOADED_LEGACY: &str = "X-MailCraft-Not-Downloaded";
 /// How the note `mailcraft-net` keeps in place of such a message's text begins.
 pub const NOT_DOWNLOADED_NOTE: &str = "This message is too large to download:";
 
@@ -979,7 +982,7 @@ impl Message {
         if let Some(size) = said.filter(|_| self.unfetched || self.incomplete) {
             return Some(size);
         }
-        if self.has_header(NOT_DOWNLOADED) {
+        if self.has_header(NOT_DOWNLOADED) || self.has_header(NOT_DOWNLOADED_LEGACY) {
             return None;
         }
         // The bytes it came as are a second copy of what its parts hold (#30). Not of a message
@@ -1187,7 +1190,7 @@ impl Message {
             return true;
         }
         let line = |name: &str, value: &str| format!("{name}: {value}").to_lowercase();
-        let ours = |name: &str| name.get(..12).is_some_and(|p| p.eq_ignore_ascii_case("x-mailcraft-"));
+        let ours = |name: &str| [OWN_PREFIX, OWN_PREFIX_ICT].iter().any(|p| name.get(..p.len()).is_some_and(|start| start.eq_ignore_ascii_case(p)));
         let all = self.all_headers();
         let rest: Vec<String> = if read.is_empty() {
             let people = |list: &[Address]| list.iter().map(Address::full).collect::<Vec<_>>().join(", ");

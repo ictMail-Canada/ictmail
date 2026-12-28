@@ -86,7 +86,7 @@ fn a_token_for_sending_over_smtp_asks_for_that_alone() {
 
 #[test]
 fn a_no_about_the_permission_is_a_question_for_the_owner_and_a_dead_sign_in_is_not() {
-    let unasked = r#"{"error":"invalid_grant","error_description":"AADSTS65001: The user or administrator has not consented to use the application with ID 'client-1' named 'MailCraft'.","error_codes":[65001],"suberror":"consent_required"}"#;
+    let unasked = r#"{"error":"invalid_grant","error_description":"AADSTS65001: The user or administrator has not consented to use the application with ID 'client-1' named 'ictMail'.","error_codes":[65001],"suberror":"consent_required"}"#;
     let server = FakeHttp::answering(json_answer("400 Bad Request", unasked));
     let error = refresh_smtp_at(&at(&server, Resource::Smtp), &at(&server, Resource::GraphMail), &personal(), "re-fresh").token.unwrap_err();
     assert!(error.is_consent_needed() && !error.is_refused_sign_in(), "{error}");

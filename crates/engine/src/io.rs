@@ -33,7 +33,7 @@ pub const INDEX_MAGIC: &[u8; 16] = b"ictMail index\n\0\0";
 
 /// How the file of a mailbox its owner chose to have encrypted begins (`crate::store::seal`): with
 /// [`FAMILY`], so that a MailCraft from before it says a newer one wrote it and leaves it alone.
-pub const SEALED_MAGIC: &[u8; 16] = b"MailCraft sealed";
+pub const SEALED_MAGIC: &[u8; 16] = b"ictMail sealed\0\0";
 
 /// How every mailbox file that isn't JSON begins, whatever its form: format 3's
 /// [`INDEX_MAGIC`], and whatever a newer MailCraft writes. A file that begins so but isn't a form
@@ -45,7 +45,7 @@ pub const NEWER: &str = "this mailbox was written by a newer ictMail";
 
 /// The message for an encrypted mailbox file where there is no key to open it with (the browser,
 /// a phone, the bytes of the file alone).
-const SEALED: &str = "this mailbox is encrypted, and opens only in MailCraft on the computer that has its key, or with its recovery key there";
+const SEALED: &str = "this mailbox is encrypted, and opens only in ictMail on the computer that has its key, or with its recovery key there";
 
 /// The message for a mailbox file that keeps its content in a folder beside it, read without it.
 const KEPT_BESIDE: &str = "this mailbox file keeps its messages' content in a folder beside it; open it where it is kept, or save it as one file first (File › Open & Export › Save Mailbox As)";

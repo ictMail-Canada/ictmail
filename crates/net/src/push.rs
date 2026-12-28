@@ -1086,10 +1086,16 @@ impl<'a> Push<'a> {
         if uid_validity == 0 || folder.is_some_and(|f| f.uid_validity != 0 && f.uid_validity != uid_validity) {
             return Ok(None);
         }
-        let found = match imap.uid_search_header(field, text) {
-            Ok(found) => found,
-            Err(e) => return fatal(e).map(|()| None),
-        };
+        // A copy put there before the ictMail rename carries the marker under its name then
+        // ([`LEGACY_PLACE_HEADER`]): both names are asked for.
+        let fields = if *field == PLACE_HEADER { &[PLACE_HEADER, mailcraft_mime::LEGACY_PLACE_HEADER][..] } else { &[*field][..] };
+        let mut found = Vec::new();
+        for field in fields {
+            match imap.uid_search_header(field, text) {
+                Ok(more) => found.extend(more),
+                Err(e) => return fatal(e).map(|()| None),
+            }
+        }
         let known = folder.map_or(&[][..], |f| f.known_uids.as_slice());
         let put = self.arrived.get(&destination.remote).map_or(&[][..], Vec::as_slice);
         let unknown = found.into_iter().filter(|uid| !known.contains(uid) && !put.contains(&(uid_validity, *uid))).collect();

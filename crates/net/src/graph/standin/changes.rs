@@ -132,20 +132,41 @@ fn quoted(text: &str) -> Option<(String, &str)> {
     None
 }
 
-/// `singleValueExtendedProperties/any(ep: ep/id eq '…' and ep/value eq '…')`: the id and the value.
-fn property_filter(text: &str) -> Option<(String, String)> {
+/// `singleValueExtendedProperties/any(ep: ep/id eq '…' and ep/value eq '…')`, the id maybe one of
+/// several (`(ep/id eq '…' or ep/id eq '…') and ep/value eq '…'`): the ids and the value.
+fn property_filter(text: &str) -> Option<(Vec<String>, String)> {
     let rest = strip_ci(text.trim(), "singleValueExtendedProperties/any(")?.strip_suffix(')')?;
     let (name, condition) = rest.split_once(':')?;
     let name = name.trim();
     if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric()) {
         return None;
     }
-    let rest = strip_ci(condition.trim_start(), &format!("{name}/id eq "))?;
-    let (id, rest) = quoted(rest.trim_start())?;
-    let rest = strip_ci(rest.trim_start(), "and ")?;
+    let condition = condition.trim();
+    let mut ids = Vec::new();
+    let (grouped, mut condition) = match strip_ci(condition, "(") {
+        Some(rest) => (true, rest),
+        None => (false, condition),
+    };
+    loop {
+        let rest = strip_ci(condition, &format!("{name}/id eq "))?;
+        let (id, rest) = quoted(rest.trim_start())?;
+        ids.push(id);
+        let rest = rest.trim_start();
+        if grouped {
+            let Some(rest) = strip_ci(rest, "or ") else {
+                condition = strip_ci(rest, ")")?.trim_start();
+                break;
+            };
+            condition = rest;
+            continue;
+        }
+        condition = rest;
+        break;
+    }
+    let rest = strip_ci(condition, "and ")?;
     let rest = strip_ci(rest.trim_start(), &format!("{name}/value eq "))?;
     let (value, rest) = quoted(rest.trim_start())?;
-    rest.trim().is_empty().then_some((id, value))
+    rest.trim().is_empty().then_some((ids, value))
 }
 
 /// `internetMessageId eq '…'`: the Message-ID.
@@ -515,7 +536,7 @@ impl State {
             None => None,
             Some(_) if period.is_some() => None,
             Some(text) => Some(match internet_id_filter(text) {
-                Some(id) => (String::new(), id),
+                Some(id) => (Vec::new(), id),
                 None => property_filter(text).ok_or_else(|| {
                     bad("The only filters this stand-in answers are singleValueExtendedProperties/any(ep: ep/id eq '…' and ep/value eq '…') and internetMessageId eq '…'.")
                 })?,
@@ -528,8 +549,12 @@ impl State {
             .filter(|m| folder.is_none_or(|folder| m.folder == folder))
             .filter(|m| period.is_none_or(|(from, until)| from.is_none_or(|from| m.received >= from) && until.is_none_or(|until| m.received < until)))
             .filter(|m| {
-                filter.as_ref().is_none_or(|(id, value)| {
-                    if id.is_empty() { m.internet_id == *value } else { m.extended.iter().any(|(have, is)| same_property(have, id) && is == value) }
+                filter.as_ref().is_none_or(|(ids, value)| {
+                    if ids.is_empty() {
+                        m.internet_id == *value
+                    } else {
+                        m.extended.iter().any(|(have, is)| is == value && ids.iter().any(|id| same_property(have, id)))
+                    }
                 })
             })
             .collect();

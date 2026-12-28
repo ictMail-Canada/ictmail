@@ -469,7 +469,7 @@ fn no_name_is_read_for_an_account_that_may_have_no_calendar_server() {
     let (mut a, id, _) = app(&store, true);
     store.set(&key(&a, id), "own").unwrap();
     a.session.mailbox.account_mut(id).unwrap().kind = mailcraft_model::AccountKind::Microsoft;
-    assert!(a.session.mailbox.account(id).unwrap().dav.is_some());
+    assert!(a.session.mailbox.account(id).unwrap().dav_server.is_some());
     assert!(!a.dav_secrets_first(), "no read starts");
     assert_eq!(store.asked.load(Ordering::SeqCst), 0);
 }

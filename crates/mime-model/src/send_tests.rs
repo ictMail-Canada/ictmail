@@ -32,10 +32,10 @@ fn sent_mail_leaves_the_mailboxs_marks_here() {
         let kept = write(&m, &opts);
         assert!(has(&kept, "Status") && has(&kept, "X-Status"), "the copy kept here keeps its marks");
         let sent = write_to_send(&m, &opts);
-        for field in ["Status", "X-Status", "X-MailCraft-Flag"] {
+        for field in ["Status", "X-Status", "X-ictMail-Flag"] {
             assert!(!has(&sent, field), "{field} went out with {flag:?}");
         }
         assert!(has(&sent, "Subject"), "the rest of the message is there");
     }
-    assert!(has(&write(&marked(FlagStatus::Complete), &opts), "X-MailCraft-Flag"));
+    assert!(has(&write(&marked(FlagStatus::Complete), &opts), "X-ictMail-Flag"));
 }

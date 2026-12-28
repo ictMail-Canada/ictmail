@@ -250,7 +250,7 @@ fn the_flag_ends_a_wait_at_once() {
 /// digits, as a code is.
 const PASSWORD: &str = "Hunter2Secret";
 /// The watch's own lines (their `log` target).
-const WATCH: &str = "mailcraft::ews_watch";
+const WATCH: &str = "ictmail::ews_watch";
 
 thread_local! {
     static LOGGED: RefCell<Vec<(log::Level, String)>> = const { RefCell::new(Vec::new()) };

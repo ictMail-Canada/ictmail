@@ -93,7 +93,7 @@ fn a_contacts_server_in_trouble_holds_up_its_own_reads_alone_and_is_said_once() 
     assert!(a.dav.trouble.is_empty() && a.dav.contacts.trouble.contains_key(&id));
     assert_eq!(a.dav_trouble(id), None);
     let account = a.session.mailbox.account(id).unwrap().clone();
-    assert_eq!(crate::dav_settings::status(&a, &account).as_deref(), Some("The server couldn't be reached. MailCraft tries again later."));
+    assert_eq!(crate::dav_settings::status(&a, &account).as_deref(), Some("The server couldn't be reached. ictMail tries again later."));
     // New settings are tried at once.
     a.execute("account.davSet", json!({"id": id, "username": "ada"})).unwrap();
     turn(&mut a);

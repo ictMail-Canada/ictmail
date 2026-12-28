@@ -51,7 +51,7 @@ fn saving_keeps_what_was_typed_and_sends_nothing() {
     d.contacts = format!("{CAL}/addressbooks/ada/");
     d.username = "ada-dav".into();
     assert!(d.save(&mut a));
-    let server = a.session.mailbox.account(id).unwrap().dav.clone().unwrap();
+    let server = a.session.mailbox.account(id).unwrap().dav_server.clone().unwrap();
     assert_eq!(server.calendar_homes, vec![format!("{CAL}/calendars/ada/")]);
     assert_eq!(server.contact_homes, vec![format!("{CAL}/addressbooks/ada/")]);
     assert_eq!(server.username, "ada-dav");
@@ -70,7 +70,7 @@ fn an_address_the_command_refuses_is_said_and_nothing_is_kept() {
     d.calendars = "http://dav.example.org/calendars/ada/".into();
     assert!(!d.save(&mut a));
     assert!(!d.error.is_empty());
-    assert!(a.session.mailbox.account(id).unwrap().dav.is_none());
+    assert!(a.session.mailbox.account(id).unwrap().dav_server.is_none());
 }
 
 #[test]
@@ -136,7 +136,7 @@ fn stop_using_forgets_the_servers() {
     let (mut a, id) = app();
     a.execute("account.davSet", json!({"id": id, "calendarHomes": [format!("{CAL}/calendars/ada/")]})).unwrap();
     a.execute("account.davOff", json!({"id": id})).unwrap();
-    assert!(a.session.mailbox.account(id).unwrap().dav.is_none());
+    assert!(a.session.mailbox.account(id).unwrap().dav_server.is_none());
     assert!(DavSettings::open(&a, id).unwrap().calendars.is_empty());
 }
 
@@ -167,7 +167,7 @@ fn address_books_are_counted_where_they_are_read() {
     ] {
         let account = a.session.mailbox.account_mut(id).unwrap();
         account.kind = kind;
-        account.dav = Some(mailcraft_model::DavServer {
+        account.dav_server = Some(mailcraft_model::DavServer {
             collections,
             calendar_homes: vec![format!("{CAL}/")],
             contact_homes: vec![format!("{CARD}/")],
@@ -315,7 +315,7 @@ fn what_was_found_fills_the_addresses_and_save_holds_the_password_there() {
     assert!(d.finding.is_none());
     assert_eq!(d.calendars, format!("{CAL}/calendars/ada/"));
     assert_eq!(d.contacts, format!("{CAL}/addressbooks/ada/"));
-    assert!(a.session.mailbox.account(id).unwrap().dav.is_none(), "found is not kept until Save");
+    assert!(a.session.mailbox.account(id).unwrap().dav_server.is_none(), "found is not kept until Save");
     assert!(d.save(&mut a));
     assert_eq!(a.dav_password(id, CAL).as_deref(), Some("own"));
     assert!(a.dav_origins_wanting_password(id).is_empty());
@@ -356,14 +356,14 @@ fn an_untouched_field_keeps_every_home_and_the_server_stays_the_same() {
     let mut d = DavSettings::open(&a, id).unwrap();
     assert_eq!(d.calendars, cal[0]);
     d.username = "ada-dav".into();
-    let generation = a.session.mailbox.account(id).unwrap().dav.clone().unwrap().calendar_homes;
+    let generation = a.session.mailbox.account(id).unwrap().dav_server.clone().unwrap().calendar_homes;
     assert!(d.save(&mut a));
-    assert_eq!(a.session.mailbox.account(id).unwrap().dav.clone().unwrap().calendar_homes, generation);
+    assert_eq!(a.session.mailbox.account(id).unwrap().dav_server.clone().unwrap().calendar_homes, generation);
     // A field the owner changed stands for what it says.
     let mut d = DavSettings::open(&a, id).unwrap();
     d.calendars = format!("{CAL}/calendars/other/");
     assert!(d.save(&mut a));
-    assert_eq!(a.session.mailbox.account(id).unwrap().dav.clone().unwrap().calendar_homes, vec![format!("{CAL}/calendars/other/")]);
+    assert_eq!(a.session.mailbox.account(id).unwrap().dav_server.clone().unwrap().calendar_homes, vec![format!("{CAL}/calendars/other/")]);
 }
 
 #[test]
@@ -378,7 +378,7 @@ fn every_home_find_found_is_kept() {
     shared.lock().unwrap().tell[0].send(crate::dav_find::DavFindEvent::Finished(Ok(found))).unwrap();
     d.poll();
     assert!(d.save(&mut a));
-    assert_eq!(a.session.mailbox.account(id).unwrap().dav.clone().unwrap().calendar_homes, homes);
+    assert_eq!(a.session.mailbox.account(id).unwrap().dav_server.clone().unwrap().calendar_homes, homes);
 }
 
 #[test]
@@ -489,15 +489,15 @@ fn an_exchange_server_accounts_mail_password_never_goes_to_its_calendar_servers(
     assert!(d.find(&a));
     assert_eq!(shared.lock().unwrap().jobs[0].password, "own");
     // The job: settings that say the mail password may go (a file's, say) are not obeyed.
-    a.session.mailbox.account_mut(id).unwrap().dav =
+    a.session.mailbox.account_mut(id).unwrap().dav_server =
         Some(mailcraft_model::DavServer { calendar_homes: vec![format!("{CAL}/calendars/ada/")], ..Default::default() });
-    assert!(!a.session.mailbox.account(id).unwrap().dav.as_ref().unwrap().separate_password);
+    assert!(!a.session.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().separate_password);
     assert_eq!(a.dav_password(id, CAL), None);
     assert_eq!(a.dav_origins_wanting_password(id), vec![CAL.to_string()], "File › Info asks for their own");
     // Saved from the window, they have their own.
     d.calendars = format!("{CAL}/calendars/ada/");
     assert!(d.save(&mut a));
-    assert!(a.session.mailbox.account(id).unwrap().dav.as_ref().unwrap().separate_password);
+    assert!(a.session.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().separate_password);
     assert_eq!(a.dav_password(id, CAL).as_deref(), Some("own"));
 }
 
@@ -604,12 +604,12 @@ fn a_password_that_must_wait_keeps_the_window() {
     d.username = "ada-dav".into();
     // (The key under the settings as they would be: the new user name.)
     let mut after = a.session.mailbox.account(id).unwrap().clone();
-    after.dav.as_mut().unwrap().username = "ada-dav".into();
+    after.dav_server.as_mut().unwrap().username = "ada-dav".into();
     a.dav_forget_queue.push(MailApp::dav_secret_key(&after, CAL).unwrap());
     assert!(!d.save(&mut a));
     assert!(!d.error.is_empty());
     assert_eq!(d.password, "own");
-    assert_eq!(a.session.mailbox.account(id).unwrap().dav.as_ref().unwrap().username, "", "the settings stay as they were");
+    assert_eq!(a.session.mailbox.account(id).unwrap().dav_server.as_ref().unwrap().username, "", "the settings stay as they were");
     a.dav_forget_queue.clear();
     assert!(d.save(&mut a));
     assert_eq!(a.dav_password(id, CAL).as_deref(), Some("own"));
@@ -1035,7 +1035,7 @@ fn a_jmap_bearer_token_never_goes_to_a_calendar_server_from_find() {
     let account = a.session.mailbox.account_mut(id).unwrap();
     account.kind = mailcraft_model::AccountKind::Jmap;
     account.jmap = Some(mailcraft_model::JmapServer { session: "https://jmap.example.org/session".into(), bearer: true });
-    account.dav = None;
+    account.dav_server = None;
     a.passwords.insert(id, "token".into());
     assert_eq!(a.mail_password_at_hand(id), None);
     let mut d = DavSettings::open(&a, id).unwrap();
@@ -1080,7 +1080,7 @@ fn save_keeps_no_home_on_a_host_the_owner_never_saw() {
     assert_eq!(d.unseen_origins(&a), vec![WWW.to_string()], "said in the window");
     assert!(d.save(&mut a));
     let account = a.session.mailbox.account(id).unwrap();
-    assert_eq!(account.dav.as_ref().unwrap().calendar_homes, vec![format!("{CAL}/cal/ada/")]);
+    assert_eq!(account.dav_server.as_ref().unwrap().calendar_homes, vec![format!("{CAL}/cal/ada/")]);
     assert!(account.dav_may_use_mail_password(CAL));
     assert!(!account.dav_may_use_mail_password(WWW), "the mail password goes to an origin the owner never saw");
 
@@ -1106,7 +1106,7 @@ fn homes_kept_already_on_other_hosts_stay_kept() {
     assert!(d.unseen_origins(&a).is_empty());
     d.username = "ada-dav".into();
     assert!(d.save(&mut a));
-    assert_eq!(a.session.mailbox.account(id).unwrap().dav.clone().unwrap().calendar_homes, cal);
+    assert_eq!(a.session.mailbox.account(id).unwrap().dav_server.clone().unwrap().calendar_homes, cal);
 }
 
 /// The window is for the account of the mailbox it was opened in: once another takes its place
@@ -1130,7 +1130,7 @@ fn the_window_goes_when_another_mailbox_takes_the_place_of_this_one() {
     assert!(!d.find(&a));
     assert!(shared.lock().unwrap().jobs.is_empty());
     assert!(!d.save(&mut a));
-    assert!(a.session.mailbox.account(id).unwrap().dav.is_none());
+    assert!(a.session.mailbox.account(id).unwrap().dav_server.is_none());
     assert!(a.dav_passwords.is_empty());
     a.drop_secrets_if_replaced();
     assert!(a.dialog.is_none());
@@ -1145,7 +1145,7 @@ fn changes_lost_with_the_server_before_are_named() {
         let (mut a, id) = app();
         a.execute("account.davSet", json!({"id": id, "calendarHomes": [home]})).unwrap();
         let state = mailcraft_model::DavCollectionState { href: format!("{home}work/"), ..Default::default() };
-        a.session.mailbox.account_mut(id).unwrap().dav.as_mut().unwrap().collections.push(state);
+        a.session.mailbox.account_mut(id).unwrap().dav_server.as_mut().unwrap().collections.push(state);
         for n in 1..=n {
             let base = mailcraft_model::Event { title: format!("Termin {n}"), ..Default::default() };
             a.session.mailbox.event_changes.push(mailcraft_model::remote::EventChange {
@@ -1336,7 +1336,7 @@ fn the_window_says_before_save_that_it_cannot_be_undone() {
             let _ = crate::dav_settings::show(ui.ctx(), &mut d, &mut a, &t, false);
         });
         assert!(texts.iter().any(|t| t.ends_with("can't be undone, and nor can anything done before it.")), "{kind:?}: {texts:?}");
-        let reads = texts.iter().any(|t| t.contains("MailCraft then reads the servers"));
+        let reads = texts.iter().any(|t| t.contains("ictMail then reads the servers"));
         assert_eq!(reads, kind == mailcraft_model::AccountKind::Imap, "{kind:?}");
     }
 }

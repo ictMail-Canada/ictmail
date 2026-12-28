@@ -297,7 +297,8 @@ fn repair_says_so_when_only_components_were_cut() {
 fn an_exchange_server_accounts_mail_password_never_goes_to_its_calendar_servers() {
     let origin = "https://dav.example.org";
     let mail_password = DavServer { separate_password: false, ..server() };
-    let imap = Account { id: 4, email: "ada@example.org".into(), kind: AccountKind::Imap, dav: Some(mail_password.clone()), ..Default::default() };
+    let imap =
+        Account { id: 4, email: "ada@example.org".into(), kind: AccountKind::Imap, dav_server: Some(mail_password.clone()), ..Default::default() };
     assert!(imap.dav_may_use_mail_password(origin));
     assert!(!imap.dav_own_password());
     let exchange = Account { kind: AccountKind::Exchange, ..imap };
@@ -314,7 +315,7 @@ fn repair_keeps_what_dropped_settings_gave_as_the_mailboxs_own() {
     let mut mb = crate::Mailbox::with_local_account("Ada", "ada@example.org");
     let id = mb.accounts[0].id;
     mb.accounts[0].kind = AccountKind::Microsoft;
-    mb.accounts[0].dav = Some(DavServer { collections: vec![DavCollectionState { href: WORK.into(), ..Default::default() }], ..server() });
+    mb.accounts[0].dav_server = Some(DavServer { collections: vec![DavCollectionState { href: WORK.into(), ..Default::default() }], ..server() });
     let origin = |id_text: &str| crate::Origin { account: id, id: id_text.into(), ..Default::default() };
     let calendar = mb.alloc_id();
     mb.calendars.push(crate::Calendar { id: calendar, name: "Work".into(), origin: origin(WORK), rights: crate::Rights::Read, ..Default::default() });
@@ -341,7 +342,7 @@ fn repair_keeps_what_dropped_settings_gave_as_the_mailboxs_own() {
     mb.repair();
     assert_eq!((mb.contact(kept).unwrap().folder, mb.contact(graphs).unwrap().folder), (0, people));
     assert!(mb.contact_folders.iter().all(|f| f.id != cards) && mb.contact_folders.iter().any(|f| f.id == people));
-    assert!(mb.accounts[0].dav.is_none());
+    assert!(mb.accounts[0].dav_server.is_none());
     assert!(mb.event_changes.is_empty(), "nothing of it goes to a server");
     let work = mb.calendars.iter().find(|c| c.id == calendar).unwrap();
     assert!(work.origin.is_local() && work.rights == crate::Rights::default());
@@ -361,7 +362,7 @@ fn repair_keeps_the_category_colours_of_what_dropped_settings_gave() {
         let mut mb = crate::Mailbox::with_local_account("Ada", "ada@example.org");
         let id = mb.accounts[0].id;
         mb.accounts[0].kind = AccountKind::Microsoft;
-        mb.accounts[0].dav = Some(DavServer { collections: vec![DavCollectionState { href: WORK.into(), ..Default::default() }], ..server() });
+        mb.accounts[0].dav_server = Some(DavServer { collections: vec![DavCollectionState { href: WORK.into(), ..Default::default() }], ..server() });
         mb.account_categories.insert(id, vec![crate::Category { name: "Blue team".into(), color: blue }]);
         mb.categories = shared;
         let origin = crate::Origin { account: id, id: WORK.into(), ..Default::default() };
@@ -373,7 +374,7 @@ fn repair_keeps_the_category_colours_of_what_dropped_settings_gave() {
         (mb, colour)
     };
     let (mb, colour) = build(Vec::new());
-    assert!(mb.accounts[0].dav.is_none());
+    assert!(mb.accounts[0].dav_server.is_none());
     assert_eq!(colour, blue);
     let (mb, colour) = build(vec![crate::Category { name: "blue team".into(), color: red }]);
     assert_eq!(colour, red, "the shared list's colour stays");
@@ -391,7 +392,7 @@ fn a_jmap_accounts_bearer_token_never_goes_to_its_calendar_servers() {
         email: "ada@example.org".into(),
         kind: AccountKind::Jmap,
         jmap: Some(crate::JmapServer { session: "https://jmap.example.org/session".into(), bearer }),
-        dav: Some(mail_password.clone()),
+        dav_server: Some(mail_password.clone()),
         ..Default::default()
     };
     // (A password the owner chose to share with the servers goes, as an IMAP account's does.)
@@ -410,7 +411,7 @@ fn a_token_sign_in_never_goes_to_its_calendar_servers() {
         id: 6,
         email: "ada@example.org".into(),
         kind: AccountKind::Imap,
-        dav: Some(DavServer { separate_password: false, ..server() }),
+        dav_server: Some(DavServer { separate_password: false, ..server() }),
         ..Default::default()
     };
     assert!(!imap().mail_secret_never_to_dav() && imap().dav_may_use_mail_password(origin));
@@ -583,14 +584,14 @@ fn another_address_is_another_place_only_where_it_signs_in() {
 fn a_repair_keeps_the_calendars_of_dropped_settings_as_the_mailboxes_own() {
     let mut mailbox = crate::Mailbox::with_local_account("", "");
     let account = mailbox.accounts[0].id;
-    mailbox.accounts[0].dav = Some(server());
+    mailbox.accounts[0].dav_server = Some(server());
     assert!(!mailbox.accounts[0].may_have_dav());
     for (id, name) in [(900, "work"), (901, "trips")] {
         let origin = crate::Origin { account, id: format!("https://dav.example.org/cal/ada/{name}/"), ..Default::default() };
         mailbox.calendars.push(crate::Calendar { id, name: name.into(), origin, rights: crate::Rights::Read, ..Default::default() });
     }
     mailbox.repair();
-    assert!(mailbox.accounts[0].dav.is_none());
+    assert!(mailbox.accounts[0].dav_server.is_none());
     for name in ["work", "trips"] {
         let calendar = mailbox.calendars.iter().find(|c| c.name == name).unwrap();
         assert!(calendar.origin.is_local() && calendar.can_edit(), "{name}: {calendar:?}");

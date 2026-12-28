@@ -275,7 +275,7 @@ mod cipher {
     use super::{KEY, Key};
 
     /// Goes with everything sealed: this use of the key and no other.
-    const LABEL: &[u8] = b"MailCraft settings 1";
+    const LABEL: &[u8] = b"ictMail settings 1";
 
     pub(super) fn random_key() -> Option<Key> {
         let mut key = Zeroizing::new([0u8; KEY]);
@@ -402,7 +402,7 @@ impl MailApp {
                     if newly && n == 0 {
                         log::warn!("a part of the settings couldn't be decrypted with the key in the credential store: it is kept aside");
                         self.status(tl!(
-                            "Some of your settings (such as remembered senders and recent files) can't be read: their key isn't in this computer's credential store. MailCraft keeps them, and they come back when the key does."
+                            "Some of your settings (such as remembered senders and recent files) can't be read: their key isn't in this computer's credential store. ictMail keeps them, and they come back when the key does."
                         ));
                     }
                     aside.push(sealed);
@@ -440,7 +440,7 @@ impl MailApp {
             self.settings_seal = Seal::Unasked;
         }
         self.status(tl!(
-            "Part of the settings can't be read yet, so sign-ins remembered for other mailboxes may still be in the credential store. MailCraft removes them once it can read which they are."
+            "Part of the settings can't be read yet, so sign-ins remembered for other mailboxes may still be in the credential store. ictMail removes them once it can read which they are."
         ));
     }
 

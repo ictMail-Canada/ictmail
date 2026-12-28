@@ -34,10 +34,11 @@ mod autoconfig;
 mod cert;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod dav;
-/// ictMail ActiveSync: the DAV client the account `dav` field drives (ours, alongside `dav`).
-pub mod dav_ict;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod dav_find;
+/// ictMail ActiveSync: the DAV client the account `dav` field drives (ours, alongside `dav`).
+#[cfg(not(target_arch = "wasm32"))]
+pub mod dav_ict;
 #[cfg(not(target_arch = "wasm32"))]
 mod discover;
 #[cfg(not(target_arch = "wasm32"))]

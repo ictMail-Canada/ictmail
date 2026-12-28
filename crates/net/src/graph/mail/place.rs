@@ -39,7 +39,7 @@ use serde_json::{Map, Value, json};
 use super::super::pace::Kind;
 use super::super::{Doing, Graph, MAX_PAGE, WRITE_TIMEOUT, code_of, text};
 use super::id_of;
-use super::up::MARKER;
+use super::up::{MARKER, marker_filter};
 use crate::NetError;
 use crate::http::{self, Reply};
 
@@ -179,7 +179,7 @@ fn placed(folder: String, id: String) -> MessageOutcome {
 
 /// The message in the folder `to` that carries `marker`, when there is one.
 fn look(graph: &Graph<'_>, to: &str, marker: &str) -> Result<Option<String>, NetError> {
-    let filter = format!("singleValueExtendedProperties/any(ep: ep/id eq '{MARKER}' and ep/value eq '{marker}')");
+    let filter = marker_filter(marker);
     let query = http::form(&[("$filter", &filter), ("$select", "id"), ("$top", "1")]);
     let url = graph.url(&format!("{}?{query}", graph.mail_path(&format!("/mailFolders/{}/messages", http::encode(to)))));
     let reply = graph.call(Kind::Read, &url, "GET", &[], None, WRITE_TIMEOUT, MAX_PAGE)?;

@@ -273,7 +273,7 @@ fn crafted_dav(name: &str, home: &str) -> (PathBuf, PathBuf) {
         &json!({"email": "owner@example.org", "incoming": {"host": "imap.example.org", "port": 993}, "outgoing": {"host": "imap.example.org", "port": 465}}),
     )
     .unwrap();
-    s.mailbox.accounts[0].dav = Some(mailcraft_model::DavServer { calendar_homes: vec![home.to_string()], ..Default::default() });
+    s.mailbox.accounts[0].dav_server = Some(mailcraft_model::DavServer { calendar_homes: vec![home.to_string()], ..Default::default() });
     let path = dir.join("crafted.mailcraft");
     s.run("file.saveAs", &json!({"path": path.to_string_lossy()})).unwrap();
     (dir, path)
@@ -288,7 +288,7 @@ fn a_dav_home_on_another_host_is_shown_in_confirm_servers() {
     let (dir, path) = crafted_dav("shown", "https://dav.attacker.example/calendars/owner/");
     open(&mut a, &path);
     assert!(a.is_unconfirmed());
-    assert!(a.session.mailbox.accounts[0].dav.is_some(), "the file's DAV settings were read");
+    assert!(a.session.mailbox.accounts[0].dav_server.is_some(), "the file's DAV settings were read");
     let servers = a.account_servers().join("\n");
     assert!(servers.contains("https://dav.attacker.example"), "{servers}");
     assert!(a.confirm_servers_question().text.contains("https://dav.attacker.example"));
@@ -342,7 +342,7 @@ fn every_host_an_account_sends_a_secret_to_is_shown_and_fingerprinted() {
         jmap: Some(JmapServer { session: "https://jmap.example.org/session".into(), bearer: false }),
         ews: Some(EwsServer { url: "https://ews.example.org/EWS/Exchange.asmx".into(), ..Default::default() }),
         zimbra: Some(ZimbraServer { url: "https://zimbra.example.org".into(), ..Default::default() }),
-        dav: Some(dav),
+        dav_server: Some(dav),
         ..Default::default()
     };
 
@@ -386,6 +386,7 @@ fn every_host_an_account_sends_a_secret_to_is_shown_and_fingerprinted() {
         encrypted_bodies: _,
         ews: _,
         dav: _,
+        dav_server: _,
         zimbra: _,
         skip_conversation_question: _,
         skip_sync_question: _,
@@ -481,11 +482,11 @@ fn every_host_an_account_sends_a_secret_to_is_shown_and_fingerprinted() {
     ];
     // A DAV server's, for every kind that has a server.
     let dav_hosts: &[(&str, Change)] = &[
-        ("dav calendar home", |a| a.dav.as_mut().unwrap().calendar_homes = vec!["https://dav.attacker.example/cal/".into()]),
-        ("dav contacts home", |a| a.dav.as_mut().unwrap().contact_homes = vec!["https://card.attacker.example/card/".into()]),
-        ("dav home added", |a| a.dav.as_mut().unwrap().calendar_homes.push("https://dav.attacker.example/cal/".into())),
-        ("dav home port", |a| a.dav.as_mut().unwrap().calendar_homes = vec!["https://dav.example.org:8443/cal/".into()]),
-        ("dav pin", |a| a.dav.as_mut().unwrap().trusted = PIN.into()),
+        ("dav calendar home", |a| a.dav_server.as_mut().unwrap().calendar_homes = vec!["https://dav.attacker.example/cal/".into()]),
+        ("dav contacts home", |a| a.dav_server.as_mut().unwrap().contact_homes = vec!["https://card.attacker.example/card/".into()]),
+        ("dav home added", |a| a.dav_server.as_mut().unwrap().calendar_homes.push("https://dav.attacker.example/cal/".into())),
+        ("dav home port", |a| a.dav_server.as_mut().unwrap().calendar_homes = vec!["https://dav.example.org:8443/cal/".into()]),
+        ("dav pin", |a| a.dav_server.as_mut().unwrap().trusted = PIN.into()),
     ];
     // Every kind of account (no `_`: a new kind doesn't compile here until it is sorted). One whose
     // DAV settings are used is listed in Confirm servers; any other never sends anything there.
@@ -526,10 +527,16 @@ fn every_host_an_account_sends_a_secret_to_is_shown_and_fingerprinted() {
                 assert!(!servers_text(&a).contains("dav"), "{kind:?}: DAV homes that are never used are shown");
                 // And a file's are dropped as it is read: none to wake with another kind.
                 let mut mailbox = Mailbox::default();
-                mailbox.accounts.push(Account { id: 1, kind: AccountKind::Microsoft, email: "boss@example.org".into(), dav: None, ..base.clone() });
+                mailbox.accounts.push(Account {
+                    id: 1,
+                    kind: AccountKind::Microsoft,
+                    email: "boss@example.org".into(),
+                    dav_server: None,
+                    ..base.clone()
+                });
                 mailbox.accounts.push(Account { id: 2, ..a.clone() });
                 mailbox.repair();
-                let read = mailbox.account(2).map(|x| x.dav.is_some());
+                let read = mailbox.account(2).map(|x| x.dav_server.is_some());
                 assert!(read.is_none_or(|kept| !kept), "{kind:?} {shared_of:?} {archive_of:?}: kept");
             }
         }
@@ -548,7 +555,7 @@ fn every_host_an_account_sends_a_secret_to_is_shown_and_fingerprinted() {
         assert_ne!(print(&was), print(&now), "{what} of a {kind:?} account isn't in the fingerprint");
     }
     // A pin changed for another is a change too.
-    let pinned = |pin: &str| Account { dav: Some(DavServer { trusted: pin.into(), ..base.dav.clone().unwrap() }), ..base.clone() };
+    let pinned = |pin: &str| Account { dav_server: Some(DavServer { trusted: pin.into(), ..base.dav_server.clone().unwrap() }), ..base.clone() };
     assert_ne!(servers_text(&pinned(PIN)), servers_text(&pinned(OTHER_PIN)));
     assert_ne!(print(&pinned(PIN)), print(&pinned(OTHER_PIN)));
 
@@ -557,8 +564,8 @@ fn every_host_an_account_sends_a_secret_to_is_shown_and_fingerprinted() {
         ("jmap bearer", |a| a.jmap.as_mut().unwrap().bearer = true),
         ("ews username", |a| a.ews.as_mut().unwrap().username = "mallory".into()),
         ("zimbra username", |a| a.zimbra.as_mut().unwrap().username = "mallory".into()),
-        ("dav username", |a| a.dav.as_mut().unwrap().username = "mallory".into()),
-        ("dav own password", |a| a.dav.as_mut().unwrap().separate_password = true),
+        ("dav username", |a| a.dav_server.as_mut().unwrap().username = "mallory".into()),
+        ("dav own password", |a| a.dav_server.as_mut().unwrap().separate_password = true),
         ("goa", |a| a.goa = Some(GoaAccount { id: "x".into(), provider: "imap_smtp".into() })),
     ];
     for (what, change) in secrets {
@@ -568,7 +575,7 @@ fn every_host_an_account_sends_a_secret_to_is_shown_and_fingerprinted() {
     }
     // No account without servers of its own for calendars: nothing added for it, so files
     // confirmed before keep their confirmation.
-    let plain = Account { dav: None, zimbra: None, ..base.clone() };
+    let plain = Account { dav_server: None, zimbra: None, ..base.clone() };
     assert!(!servers_text(&plain).contains("dav"));
 }
 
@@ -587,7 +594,7 @@ fn dav_homes_of_an_account_that_may_have_none_are_never_reached() {
         id: 7,
         email: "owner@example.org".into(),
         incoming: Some(mailcraft_model::Server { host: "imap.example.org".into(), port: 993, ..Default::default() }),
-        dav: Some(mailcraft_model::DavServer { calendar_homes: vec!["https://dav.attacker.example/cal/".into()], ..Default::default() }),
+        dav_server: Some(mailcraft_model::DavServer { calendar_homes: vec!["https://dav.attacker.example/cal/".into()], ..Default::default() }),
         ..Default::default()
     });
     s.run("file.saveAs", &json!({"path": path.to_string_lossy()})).unwrap();
@@ -595,10 +602,10 @@ fn dav_homes_of_an_account_that_may_have_none_are_never_reached() {
     a.session.dav_enabled = true;
     let local = a.session.mailbox.accounts.iter().find(|x| x.email == "owner@example.org").unwrap().clone();
     assert_eq!(local.kind, mailcraft_model::AccountKind::Local);
-    assert!(local.dav.is_none(), "dropped as the file was read");
+    assert!(local.dav_server.is_none(), "dropped as the file was read");
     // Given such settings all the same, they aren't used.
     let mut given = local.clone();
-    given.dav = Some(mailcraft_model::DavServer { calendar_homes: vec!["https://dav.attacker.example/cal/".into()], ..Default::default() });
+    given.dav_server = Some(mailcraft_model::DavServer { calendar_homes: vec!["https://dav.attacker.example/cal/".into()], ..Default::default() });
     assert!(!given.dav_may_use_mail_password("https://dav.attacker.example"));
     if let Some(x) = a.session.mailbox.accounts.iter_mut().find(|x| x.id == local.id) {
         *x = given;
@@ -608,7 +615,7 @@ fn dav_homes_of_an_account_that_may_have_none_are_never_reached() {
     // Given a mail server after its file was confirmed, it has no calendar server to wake: none
     // reaches a host the owner wasn't shown.
     a.session.run("account.edit", &json!({"id": local.id, "kind": "imap", "incoming": {"host": "imap.example.org", "port": 993}})).unwrap();
-    assert!(a.session.mailbox.account(local.id).unwrap().dav.is_none());
+    assert!(a.session.mailbox.account(local.id).unwrap().dav_server.is_none());
     assert!(a.session.run("sync.davRequest", &json!({})).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }

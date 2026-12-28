@@ -48,7 +48,7 @@ impl MailApp {
         if !given {
             // (Not put again by itself at every Send/Receive: File › Info has Ask again.)
             self.sync_declined.insert(account);
-            return Some(tl!("Microsoft didn't allow MailCraft to send this account's mail: it waits in the Outbox").to_string());
+            return Some(tl!("Microsoft didn't allow ictMail to send this account's mail: it waits in the Outbox").to_string());
         }
         self.smtp_send_waits.remove(&account);
         if self.sync_rx.is_some() || self.graph_rx.is_some() {
