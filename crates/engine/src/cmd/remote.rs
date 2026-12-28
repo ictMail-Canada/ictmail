@@ -3957,7 +3957,7 @@ pub fn merge_contacts(mailbox: &mut Mailbox, download: &ContactsDownload) -> Res
                 continue;
             }
             fresh.origin.account = account;
-            match known.get(&remote.id).and_then(|id| mailbox.contact(*id)) {
+            match known.get(&remote.id).and_then(|id| mailbox.contact(*id).cloned()) {
                 Some(old) => {
                     fresh.id = old.id;
                     // What is only kept here stays as it is here.
@@ -3969,8 +3969,15 @@ pub fn merge_contacts(mailbox: &mut Mailbox, download: &ContactsDownload) -> Res
                     fresh.imported_from.clone_from(&old.imported_from);
                     fresh.moved_from = old.moved_from;
                     fresh.by_agent = old.by_agent;
-                    fresh.folder = old.folder;
-                    if *old == fresh || pending.contains(&old.id) {
+                    fresh.folder = if old.folder == 0 {
+                        // One the file had with no folder yet stays homeless no longer:
+                        // it goes where the account keeps its contacts, made now when
+                        // there is none.
+                        mailbox.ensure_main_contact_folder(account).unwrap_or(0)
+                    } else {
+                        old.folder
+                    };
+                    if old == fresh || pending.contains(&old.id) {
                         merged.unchanged += 1;
                     } else if let Ok(contact) = mailbox.contact_mut(fresh.id) {
                         *contact = fresh;
@@ -3978,8 +3985,10 @@ pub fn merge_contacts(mailbox: &mut Mailbox, download: &ContactsDownload) -> Res
                     }
                 }
                 None => {
-                    // A card the book lists anew goes where the account keeps its contacts.
-                    fresh.folder = mailbox.main_contact_folder(account).unwrap_or(0);
+                    // A card the book lists anew goes where the account keeps its contacts;
+                    // made now when it has none, else it sits homeless until the next open's
+                    // repair puts it there.
+                    fresh.folder = mailbox.ensure_main_contact_folder(account).unwrap_or(0);
                     mailbox.add_contact(fresh);
                     merged.added += 1;
                 }
