@@ -581,6 +581,9 @@ pub(super) fn open(st: &mut State, file: &Path, len: u64, progress: &OpenProgres
         lost_records: 0,
         bytes: len,
         repaired: fixed.len(),
+        // A streamed read is of an older form: the first save writes the record format, which an
+        // older ictMail cannot read.
+        upgraded: true,
         // (The window then asks for the bodies left for after it shows, `bodies_later`.)
         unchecked: true,
     }))

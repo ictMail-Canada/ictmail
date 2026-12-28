@@ -8614,6 +8614,11 @@ msgid "If you have one, paste its application (client) ID here. It comes from a 
 msgstr "Falls vorhanden, fügen Sie hier deren Anwendungs-ID (Client-ID) ein. Sie stammt aus einer App-Registrierung in Microsoft Entra: ein öffentlicher Client mit dem Umleitungs-URI http://localhost, für Konten in beliebigen Verzeichnissen und persönliche Konten."
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
 #, fuzzy
 msgid "If you remove them, what only they hold is gone for good."
@@ -13145,6 +13150,11 @@ msgstr "Älter"
 #, fuzzy
 msgid "Older Mail by Month and Year"
 msgstr "Ältere E-Mails nach Monat und Jahr"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Older versions cannot open an upgraded mailbox."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -23306,6 +23316,11 @@ msgid "This version of ictMail can't search an address list"
 msgstr "Diese Version von ictMail kann keine Adressliste durchsuchen"
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "This version of ictMail stores mailboxes in a new format that supports its upgraded security — mailbox encryption you can turn on, and per-message encrypted or signed sending."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This was copied from another mailbox than the one open now"
@@ -25147,6 +25162,11 @@ msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect
 msgstr "Sie arbeiten offline. Deaktivieren Sie „Offline arbeiten“ (Senden/Empfangen), um eine Verbindung herzustellen."
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your Mailbox's Storage Was Upgraded"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/auto_replies.rs
 msgid "Your automatic replies couldn't be read: {error}"
 msgstr "Ihre automatischen Antworten konnten nicht gelesen werden: {error}"
@@ -25283,6 +25303,11 @@ msgstr "Ihr Postfach sendet automatische Antworten. Klicken Sie hier, um diese z
 #: crates/ui-egui/src/opening.rs
 msgid "Your mailbox was repaired"
 msgstr "Ihr Postfach wurde repariert"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your mailbox was upgraded the first time this version opened it. All of your mail, contacts, calendars and settings are kept."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs

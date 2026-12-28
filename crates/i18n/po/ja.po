@@ -9006,6 +9006,11 @@ msgid "If you have one, paste its application (client) ID here. It comes from a 
 msgstr "お持ちの場合は、アプリケーション (クライアント) ID をここに貼り付けてください。これは Microsoft Entra アプリの登録から取得します。リダイレクト URI を http://localhost にしたパブリック クライアントで、任意のディレクトリのアカウントと個人用アカウントに対応します。"
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
 #, fuzzy
 msgid "If you remove them, what only they hold is gone for good."
@@ -13770,6 +13775,11 @@ msgstr "それ以前"
 #, fuzzy
 msgid "Older Mail by Month and Year"
 msgstr "古いメールを月と年でまとめる"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Older versions cannot open an upgraded mailbox."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -24367,6 +24377,11 @@ msgid "This version of ictMail can't search an address list"
 msgstr "このバージョンの ictMail はアドレス一覧を検索できません"
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "This version of ictMail stores mailboxes in a new format that supports its upgraded security — mailbox encryption you can turn on, and per-message encrypted or signed sending."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This was copied from another mailbox than the one open now"
@@ -26274,6 +26289,11 @@ msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect
 msgstr "オフライン作業中です。接続するには、オフライン作業 (送受信) をオフにしてください。"
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your Mailbox's Storage Was Upgraded"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgid "Your automatic replies couldn't be read: {error}"
@@ -26419,6 +26439,11 @@ msgstr "メールボックスが自動応答を送信しています。クリッ
 #, fuzzy
 msgid "Your mailbox was repaired"
 msgstr "メールボックスを修復しました"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your mailbox was upgraded the first time this version opened it. All of your mail, contacts, calendars and settings are kept."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs

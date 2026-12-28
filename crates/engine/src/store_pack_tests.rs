@@ -335,8 +335,12 @@ fn a_file_of_format_3_is_upgraded_into_a_pack_end_to_end() {
         fs::remove_file(f).unwrap();
     }
     clear_cache();
-    open_for_window(&path, &OpenProgress::default()).unwrap();
+    let opened = open_for_window(&path, &OpenProgress::default()).unwrap();
+    assert!(opened.upgraded, "a file of an older format is said to have been upgraded");
     assert_eq!(crate::store_before::format_on_disk(&path), Some(INDEX_VERSION));
+    // Opened again now that it is in this version's format: nothing is upgraded.
+    let again = open_for_window(&path, &OpenProgress::default()).unwrap();
+    assert!(!again.upgraded);
     // The file as it was is kept for the MailCraft before this one, as it was.
     let before = fs::read_dir(&tmp.0).unwrap().flatten().find(|e| e.file_name().to_string_lossy().contains(".before-")).unwrap();
     assert_eq!(fs::read(before.path()).unwrap(), bytes);

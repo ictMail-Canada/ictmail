@@ -95,6 +95,9 @@ pub struct Arrival {
     pub unchecked: bool,
     /// Part of the mailbox file itself was damaged and left out.
     pub damaged: bool,
+    /// The file was in an older format: the next save writes it in this version's, which an older
+    /// ictMail cannot read — said once the window shows ([`upgrade_notice`]).
+    pub upgraded: bool,
     /// What the owner is told first, if anything.
     pub trouble: Option<Trouble>,
 }
@@ -102,7 +105,7 @@ pub struct Arrival {
 impl Arrival {
     /// A mailbox read without trouble (or one that isn't kept anywhere, `path` none).
     pub fn opened(mailbox: Mailbox, path: Option<PathBuf>) -> Arrival {
-        Arrival { mailbox, path, unavailable: 0, again: 0, unchecked: false, damaged: false, trouble: None }
+        Arrival { mailbox, path, unavailable: 0, again: 0, unchecked: false, damaged: false, upgraded: false, trouble: None }
     }
 
     /// The file couldn't be read (`trouble` says why): an empty mailbox, kept nowhere.
@@ -114,6 +117,7 @@ impl Arrival {
             again: 0,
             unchecked: false,
             damaged: false,
+            upgraded: false,
             trouble: Some(trouble),
         }
     }
@@ -418,7 +422,9 @@ pub(crate) fn go_on(app: &mut MailApp) {
 fn arrive(app: &mut MailApp, arrival: Arrival) {
     let Some(mut o) = app.opening.take() else { return };
     let Some(build) = o.build.take() else { return };
+    let upgraded = arrival.upgraded;
     let mut next = build(arrival);
+    next.upgrade_notice = upgraded;
     if next.control_rx.is_none() {
         next.control_rx = app.control_rx.take();
     }
@@ -531,6 +537,46 @@ pub(crate) fn show(app: &mut MailApp, ui: &mut Ui) {
         {
             app.status(e);
         }
+    }
+}
+
+/// Once the window has a mailbox that arrived in an older format and was upgraded as it opened:
+/// a word about its storage, over everything, until the owner reads it (MailApp::upgrade_notice).
+/// Half the window wide, as the notice this is: not a page.
+pub(crate) fn upgrade_notice(app: &mut MailApp, ctx: &egui::Context) {
+    if !app.upgrade_notice {
+        return;
+    }
+    let t = Tokens::get(ctx);
+    let id = egui::Id::unique("upgrade_notice");
+    crate::dialogs::scrim(ctx, &t, egui::LayerId::new(egui::Order::Middle, egui::Id::unique("upgrade_notice_scrim")));
+    let width = (ctx.content_rect().width() * 0.5).clamp(320.0, 560.0);
+    let mut pressed = false;
+    crate::dialogs::window_in(ctx, id, false, tl!("Your Mailbox's Storage Was Upgraded"), width, |ui| {
+        ui.label(tl!("This version of ictMail stores mailboxes in a new format that supports its upgraded security — mailbox encryption you can turn on, and per-message encrypted or signed sending."));
+        ui.add_space(4.0);
+        ui.label(tl!(
+            "Your mailbox was upgraded the first time this version opened it. All of your mail, contacts, calendars and settings are kept."
+        ));
+        ui.add_space(4.0);
+        ui.label(egui::RichText::new(tl!("Older versions cannot open an upgraded mailbox.")).strong());
+        ui.label(tl!(
+            "If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again."
+        ));
+        ui.add_space(8.0);
+        crate::dialogs::button_row(ui, |ui| {
+            pressed = crate::widgets::primary_button(ui, tl!("Continue"), true).clicked();
+        });
+    });
+    let layer = egui::LayerId::new(egui::Order::Middle, id);
+    ctx.memory_mut(|m| m.set_modal_layer(layer));
+    ctx.move_to_top(layer);
+    #[cfg(not(target_arch = "wasm32"))]
+    let owner = crate::mailbox_encryption::by_owner(app);
+    #[cfg(target_arch = "wasm32")]
+    let owner = true;
+    if pressed && owner {
+        app.upgrade_notice = false;
     }
 }
 

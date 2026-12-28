@@ -2395,6 +2395,9 @@ pub struct MailApp {
     pub(crate) advanced_search_held: Option<advanced_search::Panel>,
     /// Whether the title bar had room for the search box when it was last drawn.
     pub(crate) search_box_shown: bool,
+    /// The mailbox opened was in an older format: say its storage was upgraded, and that an older
+    /// ictMail cannot read it, until the owner reads it (`opening::upgrade_notice`).
+    pub(crate) upgrade_notice: bool,
     /// The message being written whose body takes the keyboard back at its next frame (after a
     /// ribbon button or a dialog changed its text), by its id (#286).
     pub(crate) body_focus_wanted: Option<u64>,
@@ -2942,6 +2945,7 @@ impl MailApp {
             attachment_preview: None,
             pending_attachment_preview: None,
             read_wait: None,
+            upgrade_notice: false,
             services,
             dialog: None,
             people_picked: Vec::new(),
@@ -3609,6 +3613,13 @@ impl MailApp {
                 r
             }
         };
+        // A mailbox opened in an older format: the window says its storage is upgraded, once.
+        if id == "file.open"
+            && let Ok(v) = &r
+            && v.get("upgraded").and_then(Value::as_bool) == Some(true)
+        {
+            self.upgrade_notice = true;
+        }
         // View Source pressed by the owner: its window, with what it answered.
         if let (Ok(v), "mail.viewSource" | "mail.details") = (&r, id) {
             self.show_source(v);
@@ -7971,6 +7982,7 @@ impl MailApp {
             dialogs::show(self, &ctx);
         }
         mailbox_encryption::show(self, &ctx);
+        opening::upgrade_notice(self, &ctx);
         self.show_data_removal(&ctx);
         close_to_tray::show(&ctx, self);
         reminders::show(self, &ctx);

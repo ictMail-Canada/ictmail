@@ -93,6 +93,9 @@ struct Left {
     unfinished: u64,
     /// Items of the mailbox file's first save that are damaged and were left out.
     lost_records: u32,
+    /// The file was in an older format: the next save writes it in this version's, which an older
+    /// ictMail cannot read (the window says so once, `opening::upgrade_notice`).
+    upgraded: bool,
     /// All of it in a sentence for the owner (`store::Opened::notice`).
     notice: Option<String>,
 }
@@ -120,6 +123,7 @@ fn read(s: Option<&Session>, v: &Value) -> Result<(Mailbox, Left), crate::CmdErr
                 lost_saves: opened.lost_saves,
                 unfinished: opened.unfinished,
                 lost_records: opened.lost_records,
+                upgraded: opened.upgraded,
                 notice: opened.notice(),
             };
             return Ok((opened.mailbox, left));
@@ -222,6 +226,7 @@ fn open(s: &mut Session, v: &Value) -> CmdResult {
         "events": s.mailbox.events.len(),
         "tasks": s.mailbox.tasks.len(),
         "unavailable": left.unavailable,
+        "upgraded": left.upgraded,
         // What of the file was damaged and left out, and what to tell the owner about it.
         "lostSaves": left.lost_saves,
         "unfinished": left.unfinished,

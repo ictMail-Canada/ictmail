@@ -1952,6 +1952,9 @@ pub struct Opened {
     pub bytes: u64,
     /// How many things in the mailbox didn't fit together and were put right (`Mailbox::repair`).
     pub repaired: usize,
+    /// The file was in an older format: the next save writes it in this version's, which an older
+    /// ictMail cannot read.
+    pub upgraded: bool,
     /// The content files left on disk are still to be looked for ([`check_parts`]): bodies and
     /// attachments missing among them aren't in `unavailable` ([`open_for_window`]).
     pub unchecked: bool,
@@ -2348,6 +2351,9 @@ fn open_locked(st: &mut State, path: &Path, progress: &OpenProgress, launch: Lau
         lost_records: 0,
         bytes: len,
         repaired: fixed.len(),
+        // A legacy JSON mailbox is an older form however new its version's number: it is written
+        // in the record format at the next save, which an older ictMail cannot read.
+        upgraded: true,
         unchecked: false,
     };
     Ok((opened, true))
@@ -2605,6 +2611,7 @@ fn open_index(st: &mut State, file: &Path, len: u64, progress: &OpenProgress, la
         lost_records: replayed.lost_records,
         bytes: len,
         repaired: fixed.len(),
+        upgraded: old,
         unchecked: st.unchecked.is_some(),
     })
 }

@@ -9025,6 +9025,11 @@ msgid "If you have one, paste its application (client) ID here. It comes from a 
 msgstr "Se tiver um, cole o ID do aplicativo (cliente) aqui. Vem de um registro de app Microsoft Entra: um cliente público com URI de redirecionamento http://localhost, para contas em qualquer diretório e contas pessoais."
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
 #, fuzzy
 msgid "If you remove them, what only they hold is gone for good."
@@ -13793,6 +13798,11 @@ msgstr "Mais antigas"
 #, fuzzy
 msgid "Older Mail by Month and Year"
 msgstr "E-mails mais antigos por mês e ano"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Older versions cannot open an upgraded mailbox."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -24422,6 +24432,11 @@ msgid "This version of ictMail can't search an address list"
 msgstr "Esta versão do ictMail não pode pesquisar uma lista de endereços"
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "This version of ictMail stores mailboxes in a new format that supports its upgraded security — mailbox encryption you can turn on, and per-message encrypted or signed sending."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This was copied from another mailbox than the one open now"
@@ -26338,6 +26353,11 @@ msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect
 msgstr "Você está trabalhando offline. Desligue Trabalhar Offline (Enviar / Receber) para conectar."
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your Mailbox's Storage Was Upgraded"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgid "Your automatic replies couldn't be read: {error}"
@@ -26483,6 +26503,11 @@ msgstr "Sua caixa está enviando respostas automáticas. Clique para alterá-las
 #, fuzzy
 msgid "Your mailbox was repaired"
 msgstr "Sua caixa de correio foi reparada"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your mailbox was upgraded the first time this version opened it. All of your mail, contacts, calendars and settings are kept."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs

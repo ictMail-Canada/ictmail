@@ -110,6 +110,7 @@ pub fn first_mailbox(
                 again: opened.again,
                 unchecked: opened.unchecked,
                 damaged,
+                upgraded: opened.upgraded,
                 trouble,
                 ..Arrival::opened(opened.mailbox, Some(path))
             }

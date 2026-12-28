@@ -8745,6 +8745,11 @@ msgid "If you have one, paste its application (client) ID here. It comes from a 
 msgstr "Als u er een hebt, plak hier de toepassings-id (client). Die komt uit een app-registratie in Microsoft Entra: een openbare client met de omleidings-URI http://localhost, voor accounts in een willekeurige directory en persoonlijke accounts."
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
 #, fuzzy
 msgid "If you remove them, what only they hold is gone for good."
@@ -13401,6 +13406,11 @@ msgstr "Ouder"
 #, fuzzy
 msgid "Older Mail by Month and Year"
 msgstr "Oudere e-mail per maand en jaar"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Older versions cannot open an upgraded mailbox."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -23835,6 +23845,11 @@ msgid "This version of ictMail can't search an address list"
 msgstr "Deze versie van ictMail kan geen adreslijst doorzoeken"
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "This version of ictMail stores mailboxes in a new format that supports its upgraded security — mailbox encryption you can turn on, and per-message encrypted or signed sending."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This was copied from another mailbox than the one open now"
@@ -25711,6 +25726,11 @@ msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect
 msgstr "U werkt offline. Schakel Offline werken uit (Verzenden/ontvangen) om verbinding te maken."
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your Mailbox's Storage Was Upgraded"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgid "Your automatic replies couldn't be read: {error}"
@@ -25854,6 +25874,11 @@ msgstr "Uw postvak verzendt automatische antwoorden. Klik om ze te wijzigen."
 #, fuzzy
 msgid "Your mailbox was repaired"
 msgstr "Uw postvak is hersteld"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your mailbox was upgraded the first time this version opened it. All of your mail, contacts, calendars and settings are kept."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs

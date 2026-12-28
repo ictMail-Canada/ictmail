@@ -9002,6 +9002,11 @@ msgid "If you have one, paste its application (client) ID here. It comes from a 
 msgstr "如果您有应用程序（客户端）ID，请粘贴在此处。它来自 Microsoft Entra 应用注册：公共客户端，重定向 URI 为 http://localhost，支持任意目录中的账户和个人账户。"
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/mailbox_encryption.rs
 #, fuzzy
 msgid "If you remove them, what only they hold is gone for good."
@@ -13764,6 +13769,11 @@ msgstr "较早"
 #, fuzzy
 msgid "Older Mail by Month and Year"
 msgstr "较早邮件按月份和年份分组"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Older versions cannot open an upgraded mailbox."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/mail_view.rs
@@ -24354,6 +24364,11 @@ msgid "This version of ictMail can't search an address list"
 msgstr "此版本的 ictMail 无法搜索地址列表"
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "This version of ictMail stores mailboxes in a new format that supports its upgraded security — mailbox encryption you can turn on, and per-message encrypted or signed sending."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/calendar_view.rs
 #, fuzzy
 msgid "This was copied from another mailbox than the one open now"
@@ -26268,6 +26283,11 @@ msgid "You're working offline. Turn off Work Offline (Send / Receive) to connect
 msgstr "您正在离线工作。请在“发送/接收”中关闭“离线工作”以连接。"
 
 #. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your Mailbox's Storage Was Upgraded"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgid "Your automatic replies couldn't be read: {error}"
@@ -26413,6 +26433,11 @@ msgstr "您的邮箱正在发送自动回复。点击以更改设置。"
 #, fuzzy
 msgid "Your mailbox was repaired"
 msgstr "您的邮箱已修复"
+
+#. interface
+#: crates/ui-egui/src/opening.rs
+msgid "Your mailbox was upgraded the first time this version opened it. All of your mail, contacts, calendars and settings are kept."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs

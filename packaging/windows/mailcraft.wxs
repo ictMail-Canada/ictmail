@@ -55,9 +55,11 @@
 
     <!-- Installer UI: the WixUI_FeatureTree dialog set, copied from the UI extension's own
          WixUI_FeatureTree.wxs (TextStyles, DialogRefs and Publishes are its, verbatim where
-         they can be) with three changes: the feature page is ours (IctMailCustomizeDlg
+         they can be) with four changes: the feature page is ours (IctMailCustomizeDlg
          below) so it has no Browse button — no feature offers its own directory, and the
-         stock button would open a picker that changes nothing; the finish page is ours
+         stock button would open a picker that changes nothing; an upgrade-notice page is
+         ours (IctMailUpgradeDlg), shown only when an older ictMail is installed, for the
+         mailbox format an older version cannot read; the finish page is ours
          (IctMailExitDialog) so it can carry the launch checkbox; and the
          license page's Print button needs no per-architecture action (LicenseAgreementDlg
          prints through the MsiPrint event itself, unlike Minimal's WelcomeEulaDlg).
@@ -171,6 +173,28 @@
         </Control>
       </Dialog>
 
+      <!-- The upgrade notice: only when an older ictMail is installed (WIX_UPGRADE_DETECTED),
+           so the owner knows before agreeing that this version rewrites the mailbox in a
+           format older versions cannot read. Its texts are literals, not !(loc.): the stock
+           pages' wording is localized by the UI extension, ours aren't (the package ships
+           English only). -->
+      <Dialog Id="IctMailUpgradeDlg" Width="370" Height="270" Title="Security upgrade for your mail storage">
+        <Control Id="Back" Type="PushButton" X="192" Y="243" Width="56" Height="17" Text="!(loc.WixUIBack)" />
+        <Control Id="Next" Type="PushButton" X="248" Y="243" Width="56" Height="17" Default="yes" Text="!(loc.WixUINext)" />
+        <Control Id="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Cancel="yes" Text="!(loc.WixUICancel)">
+          <Publish Event="SpawnDialog" Value="CancelDlg" />
+        </Control>
+        <Control Id="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" TabSkip="no" Text="WixUI_Bmp_Banner" />
+        <Control Id="BannerLine" Type="Line" X="0" Y="44" Width="373" Height="0" />
+        <Control Id="BottomLine" Type="Line" X="0" Y="234" Width="373" Height="0" />
+        <Control Id="Title" Type="Text" X="15" Y="6" Width="280" Height="15" Transparent="yes" NoPrefix="yes" Text="{\WixUI_Font_Title}Security upgrade for your mail storage" />
+        <Control Id="Description" Type="Text" X="25" Y="23" Width="300" Height="15" Transparent="yes" NoPrefix="yes" Text="Your mailbox is upgraded to a new format older ictMail cannot read" />
+        <Control Id="Body1" Type="Text" X="25" Y="55" Width="320" Height="55" Text="This version of ictMail stores mailboxes in a new format that supports its upgraded security — mailbox encryption you can turn on, and per-message encrypted or signed sending." />
+        <Control Id="Body2" Type="Text" X="25" Y="115" Width="320" Height="45" Text="A mailbox made by an earlier version is upgraded automatically the first time this version opens it. All of your mail, contacts, calendars and settings are kept." />
+        <Control Id="Body3" Type="Text" X="25" Y="165" Width="320" Height="60" Text="{\WixUI_Font_Title}Older versions cannot open an upgraded mailbox." />
+        <Control Id="Body4" Type="Text" X="25" Y="182" Width="320" Height="45" Text="If you install an older ictMail after this, it starts with an empty mailbox and downloads your mail from the mail server again." />
+      </Dialog>
+
       <!-- The finish page: the extension's ExitDialog minus its desktop-shortcut checkbox —
            the shortcut is always made for the installing user now, so there is nothing to
            choose. It has its own Id (IctMailExitDialog) so the UI extension's ExitDialog
@@ -203,9 +227,13 @@
            IctMailCustomizeDlg. Its ExitDialog publish is ours already (the three
            IctMailExitDialog publishes above), and it has no BrowseDlg publishes — the
            stock ones served the Browse button this dialog set doesn't have. -->
-      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="LicenseAgreementDlg" Condition="NOT Installed" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="IctMailUpgradeDlg" Order="1" Condition="NOT Installed AND WIX_UPGRADE_DETECTED" />
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="LicenseAgreementDlg" Order="2" Condition="NOT Installed" />
       <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="VerifyReadyDlg" Condition="Installed AND PATCH" />
-      <Publish Dialog="LicenseAgreementDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" />
+      <Publish Dialog="IctMailUpgradeDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" />
+      <Publish Dialog="IctMailUpgradeDlg" Control="Next" Event="NewDialog" Value="LicenseAgreementDlg" />
+      <Publish Dialog="LicenseAgreementDlg" Control="Back" Event="NewDialog" Value="IctMailUpgradeDlg" Order="1" Condition="WIX_UPGRADE_DETECTED" />
+      <Publish Dialog="LicenseAgreementDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" />
       <Publish Dialog="LicenseAgreementDlg" Control="Next" Event="NewDialog" Value="IctMailCustomizeDlg" Condition="LicenseAccepted = &quot;1&quot;" />
       <Publish Dialog="IctMailCustomizeDlg" Control="Back" Event="NewDialog" Value="MaintenanceTypeDlg" Order="1" Condition="Installed" />
       <Publish Dialog="IctMailCustomizeDlg" Control="Back" Event="NewDialog" Value="LicenseAgreementDlg" Order="2" Condition="NOT Installed" />
