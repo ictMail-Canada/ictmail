@@ -132,15 +132,22 @@
          the engine itself, so BOTH values get rewritten after the engine publishes: the
          string to /I (same wizard Modify opens) and the flag to 0 so the string is used.
          A RegistryValue cannot do this: PublishProduct writes its own values after
-         WriteRegistryValues, so an action after InstallFinalize has to win last. It is
-         immediate (like RemoveUserData): a deferred WixQuietExec cannot read
-         WixQuietExec64CmdLine — deferred CAs only see CustomActionData. -->
+         WriteRegistryValues, so the write must land after product registration.
+         It is deferred + Impersonate="no" so it runs elevated as SYSTEM: an immediate,
+         impersonated action writes HKLM only when the launch was already elevated —
+         a double-clicked MSI elevates mid-session and the writes are denied, leaving
+         WindowsInstaller=1. The command reaches the deferred action through
+         CustomActionData (the SetProperty named after the CA). Sequenced just before
+         InstallFinalize: deferred actions may not follow it, and PublishProduct is
+         already done by then. Unconditional, so a rolled-back removal also re-arms
+         the entry. -->
 
-    <SetProperty Id="WixQuietExec64CmdLine"
+    <SetProperty Id="SetArpUninstallPath"
         Value="&quot;[WindowsFolder]System32\WindowsPowerShell\v1.0\powershell.exe&quot; -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -EncodedCommand JAByAG8AbwB0ACAAPQAgACcASABLAEwATQA6AFwAUwBPAEYAVABXAEEAUgBFAFwATQBpAGMAcgBvAHMAbwBmAHQAXABXAGkAbgBkAG8AdwBzAFwAQwB1AHIAcgBlAG4AdABWAGUAcgBzAGkAbwBuAFwAVQBuAGkAbgBzAHQAYQBsAGwAJwANAAoARwBlAHQALQBDAGgAaQBsAGQASQB0AGUAbQAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJAByAG8AbwB0ACAAfAAgAEYAbwByAEUAYQBjAGgALQBPAGIAagBlAGMAdAAgAHsADQAKACAAIAAkAHAAIAA9ACAARwBlAHQALQBJAHQAZQBtAFAAcgBvAHAAZQByAHQAeQAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABfAC4AUABTAFAAYQB0AGgADQAKACAAIABpAGYAIAAoACQAcAAuAEQAaQBzAHAAbABhAHkATgBhAG0AZQAgAC0AZQBxACAAJwBpAGMAdABNAGEAaQBsACcAKQAgAHsADQAKACAAIAAgACAAUwBlAHQALQBJAHQAZQBtAFAAcgBvAHAAZQByAHQAeQAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABfAC4AUABTAFAAYQB0AGgAIAAtAE4AYQBtAGUAIAAnAFUAbgBpAG4AcwB0AGEAbABsAFMAdAByAGkAbgBnACcAIAAtAFYAYQBsAHUAZQAgACgAJwBNAHMAaQBFAHgAZQBjAC4AZQB4AGUAIAAvAEkAJwAgACsAIAAkAF8ALgBQAFMAQwBoAGkAbABkAE4AYQBtAGUAKQANAAoAIAAgACAAIABOAGUAdwAtAEkAdABlAG0AUAByAG8AcABlAHIAdAB5ACAALQBMAGkAdABlAHIAYQBsAFAAYQB0AGgAIAAkAF8ALgBQAFMAUABhAHQAaAAgAC0ATgBhAG0AZQAgACcAVwBpAG4AZABvAHcAcwBJAG4AcwB0AGEAbABsAGUAcgAnACAALQBQAHIAbwBwAGUAcgB0AHkAVAB5AHAAZQAgAEQAVwBvAHIAZAAgAC0AVgBhAGwAdQBlACAAMAAgAC0ARgBvAHIAYwBlACAAfAAgAE8AdQB0AC0ATgB1AGwAbAANAAoAIAAgACAAIAAkAGQAaQByACAAPQAgACQAcAAuAEkAbgBzAHQAYQBsAGwATABvAGMAYQB0AGkAbwBuAA0ACgAgACAAIAAgAGkAZgAgACgALQBuAG8AdAAgACQAZABpAHIAKQAgAHsAIAAkAGQAaQByACAAPQAgACcAQwA6AFwAUAByAG8AZwByAGEAbQAgAEYAaQBsAGUAcwBcAGkAYwB0AE0AYQBpAGwAXAAnACAAfQANAAoAIAAgACAAIAAkAGUAeABlACAAPQAgAEoAbwBpAG4ALQBQAGEAdABoACAAJABkAGkAcgAgACcAaQBjAHQAbQBhAGkAbAAuAGUAeABlACcADQAKACAAIAAgACAAaQBmACAAKABUAGUAcwB0AC0AUABhAHQAaAAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABlAHgAZQApACAAewANAAoAIAAgACAAIAAgACAATgBlAHcALQBJAHQAZQBtAFAAcgBvAHAAZQByAHQAeQAgAC0ATABpAHQAZQByAGEAbABQAGEAdABoACAAJABfAC4AUABTAFAAYQB0AGgAIAAtAE4AYQBtAGUAIAAnAEQAaQBzAHAAbABhAHkASQBjAG8AbgAnACAALQBQAHIAbwBwAGUAcgB0AHkAVAB5AHAAZQAgAFMAdAByAGkAbgBnACAALQBWAGEAbAB1AGUAIAAkAGUAeABlACAALQBGAG8AcgBjAGUAIAB8ACAATwB1AHQALQBOAHUAbABsAA0ACgAgACAAIAAgAH0ADQAKACAAIAB9AA0ACgB9AA=="
-        After="RegisterProduct" Sequence="execute" Condition="NOT (REMOVE=&quot;ALL&quot; AND Installed)" />
+        After="RegisterProduct" Sequence="execute" />
     <CustomAction Id="SetArpUninstallPath" BinaryRef="Wix4UtilCA_$(sys.BUILDARCHSHORT)" DllEntry="WixQuietExec64"
-        Return="ignore" />
+        Execute="deferred" Impersonate="no" Return="ignore" />
+
     <UI>
       <!-- Everything below that is not ours is WixUI_FeatureTree's, kept so the dialogs,
            their wiring (feature, maintenance, patch and error flows) and the common texts
@@ -312,9 +319,12 @@
     <!-- Run after InstallFinalize: the product is already registered or unregistered,
          so the ARP keys the maintenance mode depends on are all written when these run;
          on a major upgrade the removed old product's REMOVE="ALL" would wrongly read as
-         this one's own uninstall — "AND Installed" tells them apart. -->
+         this one's own uninstall — "AND Installed" tells them apart. SetArpUninstallPath
+         sits just before InstallFinalize (a deferred action's last legal slot) and runs
+         unconditionally: on a completed removal the ARP key is already gone so the run
+         is a no-op, and on a removal that rolls back the entry is re-armed. -->
     <InstallExecuteSequence>
-      <Custom Action="SetArpUninstallPath" After="InstallFinalize" Condition="NOT (REMOVE=&quot;ALL&quot; AND Installed)" />
+      <Custom Action="SetArpUninstallPath" Before="InstallFinalize" />
       <Custom Action="CreateDesktopShortcut" After="InstallFinalize" Condition="NOT (REMOVE=&quot;ALL&quot; AND Installed)" />
       <Custom Action="RemoveDesktopShortcut" After="InstallFinalize" Condition="REMOVE=&quot;ALL&quot; AND Installed" />
       <Custom Action="RemoveUserData" After="InstallFinalize" Condition="REMOVE=&quot;ALL&quot; AND Installed AND ICTMAIL_REMOVE_DATA=&quot;1&quot;" />
