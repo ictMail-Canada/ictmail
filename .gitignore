@@ -1,6 +1,7 @@
 *~
 plan/
 /target
+/interop/sequoia/target
 /dist
 /corpus
 /log

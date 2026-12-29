@@ -5,8 +5,6 @@
 name: Windows hardening
 
 on:
-  schedule:
-    - cron: '41 4 * * 4'
   pull_request:
     paths:
       - 'packaging/windows/**'

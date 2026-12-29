@@ -5,8 +5,6 @@
 name: Security baseline
 
 on:
-  schedule:
-    - cron: '23 4 * * 3'
   pull_request:
     paths:
       - 'apps/mailcraft-web/**'

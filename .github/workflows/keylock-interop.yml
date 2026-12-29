@@ -12,8 +12,6 @@ on:
     # The root manifest and lockfile too: a bump of rPGP or of a crate under it (ml-kem, slh-dsa)
     # changes only those.
     paths: [crates/keylock/**, interop/sequoia/**, Cargo.toml, Cargo.lock, .github/workflows/keylock-interop.yml]
-  schedule:
-    - cron: '41 4 * * 2'
   workflow_dispatch:
 
 permissions:

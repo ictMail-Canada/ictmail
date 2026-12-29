@@ -7,8 +7,6 @@ name: FreeBSD
 # (release.yml). No tag starts it: a release's tag is made when it is published. PRs that change
 # the FreeBSD packaging itself still run it.
 on:
-  schedule:
-    - cron: "37 4 * * *"
   pull_request:
     paths:
       - .github/workflows/freebsd.yml

@@ -8,8 +8,6 @@
 name: Windows start
 
 on:
-  schedule:
-    - cron: '17 5 * * 3'
   pull_request:
     paths:
       - 'apps/mailcraft/src/graphics*.rs'
