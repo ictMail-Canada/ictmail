@@ -826,7 +826,7 @@ fn people_account(s: &mut Session, v: &Value) -> CmdResult {
 
 fn people_folder(s: &mut Session, v: &Value) -> CmdResult {
     let id = p::u64(v, "value").filter(|id| *id != 0).ok_or_else(|| bad("`value` is a contacts folder's id"))?;
-    let account = super::contacts_remote::home(&s.mailbox, id).map(|f| f.account).ok_or_else(|| failed!("no contacts folder with id {id}", id))?;
+    let account = s.mailbox.contact_folder(id).map(|f| f.account).ok_or_else(|| failed!("no contacts folder with id {id}", id))?;
     if !people::keeps_contacts(&s.mailbox, account) {
         return Err(bad("that account's contacts aren't read from its server"));
     }

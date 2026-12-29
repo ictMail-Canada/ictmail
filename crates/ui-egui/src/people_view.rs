@@ -904,7 +904,7 @@ fn kept_in(app: &MailApp, c: &Contact) -> Option<String> {
 /// one a person shared; On this computer for 0, or a folder no account keeps.
 pub(crate) fn folder_name(mailbox: &Mailbox, folder: Id) -> String {
     use mailcraft_model::contact_sync::FolderOwner;
-    let Some(f) = mailcraft_engine::cmd::contacts_remote::home(mailbox, folder) else {
+    let Some(f) = mailbox.contact_folder(folder) else {
         return tl!("On this computer").to_string();
     };
     let whose = match &f.owner {
@@ -922,7 +922,7 @@ pub(crate) fn folder_name(mailbox: &Mailbox, folder: Id) -> String {
 /// heading above them already names.
 pub(crate) fn folder_name_in_account(mailbox: &Mailbox, folder: Id) -> String {
     use mailcraft_model::contact_sync::FolderOwner;
-    match mailcraft_engine::cmd::contacts_remote::home(mailbox, folder) {
+    match mailbox.contact_folder(folder) {
         Some(f) if matches!(f.owner, FolderOwner::Own) => match one_line(&f.name, 80) {
             name if name.is_empty() || name == "Contacts" => tl!("Contacts").to_string(),
             name => name,

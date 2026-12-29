@@ -7,7 +7,7 @@
 //! owner's answer about the tasks that exist only on this phone is `tasks.sendLocal`.
 
 use mailcraft_engine::Session;
-use mailcraft_engine::cmd::contacts_remote::{default_contact_folder, home, not_sent, read_only};
+use mailcraft_engine::cmd::contacts_remote::{default_contact_folder, not_sent, read_only};
 use mailcraft_engine::cmd::people::contact_accounts;
 use mailcraft_engine::cmd::tasks_remote::{local_task_count, task_accounts};
 use mailcraft_model::contact_sync::{ContactFolder, FolderOwner, MAIN_FOLDER_NAME, local_only};
@@ -139,8 +139,8 @@ impl Core {
                 }),
                 favorite: c.favorite,
                 folder: c.folder,
-                folder_name: home(&s.mailbox, c.folder).map(|f| folder_name(&s.mailbox, f.account, &f.name, &f.owner)).unwrap_or_default(),
-                folder_kind: home(&s.mailbox, c.folder).map(|f| folder_kind(&f.owner)).unwrap_or_default().into(),
+                folder_name: s.mailbox.contact_folder(c.folder).map(|f| folder_name(&s.mailbox, f.account, &f.name, &f.owner)).unwrap_or_default(),
+                folder_kind: s.mailbox.contact_folder(c.folder).map(|f| folder_kind(&f.owner)).unwrap_or_default().into(),
                 read_only: read_only(&s.mailbox, c),
                 not_sent: not_sent(&s.mailbox, c.id),
             })

@@ -150,7 +150,7 @@ pub fn shown_account(s: &Session) -> AccountChoice {
 /// account's that a server keeps.
 pub fn shown_folder(s: &Session) -> Option<Id> {
     let AccountChoice::Account(account) = shown_account(s) else { return None };
-    s.view.people_folder.filter(|f| contacts_remote::home(&s.mailbox, *f).is_some_and(|f| f.account == account))
+    s.view.people_folder.filter(|f| s.mailbox.contact_folder(*f).is_some_and(|f| f.account == account))
 }
 
 /// Whether the People list shows contact `c`: of the account in view, and of its folder when
