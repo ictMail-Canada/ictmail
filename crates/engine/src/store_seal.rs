@@ -170,7 +170,7 @@ impl std::fmt::Display for BadRecovery {
         match self {
             BadRecovery::Length(n) => write!(f, "a recovery key has {RECOVERY_DIGITS} letters and digits; this has {n}"),
             BadRecovery::Digit => f.write_str("a recovery key has only letters and digits, in groups of four"),
-            BadRecovery::Check => f.write_str("that isn't a recovery key as MailCraft writes them: look for a mistyped letter or digit"),
+            BadRecovery::Check => f.write_str("that isn't a recovery key as ictMail writes them: look for a mistyped letter or digit"),
         }
     }
 }

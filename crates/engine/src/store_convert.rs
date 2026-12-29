@@ -15,7 +15,7 @@
 //!    meanwhile and the calendars' documents, and the new file renamed over the old. This rename is
 //!    the switch.
 //! 5. The old form's folder, documents and word index go; when encryption was turned on, so do the
-//!    plain copies MailCraft kept beside the mailbox ([`plain_copies`]). Then `<file>.converting`.
+//!    plain copies ictMail kept beside the mailbox ([`plain_copies`]). Then `<file>.converting`.
 //!
 //! **Stopped at any point, one form is complete, and it is the one the mailbox file has.** Before
 //! step 4 the old form is as it was, to the byte; after it the new one has been read back already.
@@ -181,10 +181,10 @@ pub const AWAY: &str =
 
 /// Why nothing is converted while a cloud drive has a copy of the mailbox put away: whether it is
 /// encrypted, and what it names, isn't known.
-pub const COPY_AWAY: &str = "a cloud drive put away a copy of the mailbox that MailCraft kept beside it; nothing was changed: have the drive download the files beside the mailbox, and try again";
+pub const COPY_AWAY: &str = "a cloud drive put away a copy of the mailbox that ictMail kept beside it; nothing was changed: have the drive download the files beside the mailbox, and try again";
 
 /// Why nothing is converted, or tidied up, by a program that doesn't hold the mailbox's lock.
-pub const ELSEWHERE: &str = "the mailbox is open in another MailCraft: close it there, and try again";
+pub const ELSEWHERE: &str = "the mailbox is open in another ictMail: close it there, and try again";
 
 /// What is said, beside why a mailbox wasn't converted, when what was written of its other form
 /// couldn't be removed again.
@@ -202,14 +202,14 @@ pub const UNFIT: &str = "the files from the earlier change don't fit the mailbox
 
 /// What is said when the mailbox file turns into another one while what is beside it is removed
 /// ([`Watch`]).
-pub const REPLACED: &str = "the mailbox file was replaced by another one meanwhile (a cloud drive or a backup may have put an earlier one back), so the files beside it that weren't gone yet were kept. Close MailCraft, make sure that the mailbox file you want is in place, and start again: File › Info lists what is left";
+pub const REPLACED: &str = "the mailbox file was replaced by another one meanwhile (a cloud drive or a backup may have put an earlier one back), so the files beside it that weren't gone yet were kept. Close ictMail, make sure that the mailbox file you want is in place, and start again: File › Info lists what is left";
 
 /// Why a mailbox isn't encrypted when its file's name can't be written as text: its content is found
 /// by that name.
 pub const UNNAMEABLE: &str = "the mailbox file's name has characters that aren't text, so it can't be encrypted; nothing was changed: rename the file and its folders, and try again";
 
 /// Why a file in the clear isn't opened where an encrypted mailbox was ([`in_sealed_place`]).
-pub const PLAIN_HERE: &str = "an encrypted mailbox was kept here, but the mailbox file isn't encrypted, or is gone; it may have been replaced, or a change of its encryption may not have finished: open it in MailCraft's window to say what to do";
+pub const PLAIN_HERE: &str = "an encrypted mailbox was kept here, but the mailbox file isn't encrypted, or is gone; it may have been replaced, or a change of its encryption may not have finished: open it in ictMail's window to say what to do";
 
 /// What a line of [`CONVERTING`] that names a plain copy to be removed begins with.
 const COPY: &str = "copy ";
@@ -288,7 +288,7 @@ fn link_line(path: &Path, file: &Path) -> Option<PathBuf> {
     (path != file && is_line && leads_here(&whole, file)).then_some(whole)
 }
 
-/// Every copy MailCraft kept beside the mailbox at `path`, in either form, a cloud drive's stand-ins
+/// Every copy ictMail kept beside the mailbox at `path`, in either form, a cloud drive's stand-ins
 /// among them; and the reports of its imports.
 fn copies_beside(path: &Path) -> Vec<PathBuf> {
     let mut out = kept_aside(&resolve(path), &FAMILIES);
@@ -301,7 +301,7 @@ fn copies_beside(path: &Path) -> Vec<PathBuf> {
     out
 }
 
-/// What MailCraft kept in the clear beside the mailbox at `path`: copies of it (before its format
+/// What ictMail kept in the clear beside the mailbox at `path`: copies of it (before its format
 /// changed, after damage or another program's changes, before a Microsoft account was switched),
 /// and the reports of its .pst imports, which name folders and messages. Turning encryption on
 /// removes them, once its owner was shown them ([`Agreed::copies`]). One a cloud drive put away is
@@ -700,7 +700,7 @@ struct Marker {
     /// Content the mailbox names that wasn't there, by the names the mailbox has for it.
     without: HashSet<Digest>,
     keep: Keep,
-    /// It says more than MailCraft writes: nothing is taken from it.
+    /// It says more than ictMail writes: nothing is taken from it.
     broken: bool,
 }
 
@@ -1861,7 +1861,7 @@ pub(super) fn look_beside(path: &Path) {
         return;
     }
     let Ok(ours) = crate::mailbox_lock::share(path) else {
-        log::info!("{}: what a change of its encryption left beside it is for the MailCraft that has it open", path.display());
+        log::info!("{}: what a change of its encryption left beside it is for the ictMail that has it open", path.display());
         return;
     };
     let shared = shared(path);
