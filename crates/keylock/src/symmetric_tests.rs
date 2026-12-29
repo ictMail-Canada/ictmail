@@ -58,7 +58,7 @@ fn known_answer() {
     assert_eq!(open_bytes(&lock, SymmetricKind::RecoveryPhrase, ADDRESS, b"phrase").unwrap().as_slice(), b"locked key");
 }
 
-const KAT: &str = "a5167073a626907ae91a580790ee3a9d03ec961b169757168865";
+const KAT: &str = "a5167073a626907ae91a28182ce857d63dc54820fc9160188122";
 
 #[test]
 fn the_wrong_secret_address_or_kind_fails() {
@@ -159,10 +159,10 @@ fn the_longest_fields_fit_and_more_is_refused() {
 fn associated_data_is_label_header_and_address() {
     let lock = seal_with(SymmetricKind::PasskeyPrf, ADDRESS, b"prf", CHEAP, Profile::P1, &[10; 28], b"key").unwrap();
     let aad = associated_data(&lock, ADDRESS).unwrap();
-    assert_eq!(&aad[..20], b"ictMail key lock v1\0");
-    assert_eq!(&aad[20..20 + HEADER], &lock[..HEADER]);
-    assert_eq!(&aad[20 + HEADER..22 + HEADER], &(ADDRESS.len() as u16).to_be_bytes());
-    assert_eq!(&aad[22 + HEADER..], ADDRESS.as_bytes());
+    assert_eq!(&aad[..22], b"MailCraft key lock v1\0");
+    assert_eq!(&aad[22..22 + HEADER], &lock[..HEADER]);
+    assert_eq!(&aad[22 + HEADER..24 + HEADER], &(ADDRESS.len() as u16).to_be_bytes());
+    assert_eq!(&aad[24 + HEADER..], ADDRESS.as_bytes());
 }
 
 #[test]

@@ -1627,8 +1627,10 @@ pub(crate) fn reports_beside(file: &std::path::Path) -> Reports {
     use std::io::{Read as _, Seek as _};
     let parent = file.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(std::path::Path::new("."));
     let begins = |path: &std::path::Path| {
-        let mut head = [0u8; report::BEGINS.len()];
-        crate::io::regular_file(path).is_ok_and(|mut f| f.read_exact(&mut head).is_ok()) && head == *report::BEGINS.as_bytes()
+        report::BEGINS_ANY.iter().any(|begins| {
+            let mut head = vec![0u8; begins.len()];
+            crate::io::regular_file(path).is_ok_and(|mut f| f.read_exact(&mut head).is_ok()) && head == *begins.as_bytes()
+        })
     };
     let named = |name: &str| name.contains(" import report ") && name.ends_with(".txt");
     // (Whether it is this mailbox's; `None` where it doesn't say, or names one that isn't there.)

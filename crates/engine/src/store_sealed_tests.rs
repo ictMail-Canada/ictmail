@@ -953,11 +953,11 @@ fn the_reports_of_imports_go_with_the_other_copies_in_the_clear() {
     let mb = secret_mailbox(2);
     save(&path, &mb).unwrap();
     let report = t.0.join("archive import report 2026-10-16T09-00-00Z (2).txt");
-    fs::write(&report, format!("ictMail: import of the .pst file archive.pst \n{}", SECRETS[0])).unwrap();
+    fs::write(&report, format!("MailCraft: import of the .pst file archive.pst \n{}", SECRETS[0])).unwrap();
     // Called as one, but not ours; and ours, called otherwise by its owner.
     let others = [t.0.join("wine import report 2026.txt"), t.0.join("kept.txt")];
     fs::write(&others[0], b"Barolo").unwrap();
-    fs::write(&others[1], b"ictMail: import of the .pst file archive.pst \n").unwrap();
+    fs::write(&others[1], b"MailCraft: import of the .pst file archive.pst \n").unwrap();
     assert_eq!(convert::plain_copies(&path), std::slice::from_ref(&report));
     Sealed::new().encrypt(&path);
     assert!(!report.exists() && others.iter().all(|f| f.exists()));
@@ -971,7 +971,7 @@ fn the_reports_of_another_mailbox_in_the_folder_stay() {
     save(&path, &secret_mailbox(2)).unwrap();
     let report = |name: &str, end: &str| {
         let file = t.0.join(format!("{name} import report 2026-10-16T09-00-00Z.txt"));
-        fs::write(&file, format!("ictMail: import of the .pst file {name}.pst \n{}\n{end}", SECRETS[0])).unwrap();
+        fs::write(&file, format!("MailCraft: import of the .pst file {name}.pst \n{}\n{end}", SECRETS[0])).unwrap();
         file
     };
     let ours = report("a", "Mailbox file: mailbox.mailcraft\n");

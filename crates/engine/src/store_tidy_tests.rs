@@ -339,7 +339,7 @@ fn whatever_is_written_beside_a_mailbox_is_encrypted_removed_or_told() {
             let (dir, stem) = (path.parent().unwrap(), path.file_stem().unwrap().to_string_lossy().into_owned());
             save_single(&dir.join(format!("{stem} (backup 2026-10-16).mailcraft")), &mb).unwrap();
             let report = dir.join("a import report 2026-10-16T09-00-00Z.txt");
-            fs::write(&report, format!("ictMail: import of the .pst file a.pst \n{}\n", SECRETS[0])).unwrap();
+            fs::write(&report, format!("MailCraft: import of the .pst file a.pst \n{}\n", SECRETS[0])).unwrap();
             for aside in ["format1", "damaged-17", "changed-17", "before-0.9.0"] {
                 fs::copy(&real, t.0.join(format!("mailbox.mailcraft.{aside}"))).unwrap();
             }
@@ -356,7 +356,7 @@ fn whatever_is_written_beside_a_mailbox_is_encrypted_removed_or_told() {
             assert_nothing_in_the_clear(&t.0, &mb);
             assert_eq!(convert::in_the_clear(&path), Vec::<PathBuf>::new());
             // What is there all the same is told, each time it is looked for.
-            fs::write(&report, format!("ictMail: import of the .pst file a.pst \n{}\n", SECRETS[0])).unwrap();
+            fs::write(&report, format!("MailCraft: import of the .pst file a.pst \n{}\n", SECRETS[0])).unwrap();
             save(&dir.join("other.mailcraft"), &Mailbox::with_local_account("Nobody", "nobody@example.org")).unwrap();
             assert_eq!(convert::in_the_clear(&path), [report], "{linked} {step}");
         }
@@ -828,7 +828,7 @@ fn a_report_that_names_a_mailbox_renamed_since_is_told() {
     save(&t.0.join("other.mailcraft"), &Mailbox::with_local_account("Nobody", "nobody@example.org")).unwrap();
     let report = |name: &str, of: &str| {
         let file = t.0.join(format!("{name} import report 2026-10-16T09-00-00Z.txt"));
-        fs::write(&file, format!("ictMail: import of the .pst file {name}.pst \n{}\nMailbox file: {of}\n", SECRETS[0])).unwrap();
+        fs::write(&file, format!("MailCraft: import of the .pst file {name}.pst \n{}\nMailbox file: {of}\n", SECRETS[0])).unwrap();
         file
     };
     let renamed = report("a", "before.mailcraft");

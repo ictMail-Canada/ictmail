@@ -9,7 +9,7 @@ use crate::Error;
 use crate::recovery::{DummyVerifiers, MAX_DUMMIES, SIGNATURE_LEN, VERIFIER_LEN, Verifier, VerifierKey, derive, seeds};
 
 const SEED: [u8; 32] = [0x42; 32];
-const CHALLENGE: &[u8] = b"ictMail recovery: kit@example.org at mail.example.org, 2026-12-01T00:00:00Z, nonce 0123456789abcdef";
+const CHALLENGE: &[u8] = b"MailCraft recovery: kit@example.org at mail.example.org, 2026-12-01T00:00:00Z, nonce 0123456789abcdef";
 
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
@@ -52,15 +52,15 @@ fn known_answer() {
 }
 
 /// The three seeds, worked out independently of this crate: HKDF-SHA-512 (RFC 5869) over Python's
-/// standard library, with the labels `"ictMail recovery verifier v1 SLH-DSA-SHAKE-256s "` and
+/// standard library, with the labels `"MailCraft recovery verifier v1 SLH-DSA-SHAKE-256s "` and
 /// `SK.seed`, `SK.prf`, `PK.seed`. `PK.root` follows from them by FIPS 205 `slh_keygen_internal`,
 /// which the ACVP keyGen vectors check (`acvp_tests`).
-const SK_SEED: &str = "0e49d2611a2be27b995faca6a66055993668dc68aba8b9e4baba8f4a581711b5";
-const SK_PRF: &str = "95eaa214a3984b8ba1513cc17135a645ed18ddf3d20c49fab333bd6c60197bd3";
-const PK_SEED: &str = "b5974e2b60ecd03a63e2ec45a226e61d8f548a9f6966ba7c9f989136b09d8d58";
+const SK_SEED: &str = "3580fb3c97b2cae983a85a4df130fb2aae5eb26ee608a9b14e6e0f33c299ac55";
+const SK_PRF: &str = "66a45f9870de1dd9627546a5c4107b39cf90b2703ec3ffb7bb5e0f0e4051d551";
+const PK_SEED: &str = "13a197c8592629715ae205aa5468487fada31e3ecb7640df5e1b44fd5f25df10";
 const VERIFIER: &str =
-    "b5974e2b60ecd03a63e2ec45a226e61d8f548a9f6966ba7c9f989136b09d8d58d559813be1f9fc0eafe6c37c47cd5c68e6f033dd3eb0399b40743ce0f0a5cc81";
-const SIGNATURE_DIGEST: &str = "f5e7595b96af4b764b14ac1b97632e99";
+    "13a197c8592629715ae205aa5468487fada31e3ecb7640df5e1b44fd5f25df10a1d4ba358c9159de1c171cb42b9f3251dbfce3f36859d64d1263695b5d795c31";
+const SIGNATURE_DIGEST: &str = "407dbbe2a7b746e63ba85d2d7e36817e";
 
 #[test]
 fn another_key_s_signature_or_a_changed_one_is_refused() {

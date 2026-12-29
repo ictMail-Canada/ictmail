@@ -363,7 +363,7 @@ fn known_answer() {
     assert_eq!(opened.key.public().fingerprint().to_hex(), LOCKED_FINGERPRINT);
 }
 
-const LOCKED_FINGERPRINT: &str = "f9f9af2479b3a9c67579bca467e69368ab2a80f9d769df0744e0dfff5fe97199";
+const LOCKED_FINGERPRINT: &str = "ff3b2b45ede891cbce09e43999da43a5ba6d9131c98554566f375c3b0ae28b0c";
 
 /// Writes the fixtures `known_answer` reads, once: `cargo test -p mailcraft-keylock -- --ignored
 /// write_fixtures` with MAILCRAFT_KEYLOCK_WRITE_FIXTURES set.
