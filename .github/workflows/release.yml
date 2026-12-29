@@ -182,10 +182,11 @@ jobs:
       sign: false
 
   # A test build: the Android app, unsigned, no secrets; kept as the android-unsigned artifact.
+  # Same ANDROID_RELEASE gate as the release run's Android job: ictMail-Canada doesn't ship it.
   android-dry-run:
     name: Android (dry run, unsigned)
     needs: [version]
-    if: github.event.inputs.kind == 'dry-run'
+    if: github.event.inputs.kind == 'dry-run' && vars.ANDROID_RELEASE == 'true'
     uses: ./.github/workflows/android.yml # zizmor: ignore[self-repository]
     permissions:
       contents: read
