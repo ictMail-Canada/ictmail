@@ -475,7 +475,7 @@ jobs:
         env:
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
           VERSION: ${{ needs.version.outputs.version }}
-        run: cp -- "$BUNDLE" "artifacts/ictmail-.intoto.jsonl"
+        run: cp -- "$BUNDLE" "artifacts/ictmail-$VERSION.intoto.jsonl"
       # Always a draft, with no tag: someone checks it and an admin publishes it, and Publish makes
       # the tag. Each run makes a new draft and works on it by its id alone (never by tag, which a
       # draft and a published release of one version share): it uploads every file to it and
@@ -525,11 +525,15 @@ jobs:
           body="$GITHUB_WORKSPACE/notes/release-notes.md"
           # The SHA-256 of the web build's manifest.json (inside the archive this run has just
           # checked against its job's digest; read, never unpacked): whoever rebuilds the tag
-          # compares it (docs/releasing.md, "The browser build").
-          manifest="$(tar -xzOf "ictmail-web-.tar.gz" "ictmail-web-/manifest.json" | sha256sum | cut -d' ' -f1)"
-          if ! [[ "$manifest" =~ ^[0-9a-f]{64}$ ]]; then
-            echo "::error::couldn't read manifest.json from the web archive"
-            exit 1
+          # compares it (docs/releasing.md, "The browser build"). A run without the web build
+          # (WEB_RELEASE unset) has no archive and no manifest line.
+          manifest=""
+          if [ -f "ictmail-web-$VERSION.tar.gz" ]; then
+            manifest="$(tar -xzOf "ictmail-web-$VERSION.tar.gz" "ictmail-web-$VERSION/manifest.json" | sha256sum | cut -d' ' -f1)"
+            if ! [[ "$manifest" =~ ^[0-9a-f]{64}$ ]]; then
+              echo "::error::couldn't read manifest.json from the web archive"
+              exit 1
+            fi
           fi
           if [ -n "$old" ]; then
             gh api "$api/$old" >"$RUNNER_TEMP/old.json"
@@ -545,8 +549,12 @@ jobs:
           # The web manifest line is this run's own: one a copied-back earlier release or an earlier
           # draft carries is dropped, and the line goes last; nothing else of the notes is touched.
           # shellcheck disable=SC2016 # the backticks are Markdown's
-          { printf '%s\n\nWeb build manifest SHA-256: `%s`\n' \
-              "$(grep -v '^Web build manifest SHA-256:' "$body" || true)" "$manifest"; } >"$RUNNER_TEMP/body-web.md"
+          if [ -n "$manifest" ]; then
+            { printf '%s\n\nWeb build manifest SHA-256: `%s`\n' \
+                "$(grep -v '^Web build manifest SHA-256:' "$body" || true)" "$manifest"; } >"$RUNNER_TEMP/body-web.md"
+          else
+            { grep -v '^Web build manifest SHA-256:' "$body" || true; } >"$RUNNER_TEMP/body-web.md"
+          fi
           body="$RUNNER_TEMP/body-web.md"
           jq -n --arg tag "$tag" --arg sha "$GITHUB_SHA" --arg name "$title" --rawfile body "$body" \
             --argjson pre "$PRERELEASE" \
