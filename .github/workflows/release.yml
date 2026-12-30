@@ -502,7 +502,7 @@ jobs:
             exit 1
           fi
           tag="v$VERSION"
-          title="ictMail v"
+          title="ictMail v$VERSION"
           api="repos/$GITHUB_REPOSITORY/releases"
           # Every release of this version, drafts included: a draft has no tag to look it up by.
           found="$(gh api --paginate "$api?per_page=100" \
@@ -545,7 +545,7 @@ jobs:
             fi
             body="$RUNNER_TEMP/old-body.md"
             # Named apart from the earlier draft, which stays as it is.
-            title="ictMail v (new draft, run $GITHUB_RUN_NUMBER at ${GITHUB_SHA::9})"
+            title="ictMail v$VERSION (new draft, run $GITHUB_RUN_NUMBER at ${GITHUB_SHA::9})"
           fi
           # The web manifest line is this run's own: one a copied-back earlier release or an earlier
           # draft carries is dropped, and the line goes last; nothing else of the notes is touched.
