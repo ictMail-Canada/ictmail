@@ -55,11 +55,11 @@ jobs:
         run: cargo build --release --locked -p mailcraft --target ${{ matrix.target }}
       - name: Start it
         shell: pwsh
-        run: ./packaging/ci/window-start.ps1 -Exe target/${{ matrix.target }}/release/mailcraft.exe -Expect window
+        run: ./packaging/ci/window-start.ps1 -Exe target/${{ matrix.target }}/release/ictmail.exe -Expect window
       # OpenGL alone, which the runner doesn't have: no graphics system works.
       - name: Start it where nothing can draw
         if: always()
         shell: pwsh
         env:
           WGPU_BACKEND: gl
-        run: ./packaging/ci/window-start.ps1 -Exe target/${{ matrix.target }}/release/mailcraft.exe -Expect refused -Port 7994
+        run: ./packaging/ci/window-start.ps1 -Exe target/${{ matrix.target }}/release/ictmail.exe -Expect refused -Port 7994

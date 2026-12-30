@@ -68,7 +68,7 @@ jobs:
       # (docs/releasing.md): it is there, and it vouches for every other file.
       - name: The provenance file
         run: |
-          bundle="files/mailcraft-${TAG#v}.intoto.jsonl"
+          bundle="files/ictmail-${TAG#v}.intoto.jsonl"
           [[ -s "$bundle" ]] || { echo "::error::the release has no $bundle"; exit 1; }
           for f in files/*; do
             [[ "$f" != "$bundle" ]] || continue
@@ -115,7 +115,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D files -p '*-macos-universal.dmg' -p 'mailcraft-cli-*-macos-universal.zip'
+      - run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D files -p '*-macos-universal.dmg' -p 'ictmail-cli-*-macos-universal.zip'
       - run: packaging/ci/artifact-checks.sh macos files | tee macos.txt
         shell: bash
       - name: The signature check refuses a changed app and CLI

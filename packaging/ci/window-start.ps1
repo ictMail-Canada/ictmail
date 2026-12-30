@@ -1,7 +1,7 @@
 # Starts the built Windows program on the sample mailbox and says how its start ended, on a computer
 # that may have only Windows' software graphics (a CI runner):
 #
-#   packaging/ci/window-start.ps1 -Exe target/i686-pc-windows-msvc/release/mailcraft.exe -Expect window
+#   packaging/ci/window-start.ps1 -Exe target/i686-pc-windows-msvc/release/ictmail.exe -Expect window
 #
 #   window   the window opens, draws (it answers `ui.screenshot`) and stays open
 #   refused  no graphics system works: MailCraft says so in a message, and exits with code 1 once

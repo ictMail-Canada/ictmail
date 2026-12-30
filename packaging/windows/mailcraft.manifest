@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <!--
-  Built into mailcraft.exe and mailcraft-cli.exe (their build.rs).
+  Built into ictmail.exe and ictmail-cli.exe (their build.rs).
 
   Windows looks for a library beside the program before it looks in its own folder, so a file
-  somebody put beside a portable mailcraft.exe (a download folder, say) could be loaded in place of
+  somebody put beside a portable ictmail.exe (a download folder, say) could be loaded in place of
   the system's. Two things stop that: the linker flag /DEPENDENTLOADFLAG:0x800 for what the program
   imports by name, and this list for what is asked for while it runs (the graphics libraries, by
   wgpu, ash and khronos-egl; uxtheme and shcore by muda) or by the system's own libraries.

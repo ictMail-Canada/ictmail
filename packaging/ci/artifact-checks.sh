@@ -93,13 +93,13 @@ pe() { # <program> <name> <x64|x86|arm64>
 sums() {
   local key raw f version ok=1
   # The release's version, from a file every release has.
-  version="$(one 'mailcraft-[0-9]*-linux-x86_64.deb')"
-  version="${version##*/mailcraft-}"
+  version="$(one 'ictmail-[0-9]*-linux-x86_64.deb')"
+  version="${version##*/ictmail-}"
   version="${version%-linux-x86_64.deb}"
   sed -E 's/^[0-9a-f]{64} [ *]//' "$dir/SHA256SUMS.txt" >"$work/listed"
   while IFS= read -r f; do
     case "$f" in
-      SHA256SUMS.txt | SHA256SUMS.txt.sig | SHA256SUMS.txt.asc | "mailcraft-$version.intoto.jsonl") continue ;;
+      SHA256SUMS.txt | SHA256SUMS.txt.sig | SHA256SUMS.txt.asc | "ictmail-$version.intoto.jsonl") continue ;;
     esac
     grep -qxF -- "$f" "$work/listed" ||
       { echo "::error::$f isn't in SHA256SUMS.txt" >&2; return 1; }
@@ -147,9 +147,9 @@ linux() {
   for arch in x86_64 aarch64; do
     at="$work/linux-$arch"
     mkdir "$at"
-    f="$(one "mailcraft-[0-9]*-linux-$arch.tar.gz")"
+    f="$(one "ictmail-[0-9]*-linux-$arch.tar.gz")"
     tar -xzf "$f" -C "$at"
-    for p in mailcraft mailcraft-cli; do
+    for p in ictmail ictmail-cli; do
       f="$(find "$at" -type f -name "$p" -path '*/bin/*' | head -n 1)"
       [[ -n "$f" ]] || die "no $p in the $arch tar.gz"
       elf "$f" "linux-$arch/$p"
@@ -158,15 +158,15 @@ linux() {
   for arch in x64 x86 arm64; do
     at="$work/windows-$arch"
     mkdir "$at"
-    f="$(one "mailcraft-[0-9]*-windows-$arch-portable.zip")"
+    f="$(one "ictmail-[0-9]*-windows-$arch-portable.zip")"
     unzip -q "$f" -d "$at"
-    for p in mailcraft.exe mailcraft-cli.exe; do
+    for p in ictmail.exe ictmail-cli.exe; do
       f="$(find "$at" -type f -name "$p" | head -n 1)"
       [[ -n "$f" ]] || die "no $p in the $arch zip"
       pe "$f" "windows-$arch/$p" "$arch"
     done
   done
-  say DASA-1.6.3 "deb" "signed" deb_signed "$(one 'mailcraft-[0-9]*-linux-x86_64.deb')"
+  say DASA-1.6.3 "deb" "signed" deb_signed "$(one 'ictmail-[0-9]*-linux-x86_64.deb')"
   say DASA-1.6.2 "SHA256SUMS.txt" "signed with a release key, and every file here matching" sums
   say DASA-4.2.1 "SHA256SUMS.txt" "signed with GPG" gpg_signed
 }
@@ -196,27 +196,27 @@ sealed() { codesign --verify --strict --all-architectures "$1"; }
 unpack_macos() {
   local dmg mnt="$work/mnt"
   mkdir "$mnt" "$work/cli"
-  dmg="$(one 'mailcraft-[0-9]*-macos-universal.dmg')"
+  dmg="$(one 'ictmail-[0-9]*-macos-universal.dmg')"
   hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mnt" >&2
   # ($work and not $mnt, which is gone by the time the script ends. Nothing is removed under a
   # disk image that is still mounted.)
   trap 'hdiutil detach "$work/mnt" >&2 && rm -rf "$work"' EXIT
-  ditto -x -k "$(one 'mailcraft-cli-[0-9]*-macos-universal.zip')" "$work/cli"
-  cli="$(find "$work/cli" -type f -name mailcraft-cli | head -n 1)"
-  [[ -n "$cli" ]] || die "no mailcraft-cli in the zip"
+  ditto -x -k "$(one 'ictmail-cli-[0-9]*-macos-universal.zip')" "$work/cli"
+  cli="$(find "$work/cli" -type f -name ictmail-cli | head -n 1)"
+  [[ -n "$cli" ]] || die "no ictmail-cli in the zip"
 }
 
 macos_damaged() {
   local a app at cli
   unpack_macos
-  app="$work/mnt/MailCraft.app"
+  app="$work/mnt/ictMail.app"
   sealed "$app" || die "the app's signature doesn't verify as it is"
   sealed "$cli" || die "the CLI's signature doesn't verify as it is"
   for a in x86_64 arm64; do
     rm -rf "$work/copy.app" "$work/copy"
     ditto "$app" "$work/copy.app"
     ditto "$cli" "$work/copy"
-    damage "$work/copy.app/Contents/MacOS/MailCraft" "$a"
+    damage "$work/copy.app/Contents/MacOS/ictMail" "$a"
     damage "$work/copy" "$a"
     for at in "$work/copy.app" "$work/copy"; do
       if sealed "$at" 2>/dev/null; then die "${at##*/} changed in its $a code still verifies"; fi
@@ -233,7 +233,7 @@ damage() { # <program> <architecture>
   [[ -n "$offset" && -n "$size" ]] || die "no $2 in $1"
   chmod u+w "$1"
   was="$(shasum -a 256 <"$1")"
-  printf 'MailCraft test' | dd of="$1" bs=1 seek=$((offset + size / 2)) conv=notrunc 2>/dev/null
+  printf 'ictMail test' | dd of="$1" bs=1 seek=$((offset + size / 2)) conv=notrunc 2>/dev/null
   now="$(shasum -a 256 <"$1")"
   [[ "$was" != "$now" ]] || die "$1 wasn't changed"
 }
@@ -241,17 +241,17 @@ damage() { # <program> <architecture>
 macos() {
   local dmg cli mnt="$work/mnt"
   unpack_macos
-  dmg="$(one 'mailcraft-[0-9]*-macos-universal.dmg')"
-  macho "$mnt/MailCraft.app" "$mnt/MailCraft.app/Contents/MacOS/MailCraft" "macos/MailCraft.app"
-  spctl -a -vv -t exec "$mnt/MailCraft.app" >"$work/g" 2>&1 || true
-  say DASA-3.2.1 "macos/MailCraft.app" "accepted by Gatekeeper as notarized" has 'source=Notarized Developer ID' "$work/g"
-  say DASA-3.2.1 "macos/MailCraft.app" "stapled" xcrun stapler validate -q "$mnt/MailCraft.app"
+  dmg="$(one 'ictmail-[0-9]*-macos-universal.dmg')"
+  macho "$mnt/ictMail.app" "$mnt/ictMail.app/Contents/MacOS/ictMail" "macos/ictMail.app"
+  spctl -a -vv -t exec "$mnt/ictMail.app" >"$work/g" 2>&1 || true
+  say DASA-3.2.1 "macos/ictMail.app" "accepted by Gatekeeper as notarized" has 'source=Notarized Developer ID' "$work/g"
+  say DASA-3.2.1 "macos/ictMail.app" "stapled" xcrun stapler validate -q "$mnt/ictMail.app"
   spctl -a -vv -t open --context context:primary-signature "$dmg" >"$work/g" 2>&1 || true
   say DASA-1.6.3 "dmg" "signed by a known developer" has 'accepted' "$work/g"
   say DASA-3.2.1 "dmg" "stapled" xcrun stapler validate -q "$dmg"
-  macho "$cli" "$cli" "macos/mailcraft-cli"
+  macho "$cli" "$cli" "macos/ictmail-cli"
   # (A bare program can't carry a ticket: Apple is asked for it.)
-  say DASA-3.2.1 "macos/mailcraft-cli" "notarized" codesign --verify --strict --check-notarization -R=notarized "$cli"
+  say DASA-3.2.1 "macos/ictmail-cli" "notarized" codesign --verify --strict --check-notarization -R=notarized "$cli"
 }
 
 case "$mode" in

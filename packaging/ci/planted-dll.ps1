@@ -39,7 +39,7 @@ int main(void) { return LoadLibraryA("vulkan-1.dll") ? 0 : 1; }
 '@ | Set-Content -Encoding ascii (Join-Path $work 'open.c')
 
 # The compiler for the programs' own architecture (x64 and x86 run here).
-$pe = [IO.File]::ReadAllBytes((Join-Path $Bin 'mailcraft.exe'))
+$pe = [IO.File]::ReadAllBytes((Join-Path $Bin 'ictmail.exe'))
 $machine = [BitConverter]::ToUInt16($pe, [BitConverter]::ToInt32($pe, 0x3C) + 4)
 $arch = switch ($machine) { 0x8664 { 'x64' } 0x14C { 'x86' } default { throw "a program for machine $machine can't run here" } }
 $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -property installationPath
@@ -51,14 +51,14 @@ Pop-Location
 
 function Get-Loaded { if (Test-Path $env:PLANTED_LOG) { @(Get-Content $env:PLANTED_LOG | Sort-Object -Unique) } else { @() } }
 
-# Starts <folder>\mailcraft.exe on the sample and gives it time to draw: whether the window stays
+# Starts <folder>\ictmail.exe on the sample and gives it time to draw: whether the window stays
 # open, and every library seen in it. A runner has no graphics card, and its software one doesn't
 # always do what the window asks, which ends the program: so up to three starts.
 function Start-Window([string] $dir) {
   $said = Join-Path $work "$(Split-Path -Leaf $dir).txt"
   $modules = @{}
   foreach ($try in 1..3) {
-    $p = Start-Process (Join-Path $dir 'mailcraft.exe') -ArgumentList '--sample' -WorkingDirectory $work -PassThru -RedirectStandardError $said
+    $p = Start-Process (Join-Path $dir 'ictmail.exe') -ArgumentList '--sample' -WorkingDirectory $work -PassThru -RedirectStandardError $said
     [void]$p.Handle # (Kept, or its exit code can't be read.)
     $until = (Get-Date).AddSeconds(25)
     while (-not $p.WaitForExit(200) -and (Get-Date) -lt $until) {
@@ -102,7 +102,7 @@ function Find-Culprit([string[]] $names) {
 function New-Copy([string] $name, [string[]] $plant) {
   $dir = Join-Path $work $name
   New-Item -ItemType Directory $dir | Out-Null
-  foreach ($p in 'mailcraft.exe', 'mailcraft-cli.exe') { Copy-Item (Join-Path $Bin $p) $dir }
+  foreach ($p in 'ictmail.exe', 'ictmail-cli.exe') { Copy-Item (Join-Path $Bin $p) $dir }
   foreach ($n in $plant) { Copy-Item (Join-Path $work 'planted.dll') (Join-Path $dir $n) }
   return $dir
 }
@@ -138,8 +138,8 @@ $names = @($listed + $seen | ForEach-Object { $_.ToLowerInvariant() } | Where-Ob
 
 $trap = New-Copy 'trap' $names
 $loaded = @()
-& (Join-Path $trap 'mailcraft-cli.exe') --version
-if ($LASTEXITCODE) { $loaded += "mailcraft-cli.exe did not start ($LASTEXITCODE)" }
+& (Join-Path $trap 'ictmail-cli.exe') --version
+if ($LASTEXITCODE) { $loaded += "ictmail-cli.exe did not start ($LASTEXITCODE)" }
 $tried = Start-Window $trap
 if ($plain.Open -and -not $tried.Open) {
   $loaded += 'the window closes by itself'
@@ -147,7 +147,7 @@ if ($plain.Open -and -not $tried.Open) {
 }
 if (-not @($tried.Modules | Where-Object { $_ -match '\\(d3d12|dxgi|opengl32|vulkan-1)\.dll$' })) { $loaded += 'no graphics library was seen, so it did not get far enough to try' }
 $loaded += Get-Loaded
-$loaded += @($tried.Modules | Where-Object { $_ -like "$trap\*" -and $_ -notlike '*\mailcraft.exe' })
+$loaded += @($tried.Modules | Where-Object { $_ -like "$trap\*" -and $_ -notlike '*\ictmail.exe' })
 if ($loaded) {
   $loaded | Sort-Object -Unique | ForEach-Object { Write-Output "::error::with planted libraries beside the program: $_" }
   exit 1
