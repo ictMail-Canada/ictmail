@@ -1,1 +1,0 @@
-- On Windows, the installer shows an upgrade page when a newer copy goes over an older one, and uninstalling from Settings › Apps opens ictMail's wizard: its Remove step offers to remove the mailbox and settings kept on this computer too.

@@ -1,1 +1,0 @@
-- Contacts synced from a CardDAV or other DAV server are filed in the account's contacts folder when they arrive; they used to land with no folder, and the check at the next start moved them and said the mailbox was repaired.
