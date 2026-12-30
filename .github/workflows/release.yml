@@ -104,10 +104,7 @@ jobs:
           # Every latest `ci-ok` check on the commit, with the workflow run that made it. Only CI's
           # own run for main counts (.github/workflows/ci.yml, on a push to main or in the merge
           # queue, which run the whole suite): not a pull request's run, which may run only the
-          # tests of what it changed, nor a job of that name in any other workflow. A CI run
-          # started by hand counts too: a push that touches only files CI's paths leave out (a
-          # release's own notes, say) makes no ci-ok of its own, and dispatching CI on the commit
-          # runs the whole suite there.
+          # tests of what it changed, nor a job of that name in any other workflow.
           checks="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?check_name=ci-ok&filter=latest&per_page=100" \
             --jq '.check_runs[] | select(.app.slug == "github-actions") | "\(.check_suite.id) \(.conclusion == "success")"')"
           passed=0
@@ -116,7 +113,7 @@ jobs:
             if [ -z "$suite" ]; then continue; fi
             from="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?check_suite_id=$suite" --jq '.workflow_runs[] | "\(.path) \(.event)"')"
             case "$from" in
-              ".github/workflows/ci.yml push" | ".github/workflows/ci.yml merge_group" | ".github/workflows/ci.yml workflow_dispatch") ;;
+              ".github/workflows/ci.yml push" | ".github/workflows/ci.yml merge_group") ;;
               *) continue ;;
             esac
             if [ "$success" = true ]; then passed=$((passed + 1)); else other=$((other + 1)); fi
@@ -126,7 +123,7 @@ jobs:
             exit 1
           fi
           if [ "$passed" -lt 1 ]; then
-            echo "::error::no ci-ok from CI's run for main on $GITHUB_SHA: wait for it, or — a commit whose files CI's paths all leave out (documentation alone) runs none — start CI by hand on it (Actions › CI › Run workflow), then start the run again"
+            echo "::error::no ci-ok from CI's run for main on $GITHUB_SHA: wait for it (a pull request merged by an admin past the queue, documentation alone, runs none: merge one through the queue), then start the run again"
             exit 1
           fi
           echo "$GITHUB_SHA is main's tip and CI's ci-ok passed on it"
