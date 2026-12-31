@@ -1,6 +1,6 @@
 # Releasing MailCraft
 
-> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-12-14 · **Change:** patch · **Status:** releases v0.1.0 to v0.18.0 were built and published by `release.yml` and `package.yml` on GitHub's runners, for every platform in the table below; v0.5.0 is the first with MailCraft's own release signature (`SHA256SUMS.txt.sig`, verified by the in-use key), and the Windows files are signed by UCS Care Group Limited since v0.17.0; the macOS ones aren't signed with an Apple certificate yet (gap #18).
+> **Last reviewed:** 2026-10-18 · **Last updated:** 2026-12-31 · **Change:** patch · **Status:** releases v0.1.0 to v0.18.0 were built and published by `release.yml` and `package.yml` on GitHub's runners, for every platform in the table below; v0.5.0 is the first with MailCraft's own release signature (`SHA256SUMS.txt.sig`, verified by the in-use key), and the Windows files are signed by UCS Care Group Limited since v0.17.0; the macOS ones aren't signed with an Apple certificate yet (gap #18).
 
 This file is MailCraft's release recipe. The scripts in `packaging/` are WordCraft's with MailCraft's
 names, and differ from them only where the program does (what it opens, its description, its
@@ -653,6 +653,42 @@ folder against it (`--check`), and signs it last with its own key (for example
 `minisign -S -m manifest.json`, giving `manifest.json.minisig`). The signature is no listed file:
 it is kept out of the folder whenever the manifest is made or checked.
 
+## Checking a release's artifacts
+
+`release-artifacts.yml` runs `packaging/ci/artifact-checks.sh` against a release's files in three
+legs — Linux and Windows programs, Windows signatures, macOS programs — then compares the
+`<ID> ok|bad` rows with the baseline. A `bad` row is reported, not fatal (only `::error::` fails
+the leg): the rows that are `bad` today are known gaps — the `.deb` unsigned and no
+`SHA256SUMS.txt.asc` (D6), no fortified functions in the Linux programs, and every macOS
+Developer-ID/notarization row (gap #18: the builds are ad hoc signed). A row that flips `ok` to
+`bad` is what to watch for.
+
+**The macOS leg and GitHub's runner pool.** In late 2026 GitHub's hosted macOS pool was
+starved for weeks (their staff said more machines in January, normal service "roughly" Jan–Feb):
+jobs sat queued ~15 minutes, then were cancelled with "not acquired by Runner of type hosted"
+and no steps run — on `macos-latest`, `macos-15`, `macos-15-intel` and `macos-26` alike. It is a
+capacity failure, not a workflow fault; the status page stays green through it. Notes:
+
+- `macos-13` was retired 2025-12-04: a job labelled for it queues forever and is never
+  dispatched. Do not use it.
+- `macos-26` is `macos-latest`.
+- Re-run only the failed jobs (`gh run rerun <run-id> --failed`); low-demand windows (early UTC
+  mornings) reportedly acquire runners sooner.
+
+**Checking by hand, without a macOS runner** (verified against v0.44.0's files on 2026-12-31):
+on Linux or WSL, download the release's files into one folder
+(`gh release download <tag> -D <dir>`) and run `artifact-checks.sh linux <dir>` with `gitleaks`,
+`llvm-readobj`, `readelf`, `gpg`, `ar`, `openssl` and `unzip` on `PATH` (a Python stand-in for
+`unzip`/pefile-backed `llvm-readobj` works — only their output is read). This covers every file:
+the signed checksum list and each hash, ELF and PE hardening, the `.deb` signature. The ed25519
+check reads the public keys straight out of `crates/net/src/update.rs`; to check by hand,
+`openssl pkeyutl -verify -pubin -keyform DER` on the SPKI-wrapped key with `-rawin` over
+`SHA256SUMS.txt` — v0.44.0 verifies with the third key in `RELEASE_KEYS`. What cannot be checked
+off a Mac — `codesign --verify`'s seal and Gatekeeper's word — is moot while gap #18 stands: the
+Mach-O signature can be read anywhere (fat header `LC_CODE_SIGNATURE` → superblob `0xfade0cc0`;
+an 8-byte CMS blob means ad hoc), and a `.dmg` is zlib-compressed, so its app is checked from the
+CLI zip or on a Mac.
+
 ## What has been checked, and what has not
 
 Checked on 2026-10-12, on a Windows 11 machine and an Ubuntu 22.04 WSL distribution:
@@ -683,6 +719,7 @@ and in the Flatpak (which is granted `org.freedesktop.secrets` for it).
 
 | Date | Change |
 |---|---|
+| 2026-12-31 | Checking a release's artifacts: the `release-artifacts.yml` legs, which `bad` rows are known gaps, the 2026 GitHub macOS-runner shortage and the retired `macos-13` label, and verifying the files by hand off a Mac (v0.44.0 checked this way) |
 | 2026-12-14 | patch: the status line names v0.18.0 and the Windows signature |
 | 2026-12-13 | #1525: the browser build, its manifest.json of file hashes and its archive are built twice and compared; the manifest's SHA-256 goes in the release notes; the page has no inline script or style, and the sample headers carry a Content-Security-Policy |
 | 2026-12-10 | #2606: the release gate runs under the macOS runner's Bash 3.2 (`cargo xtask workflows` checks the scripts it runs); notes edited in the earlier draft while a run uploads are kept: that draft stays and the run fails, to be re-run |
